@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Muse 移动端路由页与弹层样板（390×844 静态）</title>
+<link rel="stylesheet" href="muse-tokens.css">
+<link rel="stylesheet" href="muse-kit.css">
+<style>
+  html, body { margin: 0; background: #e8e8ea; font-family: var(--font-sans); color: var(--text-primary); }
+  .gallery { display: flex; gap: 28px; padding: 28px; width: max-content; }
+  .phone { position: relative; width: 390px; height: 844px; overflow: hidden; border-radius: 28px; background: var(--bg-primary);
+    display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .phone__label { position: absolute; inset: auto 12px 6px auto; z-index: 60; font-size: 11px; color: var(--text-tertiary); }
+  .lv { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .muse-route__btn .lv { width: 21px; height: 21px; }
+  .muse-tabbar { position: absolute; }
+  .thumb { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: var(--fill-secondary); font-size: 20px; }
+  .idea-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--fill-secondary); font-size: 22px; }
+  .lib-prev { display: flex; align-items: center; justify-content: center; font-size: 34px; background: linear-gradient(135deg, #eaf1fb, #f6f3ea); }
+  .lib-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #eaf1fb; font-size: 22px; }
+  .overlay-stub { position: absolute; inset: 0; background: var(--fill-blur-ultrathin); z-index: 40; }
+  .chat-stub { padding: 120px 16px 0; display: flex; flex-direction: column; gap: 8px; opacity: .55; }
+  .chat-stub .muse-bubble { max-width: 86%; }
+</style>
+</head>
+<body>
+<div class="gallery">
+
+  <!-- A. /feed 动态 -->
+  <div class="phone">
+    <div class="muse-route muse-scroll" style="padding-top:0">
+      <div class="muse-route__spacer"></div>
+      <header class="muse-route__header">
+        <div class="muse-route__header-bg"></div>
+        <div class="muse-route__bar">
+          <div class="muse-route__row">
+            <div class="muse-route__title"><h1>动态</h1></div>
+            <div class="muse-route__actions">
+              <button class="muse-route__btn" aria-label="编辑动态版块指示"><svg class="lv" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="muse-feed-wrap">
+        <div class="muse-feed">
+          <article class="muse-feed-article">
+            <div class="muse-feed-row">
+              <span class="muse-feed-icon"><span class="thumb">🔭</span></span>
+              <div class="muse-feed-main">
+                <div class="muse-feed-head">
+                  <h2 class="muse-feed-title">整理本月阅读清单</h2>
+                  <div class="muse-feed-meta">
+                    <time class="muse-feed-time">2h</time>
+                    <button class="muse-feed-more" aria-label="动态单元选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+                  </div>
+                </div>
+                <div class="muse-feed-body">
+                  <p>已汇总本月想读的3本书，按主题排好顺序（<a href="#">查看书单</a>），每本附一段简介和预计阅读时间。</p>
+                </div>
+                <div class="muse-feed-media">
+                  <div class="muse-feed-media__card"><div style="width:302px;height:170px;display:flex;align-items:center;justify-content:center;background:#dfe9f5;font-size:32px">🏞️</div></div>
+                </div>
+                <div class="muse-feed-sep"></div>
+                <div class="muse-feed-foot">
+                  <button class="muse-feed-btn muse-feed-btn--love" aria-label="大爱"><svg class="lv" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></button>
+                  <button class="muse-feed-btn muse-feed-btn--act">立即开始</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="muse-feed-article">
+            <div class="muse-feed-row">
+              <span class="muse-feed-icon"><span class="thumb">📰</span></span>
+              <div class="muse-feed-main">
+                <div class="muse-feed-head">
+                  <h2 class="muse-feed-title">整理本周课程复习计划</h2>
+                  <div class="muse-feed-meta">
+                    <time class="muse-feed-time">5h</time>
+                    <button class="muse-feed-more" aria-label="动态单元选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+                  </div>
+                </div>
+                <div class="muse-feed-body"><p>已按科目列出复习重点，等你确认时间安排。</p></div>
+                <div class="muse-feed-sep"></div>
+                <div class="muse-feed-foot">
+                  <button class="muse-feed-btn muse-feed-btn--love" aria-label="大爱"><svg class="lv" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></button>
+                  <button class="muse-feed-btn muse-feed-btn--act">讨论</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <nav class="muse-tabbar" aria-label="主导航">
+      <a class="muse-tabbar__item" href="#" aria-label="聊天"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="动态" aria-current="page"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="点子"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="目标"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="文件库"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></a>
+      <button class="muse-tabbar__item" aria-label="更多"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
+    </nav>
+  </div>
+
+  <!-- B. /ideas 点子 -->
+  <div class="phone">
+    <div class="muse-route muse-scroll" style="padding-top:0">
+      <div class="muse-route__spacer"></div>
+      <header class="muse-route__header">
+        <div class="muse-route__header-bg"></div>
+        <div class="muse-route__bar"><div class="muse-route__row"><div class="muse-route__title"><h1>点子</h1></div></div></div>
+      </header>
+      <div class="muse-route__desc"><p>&nbsp;</p></div>
+      <div class="muse-ideas-wrap">
+        <div class="muse-ideas">
+          <section>
+            <h2 class="muse-ideas__group-title">精选点子</h2>
+            <div>
+              <div class="muse-idea">
+                <span class="muse-idea__icon"><span class="idea-icon">🧠</span></span>
+                <button class="muse-idea__btn">
+                  <h3 class="muse-idea__title">把每天的阅读摘要压成3条要点</h3>
+                  <p class="muse-idea__desc">早上7点汇总指定来源，去重后按主题排序，每条给出一句总结。</p>
+                </button>
+                <button class="muse-idea__more" aria-label="更多选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+              </div>
+              <div class="muse-idea">
+                <span class="muse-idea__icon"><span class="idea-icon">✈️</span></span>
+                <button class="muse-idea__btn">
+                  <h3 class="muse-idea__title">周末短途旅行打包清单</h3>
+                  <p class="muse-idea__desc">按天气和交通方式生成，出发前一晚提醒。</p>
+                </button>
+                <button class="muse-idea__more" aria-label="更多选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <nav class="muse-tabbar" aria-label="主导航">
+      <a class="muse-tabbar__item" href="#" aria-label="聊天"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="动态"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="点子" aria-current="page"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="目标"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="文件库"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></a>
+      <button class="muse-tabbar__item" aria-label="更多"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
+    </nav>
+  </div>
+
+  <!-- C. /goals 目标 -->
+  <div class="phone">
+    <div class="muse-route muse-scroll" style="padding-top:0">
+      <div class="muse-route__spacer"></div>
+      <header class="muse-route__header">
+        <div class="muse-route__header-bg"></div>
+        <div class="muse-route__bar">
+          <div class="muse-route__row">
+            <div class="muse-route__title"><h1>目标</h1></div>
+            <div class="muse-route__actions">
+              <button class="muse-route__btn" aria-label="目标选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="muse-goals-wrap">
+        <div class="muse-goals">
+          <section class="muse-goals__section">
+            <div class="muse-goals__head">
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px"><span class="muse-goals-pulse"><span class="muse-goals-pulse__halo"></span><span class="muse-goals-pulse__dot"></span></span></span>
+              <h2>追踪中</h2>
+            </div>
+            <div class="muse-goal">
+              <button class="muse-goal__check" role="checkbox" aria-checked="false" aria-label="把每天阅读30分钟标记为已完成">
+                <svg class="lv muse-goal__check-off" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                <svg class="lv muse-goal__check-on" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
+              </button>
+              <button class="muse-goal__label">
+                <span class="muse-goal__title">每天阅读30分钟</span>
+                <span class="muse-goal__desc">已完成5天，连续打卡中</span>
+              </button>
+              <button class="muse-goal__more" aria-label="目标选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+            </div>
+            <div class="muse-goal">
+              <button class="muse-goal__check" role="checkbox" aria-checked="false" aria-label="把每周运动3次标记为已完成">
+                <svg class="lv muse-goal__check-off" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                <svg class="lv muse-goal__check-on" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
+              </button>
+              <button class="muse-goal__label">
+                <span class="muse-goal__title">每周运动3次</span>
+                <span class="muse-goal__desc">本周还差2次</span>
+              </button>
+              <button class="muse-goal__more" aria-label="目标选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+            </div>
+          </section>
+          <section class="muse-goals__section">
+            <div class="muse-goals__head muse-goals__head--plain" style="padding-left:32px"><h2>创建目标</h2></div>
+            <div role="group" aria-label="目标类别">
+              <button class="muse-goal-cat"><span class="muse-goal-cat__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></span><span class="muse-goal-cat__label">健康</span><span class="muse-goal-cat__chevron"><svg class="lv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+              <button class="muse-goal-cat"><span class="muse-goal-cat__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="muse-goal-cat__label">金融</span><span class="muse-goal-cat__chevron"><svg class="lv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+              <button class="muse-goal-cat"><span class="muse-goal-cat__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg></span><span class="muse-goal-cat__label">职业</span><span class="muse-goal-cat__chevron"><svg class="lv" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <nav class="muse-tabbar" aria-label="主导航">
+      <a class="muse-tabbar__item" href="#" aria-label="聊天"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="动态"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="点子"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="目标" aria-current="page"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="文件库"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></a>
+      <button class="muse-tabbar__item" aria-label="更多"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
+    </nav>
+  </div>
+
+  <!-- D. /library/artifacts 空间 -->
+  <div class="phone muse-route--lib">
+    <div class="muse-route muse-scroll" style="padding-top:0">
+      <div class="muse-route__spacer"></div>
+      <header class="muse-route__header">
+        <div class="muse-route__header-bg"></div>
+        <div class="muse-route__bar">
+          <div class="muse-route__row">
+            <div class="muse-route__title">
+              <button class="muse-route__title-btn">空间<span class="muse-route__title-chevron"><svg class="lv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            </div>
+            <div class="muse-route__actions">
+              <button class="muse-route__btn" aria-label="空间选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+              <button class="muse-route__btn muse-route__btn--solid" aria-label="创建空间"><svg class="lv" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="muse-lib-wrap">
+        <div class="muse-lib">
+          <section>
+            <div class="muse-lib__head"><h3 class="muse-lib__h3">最近</h3></div>
+            <div class="muse-lib__grid">
+              <div class="muse-lib-card">
+                <div class="muse-lib-card__frame">
+                  <div class="muse-lib-card__preview"><div class="lib-prev" style="width:100%;height:100%">🧪</div></div>
+                  <div class="muse-lib-card__overlay"></div>
+                  <div class="muse-lib-card__foot">
+                    <span class="lib-icon">🧪</span>
+                    <div class="muse-lib-card__info">
+                      <div class="muse-lib-card__title">示例空间</div>
+                      <div class="muse-lib-card__detail">空间 · 11h 前</div>
+                    </div>
+                  </div>
+                  <button class="muse-lib-card__hit" aria-label="打开 示例空间"></button>
+                </div>
+                <div class="muse-lib-card__more-wrap"><button class="muse-lib-card__more" aria-label="更多选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+              </div>
+              <div class="muse-lib-card">
+                <div class="muse-lib-card__frame">
+                  <div class="muse-lib-card__preview"><div class="lib-prev" style="width:100%;height:100%;background:linear-gradient(135deg,#f3f6ea,#eaf1fb)">📊</div></div>
+                  <div class="muse-lib-card__overlay"></div>
+                  <div class="muse-lib-card__foot">
+                    <span class="lib-icon" style="background:#f3f6ea">📊</span>
+                    <div class="muse-lib-card__info">
+                      <div class="muse-lib-card__title">项目资料整理</div>
+                      <div class="muse-lib-card__detail">空间 · 11h 前</div>
+                    </div>
+                  </div>
+                  <button class="muse-lib-card__hit" aria-label="打开 项目资料整理"></button>
+                </div>
+                <div class="muse-lib-card__more-wrap"><button class="muse-lib-card__more" aria-label="更多选项"><svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <nav class="muse-tabbar" aria-label="主导航">
+      <a class="muse-tabbar__item" href="#" aria-label="聊天"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="动态"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="点子"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="目标"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span></a>
+      <a class="muse-tabbar__item" href="#" aria-label="文件库" aria-current="page"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></a>
+      <button class="muse-tabbar__item" aria-label="更多"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
+    </nav>
+  </div>
+
+  <!-- E. 消息「更多选项」底部弹层 -->
+  <div class="phone">
+    <div class="chat-stub">
+      <div class="muse-bubble muse-bubble--agent" style="background:var(--fill-secondary)"><p>今天的待办已整理好，下午三点前完成即可。</p></div>
+    </div>
+    <div class="overlay-stub"></div>
+    <div class="muse-sheet muse-sheet--bottom muse-sheet--compact" role="dialog" aria-label="菜单" style="position:absolute;animation:none">
+      <div class="muse-sheet__handle"><div class="muse-sheet__handle-bar"></div></div>
+      <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">菜单</h2>
+      <div class="muse-sheet-menu">
+        <div>
+          <div class="muse-sheet-ts">12月15日22:41</div>
+          <div class="muse-reactions" role="group" aria-label="快捷心情">
+            <button class="muse-reaction">👍</button><button class="muse-reaction">❤️</button><button class="muse-reaction">😂</button><button class="muse-reaction">😮</button><button class="muse-reaction">😢</button><button class="muse-reaction">🙏</button>
+            <button class="muse-reaction muse-reaction--more" aria-label="更多心情"><svg class="lv" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+          <div class="muse-menu-sep" role="separator"></div>
+          <button class="muse-sheet-row"><span class="muse-sheet-row__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span><span class="muse-sheet-row__label">回复</span></button>
+          <button class="muse-sheet-row"><span class="muse-sheet-row__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg></span><span class="muse-sheet-row__label">复制</span></button>
+          <button class="muse-sheet-row"><span class="muse-sheet-row__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg></span><span class="muse-sheet-row__label">共享页面</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

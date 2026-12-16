@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse UI 样板（静态）</title>
+<link rel="stylesheet" href="muse-tokens.css">
+<link rel="stylesheet" href="muse-kit.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  .app { display: flex; height: 100vh; overflow: hidden; background: var(--bg-primary); }
+  .app-side { display: flex; flex-direction: column; width: 280px; flex-shrink: 0; border-inline-start: 1px solid var(--fill-divider); padding: 12px 12px 12px; gap: 8px; box-sizing: border-box; }
+  .app-side__top { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+  .app-main { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .app-main__top { position: absolute; inset: 0 12px auto auto; display: flex; align-items: center; height: 60px; z-index: 10; }
+  .app-feed { flex: 1; min-height: 0; padding: 72px 0 120px; }
+  .app-col { width: 100%; max-width: 768px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; container-type: inline-size; }
+  .app-composer { position: absolute; left: 0; right: 0; bottom: 16px; padding: 0 16px; pointer-events: none; }
+  .app-composer > div { max-width: 768px; margin: 0 auto; pointer-events: auto; }
+  .app-panel { flex-shrink: 0; }
+  .app-panel__tabs { padding: 0 16px 8px; }
+  .app-panel__list { padding: 0 16px 12px; display: flex; flex-direction: column; gap: 1px; }
+  .app-panel__head { padding: 8px 16px 8px; font-size: 16px; line-height: 22px; font-weight: 500; display: flex; justify-content: space-between; }
+  .app-panel__more { margin: 4px 16px 0; }
+  .lv { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body class="muse">
+<div class="app">
+
+  <!-- Dock：72px 图标栏 -->
+  <aside class="muse-dock muse-dock--reveal" aria-label="Dock">
+    <div class="muse-dock-item"><span class="muse-dock-icon muse-dock-icon--active">
+      <svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+    </span></div>
+    <div class="muse-dock-item"><span class="muse-dock-icon">
+      <svg class="lv" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </span></div>
+    <div class="muse-dock-divider"></div>
+    <div class="muse-dock-item"><span class="muse-dock-icon">
+      <svg class="lv" viewBox="0 0 24 24"><path d="M12 3v18M4 10h16M4 15h16"/></svg>
+    </span></div>
+    <div class="muse-dock-item"><span class="muse-dock-icon">
+      <svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg>
+    </span></div>
+  </aside>
+
+  <!-- 会话侧栏 -->
+  <nav class="app-side muse-scroll" aria-label="旁聊">
+    <div class="app-side__top">
+      <label class="muse-search">
+        <svg class="lv" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="搜索" aria-label="搜索">
+      </label>
+      <button class="muse-iconbtn muse-iconbtn--24" aria-label="旁聊选项">
+        <svg class="lv" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      </button>
+    </div>
+    <button class="muse-row muse-row--active"><span class="muse-row__label">主聊天</span></button>
+    <div class="muse-section-head">旁聊</div>
+    <button class="muse-row"><span class="muse-row__label">整理本周阅读清单</span><span class="muse-row__time">9h</span></button>
+    <button class="muse-row"><span class="muse-row__label">比较两款笔记工具</span><span class="muse-row__time">10h</span></button>
+    <button class="muse-row"><span class="muse-row__label">规划周末短途出行</span><span class="muse-row__time">15h</span></button>
+  </nav>
+
+  <!-- 聊天列 -->
+  <main class="app-main">
+    <div class="app-main__top"><button class="muse-btn muse-btn--glass">＋ 邀请</button></div>
+
+    <div class="app-feed muse-scroll">
+      <div class="app-col">
+        <div class="muse-date">12月15日 22:41</div>
+
+        <div class="muse-msg muse-msg--user">
+          <div class="muse-bubble muse-bubble--user">帮我整理一下这周的待办事项。</div>
+        </div>
+
+        <div class="muse-date">8:32</div>
+
+        <div class="muse-msg muse-msg--agent">
+          <div class="muse-bubble muse-bubble--agent">
+            <p>本周待办已整理：</p>
+            <ul>
+              <li>周三前：完成课程作业并提交。</li>
+              <li>周五：整理读书笔记并归档。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输入胶囊 -->
+    <div class="app-composer">
+      <div>
+        <div class="muse-composer" role="group" aria-label="消息">
+          <div class="muse-composer__row">
+            <span class="muse-composer__placeholder">消息</span>
+            <textarea aria-label="消息" rows="1"></textarea>
+          </div>
+          <div class="muse-composer__left">
+            <button class="muse-iconbtn muse-iconbtn--elevated" aria-label="附加文件">
+              <svg class="lv" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="muse-composer__right">
+            <button class="muse-iconbtn muse-iconbtn--elevated" aria-label="语音输入">
+              <svg class="lv" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 右面板 -->
+  <section class="muse-panel app-panel" aria-label="形象与任务">
+    <div class="muse-avatar-wrap">
+      <div class="muse-avatar"></div>
+      <div class="muse-name">小M</div>
+      <div class="muse-status">已连接</div>
+    </div>
+
+    <div class="app-panel__tabs">
+      <div class="muse-seg" role="tablist" style="--thumb-left:4px;--thumb-w:56px">
+        <span class="muse-seg__thumb" style="left:4px;width:calc((100% - 8px - 36px - 20px)/4)"></span>
+        <button class="muse-seg__item" role="tab" aria-selected="true"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <span class="muse-seg__sep muse-seg__sep--hidden"></span>
+        <button class="muse-seg__item" role="tab"><svg class="lv" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>
+        <span class="muse-seg__sep"></span>
+        <button class="muse-seg__item" role="tab"><svg class="lv" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+        <span class="muse-seg__sep"></span>
+        <button class="muse-seg__item" role="tab"><svg class="lv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="app-panel__head"><span>10项预定任务</span><svg class="lv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    <div class="app-panel__list">
+      <button class="muse-task">
+        <span class="muse-task__thumb">✓</span>
+        <span class="muse-task__body">
+          <span class="muse-task__title">每周数据备份检查</span>
+          <span class="muse-task__meta"><strong>今天11:48</strong></span>
+          <span class="muse-task__caption">每6小时</span>
+        </span>
+      </button>
+      <button class="muse-task">
+        <span class="muse-task__thumb">✓</span>
+        <span class="muse-task__body">
+          <span class="muse-task__title">产品更新摘要</span>
+          <span class="muse-task__meta"><strong>今天15:36</strong></span>
+          <span class="muse-task__caption">每日</span>
+        </span>
+      </button>
+    </div>
+    <div class="app-panel__more"><button class="muse-btn muse-btn--ghost muse-btn--block">查看所有预定任务</button></div>
+  </section>
+
+</div>
+</body>
+</html>

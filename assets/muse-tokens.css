@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Muse (muse.ai) design tokens — 2026-12-15
+   浅色为默认；给 <html> 或任意祖先加 .dark / data-theme="dark" 切深色。
+   前缀与 muse.ai 原站一致：--hatch-* / --chat-* / --fill-* / --text-* / --ai-gray-*
+   ========================================================================== */
+
+:root {
+  /* ---- base palette ---- */
+  --white: #fff;
+  --black: #000;
+  --off-white: #fcfcfc;
+
+  --ai-gray-025: #fafafa; --ai-gray-050: #f3f4f5; --ai-gray-075: #eeeff0;
+  --ai-gray-100: #e9eaeb; --ai-gray-150: #e0e2e4; --ai-gray-200: #d1d3d5;
+  --ai-gray-250: #c4c6c9; --ai-gray-300: #b5b7bb; --ai-gray-350: #acafb2;
+  --ai-gray-400: #a1a4a8; --ai-gray-450: #989b9e; --ai-gray-500: #8f9296;
+  --ai-gray-550: #818487; --ai-gray-600: #717477; --ai-gray-650: #686a6e;
+  --ai-gray-700: #5c5e61; --ai-gray-750: #525456; --ai-gray-800: #4b4d4f;
+  --ai-gray-850: #454548; --ai-gray-900: #383b3d; --ai-gray-950: #323435;
+  --ai-gray-1000: #28292b; --ai-gray-1050: #1f1f20; --ai-gray-1075: #181819;
+  --ai-gray-1100: #111112;
+
+  --blue-050: #e6f7ff; --blue-100: #cbf1ff; --blue-200: #98dcff; --blue-300: #68bfff;
+  --blue-400: #43a9ff; --blue-500: #1793ff; --blue-550: #007ffd; --blue-600: #006ee4;
+  --blue-650: #0064d4; --blue-700: #0058be; --blue-750: #004eab; --blue-800: #00489d;
+  --blue-1000: #002659;
+
+  --green-500: #07b123; --green-650: #008200;
+  --red-500: #fa4758; --red-650: #c01f37;
+  --orange-500: #f1916e; --orange-650: #c65323;
+  --yellow-550: #e2a20a;
+  --purple-650: #8523c6; --pink-650: #c62385; --teal-550: #009292; --teal-400: #00b6ac;
+
+  /* ---- typography ---- */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ---- spacing / radius (density = 1) ---- */
+  --spacing: 4px;
+  --radius-1: 1px; --radius-2: 2px; --radius-3: 3px; --radius-4: 4px; --radius-6: 6px;
+  --radius-8: 8px; --radius-10: 10px; --radius-12: 12px; --radius-16: 16px;
+  --radius-18: 18px; --radius-20: 20px; --radius-22: 22px; --radius-24: 24px;
+  --radius-28: 28px; --radius-32: 32px; --radius-34: 34px; --radius-38: 38px;
+
+  /* ---- elevation / blur ---- */
+  --shadow-elevation-0: none;
+  --shadow-elevation-1: 0 2px 8px 0 #11111214, 0 2px 16px 0 #1111120a;
+  --shadow-elevation-2: 0 4px 12px 0 #1111121f, 0 6px 24px 0 #11111214;
+  --shadow-elevation-3: 0 6px 16px 0 #11111229, 0 8px 32px 0 #1111121f;
+  --shadow-invite-panel: 0 0 12px #0000000a, 0 12px 60px #0000001f, inset 0 1px 0 var(--fill-highlight);
+  --blur-elevation-01: 36px;
+
+  /* ---- motion ---- */
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-strong: cubic-bezier(.15, 1, .4, 1);
+
+  /* ---- light semantics ---- */
+  --bg-primary: var(--off-white);
+  --bg-secondary: var(--ai-gray-050);
+  --wash: var(--ai-gray-050);
+
+  --fill-primary: var(--white);
+  --fill-primary-elevated: var(--white);
+  --fill-secondary: var(--ai-gray-050);
+  --fill-secondary-elevated: #0000000d;
+  --fill-secondary-elevated-hover: #00000013;
+  --fill-secondary-elevated-pressed: #0000001a;
+  --fill-tertiary: var(--ai-gray-050);
+  --fill-divider: #0000001a;
+  --media-protection-border: #0000001a; /* 图片/媒体外框 0.5px 描边（原站 --black-a100） */
+  --fill-highlight: #ffffffa3;
+  --fill-outline: var(--blue-500);
+  --fill-inverted: var(--ai-gray-1100);
+  --fill-blur-thick: #ffffffc2;
+  --fill-blur-regular: #ffffffa3;
+  --fill-blur-thin: #ffffff8a;
+  --fill-blur-ultrathin: #ffffff6b;
+  --fill-warning: #eab30826; --fill-success: #22c55e26; --fill-destructive: #fde8e8;
+
+  --text-primary: var(--ai-gray-1100);
+  --text-secondary: #00040996;
+  --text-secondary-emphasized: #000207ad;
+  --text-tertiary: #0007115e;
+  --text-quaternary: #0008144a;
+  --text-white: #fff;
+  --text-on-inverted: #fff;
+  --text-primary-link: var(--blue-650);
+  --text-destructive: var(--red-650);
+  --text-success: var(--green-650);
+  --text-warning: var(--orange-650);
+
+  --icon-primary: var(--text-primary);
+  --icon-secondary: var(--text-secondary);
+  --icon-tertiary: var(--text-tertiary);
+  --icon-quaternary: var(--text-quaternary);
+
+  --scroll-thumb: #0000006e;
+
+  /* accent */
+  --hatch-accent: var(--blue-650);
+  --hatch-accent-hover: var(--blue-750);
+  --hatch-accent-muted: var(--blue-550);
+  --hatch-accent-bg: #0064d40f;
+  --hatch-accent-border: #0064d433;
+  --hatch-accent-btn-bg: #0064d41a;
+  --hatch-accent-btn-bg-hover: #0064d429;
+  --hatch-accent-btn-border: #0064d44d;
+  --hatch-primary-action-background: var(--blue-650);
+  --hatch-primary-action-foreground: #fff;
+  --hatch-accent-solid-action: var(--blue-650); /* 实心主按钮底：深色下也保持 blue-650 */
+
+  /* chat */
+  --chat-user-bubble: #cbe5ff;
+  --chat-user-text: var(--text-primary);
+  --chat-agent-bubble: #fff;
+  --chat-agent-text: var(--text-primary);
+  --chat-background: var(--bg-secondary);
+  --hatch-agent-bubble-bg: var(--ai-gray-100);
+  --hatch-chat-bubble-corner-cap: 60%;
+
+  color-scheme: light;
+}
+
+.dark, [data-theme="dark"] {
+  --bg-primary: var(--ai-gray-1075);
+  --bg-secondary: var(--ai-gray-1075);
+  --wash: var(--ai-gray-1050);
+
+  --fill-primary: var(--ai-gray-1000);
+  --fill-primary-elevated: #ffffff1f;
+  --fill-secondary: var(--ai-gray-1000);
+  --fill-secondary-elevated: #ffffff1f;
+  --fill-secondary-elevated-hover: #ffffff26;
+  --fill-secondary-elevated-pressed: #ffffff2e;
+  --fill-tertiary: var(--ai-gray-750);
+  --fill-divider: #ffffff1f;
+  --media-protection-border: #ffffff1f; /* 深色媒体描边（原站 --white-a100，实测计算值，深色下 0.5px 更亮于浅色的 0.1） */
+  --fill-highlight: #ffffff0d;
+  --fill-outline: var(--blue-400);
+  --fill-inverted: #fff;
+  --fill-blur-thick: #383838cc;
+  --fill-blur-regular: #0000004d;
+  --fill-blur-thin: #00000026;
+  --fill-blur-ultrathin: #ffffff0f; /* 弹层遮罩，实测深色 rgba(255,255,255,.06) */
+  --fill-destructive: #dc262626;
+
+  --text-primary: #fff;
+  --text-secondary: #f2f7ff87;
+  --text-secondary-emphasized: #f1f7ff6e;
+  --text-tertiary: #f1f6ff61;
+  --text-quaternary: #f0f6ff4f;
+  --text-on-inverted: var(--ai-gray-1100);
+  --text-primary-link: var(--blue-500);
+  --text-destructive: var(--red-500);
+  --text-success: var(--green-500);
+  --text-warning: var(--orange-500);
+
+  --scroll-thumb: #ffffff5c;
+
+  --hatch-accent: #4b93ff;
+  --hatch-accent-hover: #82b4ff;
+  --hatch-accent-muted: #4b93ff;
+  --hatch-accent-bg: #4b93ff1f;
+  --hatch-accent-border: #4b93ff40;
+  --hatch-accent-btn-bg: #4b93ff26;
+  --hatch-accent-btn-bg-hover: #4b93ff40;
+  --hatch-accent-btn-border: #4b93ff59;
+  --hatch-primary-action-background: var(--blue-500); /* 深色实测 #1793ff（空间页「创建空间」按钮），与 blue-650 的实心动作按钮不同 */
+  --hatch-primary-action-foreground: #fff;
+  --hatch-accent-solid-action: var(--blue-650); /* 实心主按钮底：深色下也保持 blue-650 */
+
+  --chat-user-bubble: #0074e8;
+  --chat-user-text: var(--text-primary);
+  --chat-agent-bubble: #252628;
+  --chat-agent-text: var(--text-primary);
+  --chat-background: var(--bg-secondary);
+  --hatch-agent-bubble-bg: var(--ai-gray-1050);
+
+  color-scheme: dark;
+}
+
+/* 文字层级工具类（原站 text-* 令牌） */
+.muse-t-title-2-medium { font-size: 22px; line-height: 28px; font-weight: 500; }
+.muse-t-title-3        { font-size: 18px; line-height: 26px; font-weight: 400; }
+.muse-t-title-3-medium { font-size: 18px; line-height: 26px; font-weight: 500; }
+.muse-t-body           { font-size: 16px; line-height: 22px; font-weight: 400; }
+.muse-t-body-medium    { font-size: 16px; line-height: 22px; font-weight: 500; }
+.muse-t-body-status    { font-size: 17px; line-height: 22px; font-weight: 400; }
+.muse-t-response       { font-size: 16px; line-height: 26px; font-weight: 400; }
+.muse-t-subheadline    { font-size: 14px; line-height: 20px; font-weight: 400; }
+.muse-t-subheadline-medium { font-size: 14px; line-height: 20px; font-weight: 500; }
+.muse-t-footnote       { font-size: 13px; line-height: 18px; font-weight: 400; }
+.muse-t-footnote-medium { font-size: 13px; line-height: 18px; font-weight: 500; }
+.muse-t-caption-1      { font-size: 12px; line-height: 16px; font-weight: 400; }
+.muse-t-caption-2      { font-size: 11px; line-height: 13px; font-weight: 400; }
+.muse-t-tabular        { font-variant-numeric: tabular-nums; }

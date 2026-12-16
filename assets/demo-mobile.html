@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Muse 移动端样板（390×844 静态）</title>
+<link rel="stylesheet" href="muse-tokens.css">
+<link rel="stylesheet" href="muse-kit.css">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; justify-content: center; background: #e8e8ea; }
+  .app { position: relative; width: 390px; height: 844px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg-primary); }
+  .feed { flex: 1; min-height: 0; overflow-y: auto; padding: 72px 16px 200px; display: flex; flex-direction: column; gap: 8px; container-type: inline-size; }
+  .feed .muse-msg--user .muse-bubble { max-width: min(calc(78% + 16px), calc(100cqw - 44px)); }
+  .feed .muse-msg--agent .muse-bubble { max-width: 86%; }
+  .muse-msg--agent .muse-bubble { width: 100%; }
+  .suggest { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 1px dashed var(--text-quaternary);
+    border-radius: 10px; background: transparent; font: 400 15px/24px var(--font-sans); color: var(--text-primary); text-align: left; }
+  .app .muse-composer-layer { position: absolute; }
+  .lv { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .muse-topbar__icon.lv { width: 20px; height: 20px; }
+  .muse-tabbar__icon .lv { width: 21px; height: 21px; }
+  .chip-avatar { display: flex; align-items: center; justify-content: center; font-size: 30px; background: #ffe27a; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="muse-topfade"></div>
+
+  <!-- 顶栏：汉堡 / 头像芯片 / 邀请 -->
+  <div class="muse-topbar">
+    <button class="muse-topbtn" aria-label="打开聊天和旁聊">
+      <svg class="lv muse-topbar__icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+    <button class="muse-chip" aria-label="小M">
+      <div class="muse-chip__avatar chip-avatar">🐸</div>
+      <div class="muse-chip__name">小M</div>
+    </button>
+    <button class="muse-topbtn muse-topbtn--blur" aria-label="邀请">
+      <svg class="lv muse-topbar__icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-7-3-5 0M12 8c2-4 7-3 5 0"/></svg>
+    </button>
+  </div>
+
+  <!-- 聊天流 -->
+  <div class="feed muse-scroll">
+    <div class="muse-date">12月15日 22:41</div>
+    <div class="muse-msg muse-msg--user">
+      <div class="muse-bubble muse-bubble--user">帮我整理一下这周的待办事项。</div>
+    </div>
+    <div class="muse-date">8:32</div>
+    <div class="muse-msg muse-msg--agent">
+      <div class="muse-bubble muse-bubble--agent">
+        <p><strong>今日简报：</strong>两项待办，暂无临近截止。</p>
+        <ul>
+          <li>课程作业：周三前提交。</li>
+          <li>阅读计划：周五整理笔记。</li>
+        </ul>
+      </div>
+      <button class="suggest">就按这个安排来</button>
+    </div>
+  </div>
+
+  <!-- 输入胶囊 -->
+  <div class="muse-composer-layer">
+    <div class="muse-composer" role="group" aria-label="消息">
+      <div class="muse-composer__row">
+        <span class="muse-composer__placeholder">消息</span>
+        <textarea aria-label="消息" rows="1"></textarea>
+      </div>
+      <div class="muse-composer__left">
+        <button class="muse-iconbtn muse-iconbtn--elevated" aria-label="附加文件">
+          <svg class="lv" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="muse-composer__right">
+        <button class="muse-iconbtn muse-iconbtn--elevated" aria-label="语音输入一条消息">
+          <svg class="lv" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部标签栏 -->
+  <nav class="muse-tabbar" aria-label="主导航">
+    <a class="muse-tabbar__item" href="#" aria-label="聊天" aria-current="page"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H6l-3 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></span></a>
+    <a class="muse-tabbar__item" href="#" aria-label="动态"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg></span></a>
+    <a class="muse-tabbar__item" href="#" aria-label="点子"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-4 10c1 1 1.5 2 1.5 3h5c0-1 .5-2 1.5-3a6 6 0 0 0-4-10Z"/><path d="M10 20h4"/></svg></span></a>
+    <a class="muse-tabbar__item" href="#" aria-label="目标"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span></a>
+    <a class="muse-tabbar__item" href="#" aria-label="文件库"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></a>
+    <button class="muse-tabbar__item" aria-label="更多"><span class="muse-tabbar__icon"><svg class="lv" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
+  </nav>
+</div>
+</body>
+</html>
