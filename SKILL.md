@@ -1,6 +1,6 @@
 ---
 name: muse-ai-ui
-description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：桌面端与移动端两套应用外壳、设计令牌（浅色/深色）、聊天气泡/输入框/Dock/侧栏/底部标签栏/左抽屉/底部弹层/任务列表等组件规格、动效与缓动参数、落地页排版与营销区块。当需要复刻 Muse 风格界面、设计或改版 Muse 类 AI Agent 网页（桌面：左侧 Dock、会话侧栏、聊天流、右侧形象与任务面板；手机：60px 顶栏、底部标签栏、输入胶囊、Sheet 抽屉与弹层）、写对应 CSS/HTML，或对齐 Muse 的气泡圆角、按钮尺寸、字号层级、动效曲线时使用。Use when building, replicating, or restyling a Muse-style AI agent web UI on desktop or mobile (tokens, layout, components, motion, landing page).
+description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：桌面端与移动端两套应用外壳、设计令牌（浅色/深色）、聊天气泡/输入框/Dock/侧栏/底部标签栏/左抽屉/底部弹层/任务列表等组件规格、动效与缓动参数、落地页排版与营销区块。当需要复刻 Muse 风格界面、设计或改版 Muse 类 AI Agent 网页（桌面：左侧 Dock、会话侧栏、聊天流、右侧形象与任务面板；手机：60px 顶栏、底部标签栏、输入胶囊、Sheet 抽屉与弹层）、写对应 CSS/HTML，或对齐 Muse 的气泡圆角、按钮尺寸、字号层级、动效曲线、按钮文案与长文本溢出硬规则时使用。Use when building, replicating, or restyling a Muse-style AI agent web UI on desktop or mobile (tokens, layout, components, motion, landing page).
 ---
 
 # Muse UI 规范（muse.ai）
@@ -14,6 +14,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 | 取颜色、字号、圆角、阴影、间距 | `references/tokens.md` |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | `references/app-layout.md` |
 | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等规格 | `references/components.md` |
+| 按钮/标题/提示/报错/确认弹窗文案，按钮折行、长文本、i18n 与截断规则 | `references/content-rules.md` |
+| 自动检查按钮文案、折行、无障碍名与主 CTA 截断 | `scripts/check_content_rules.py`（`python scripts/check_content_rules.py <文件或目录>`） |
 | 过渡时长、缓动、关键帧、滚动动效、减弱动效 | `references/motion.md` |
 | 搭移动端应用外壳（顶栏、聊天流、输入胶囊、底栏、左抽屉、底部弹层） | `references/mobile.md` |
 | 移动端路由页（动态流、点子列表、目标、资源库）与二级页/弹层（设置根页+11 子页、文件库全视图与空间详情、空间/目标/动态/点子菜单与详情） | `references/mobile-routes.md` §1–§14 |
@@ -28,6 +30,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 - 圆角体系是「像素直写」：`rounded-N` = N px（4/6/8/10/12/16/18/20/22/24/28/32…），胶囊是 `rounded-full`。**不是** Tailwind 的 rem 圆角。
 - 间距基数 4px（`--spacing: 4px`），`h-9`=36、`h-11`=44、`h-12`=48、`size-6`=24、`size-7`=28、`size-8`=32、`size-9`=36、`size-10`=40、`size-14`=56。
 - 按钮：普通胶囊高 36px（`h-9 px-3.5 rounded-full text-subheadline-medium`），主提交高 44px（`h-11 w-full text-body-medium`），图标圆钮 24/28/32/36px（`size-6/7/8/9`）。悬停用 `brightness(.95)`、按下 `brightness(.90/.965)`，不改背景色。
+- 文案：按钮只写动作，默认单行不折行；中文2–6字、英文1–3词（硬上限8字/4词）；放不下先缩文案或把说明移到标题/辅助文字；只有显式 `.muse-btn--wrap` 才允许两行。
 - 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#fff`、深色 `#252628`。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
 - 输入框（应用内）：胶囊 `rounded-32`，毛玻璃 `bg #ffffffc2 + backdrop-blur 36px`，阴影 elevation-1，内边距 `px-3 py-3`，正文 `15px/24px`，左右圆形按钮 `size-8`。
 - 字体：`ui-sans-serif, system-ui, sans-serif`（系统字体栈，无自定义字体文件），字重 400/500/600 三档。
@@ -50,9 +53,11 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 
 1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）。
 2. 选布局：桌面应用 → `references/app-layout.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
-3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）。用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉。
+3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms。
-5. 交付前过一遍自检清单。
+5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
+6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`，先清掉 error，再处理 warning。
+7. 交付前过一遍自检清单。
 
 ## 自检清单
 
@@ -60,6 +65,10 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 - [ ] 正文没有用 14px 以下；聊天正文 16/26（`text-response`）或输入区 15/24。
 - [ ] 圆角落在 4 的倍数或 22/32 这几个站内值上，没有随手 6px/10px 混用（10 和 12 都有明确用途：任务行 10、会话行 12）。
 - [ ] 按钮是 36 或 44 高，或 24/28/32/36 的圆钮；悬停是亮度变化，不是换色。
+- [ ] 按钮文案默认单行、无 `<br>` 或自然折行；中文≤6字（硬上限8）、英文≤3词（硬上限4）；放不下时先缩文案或把说明移出按钮。
+- [ ] 主 CTA 未被省略号截断；两行例外只加 `.muse-btn--wrap` 并用 `min-height` + 上下内边距，不固定高度硬裁。
+- [ ] 仅图标按钮都有 `aria-label`；触屏命中区≥44×44px（视觉尺寸可保持 24/28/32/36）。
+- [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且无 error。
 - [ ] 气泡圆角 22px 且带角帽；用户气泡右对齐、助手气泡左对齐无头像。
 - [ ] 文本色只用 primary/secondary/tertiary 三级，没有自造灰。
 - [ ] 每个 transition 都是 150/200/300ms 之一，且带 `prefers-reduced-motion` 兜底。
@@ -74,6 +83,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 ## 明确的边界
 
 - 本库是样式规范，不包含业务逻辑、图标字形文件、字体文件；图标按线性风格自备。
+- `references/content-rules.md` 是为 AI 生成补充的项目约束（默认走按钮单行路线，两行只走 `.muse-btn--wrap`），不是 muse.ai 原站文案的实测记录；原站按钮样本仍以抓取/实测文档为准。
 - 站内 `--spacing-density`（.875/1/1.125）与 `--radius-density`（.5/1/1.2）是「紧凑/默认/宽松」三档主题，默认 1；复刻时不需要实现，除非要做密度切换。
 - 数值来自令牌与类名矩阵（移动端另加390×844设备模拟下的元素量测），非真机、非逐像素截图；若与原站差 1–2px，以原站截图为准并回写本文件。
 - 移动端覆盖主聊天、旁聊抽屉、更多弹层、状态弹层、动态/点子/目标/文件库四个路由页，以及邀请、设置（根页 + 11 个二级子页）、旁聊选项、对话操作菜单、消息菜单、空间下拉/空间选项、目标头部/行选项、动态版块编辑、动态单元选项、点子更多菜单、点子详情、文件库全部视图与空间详情；仍需注意的边界只有设置「退出」确认弹层（避免登出未点）、权限选择/连接器授权等更深一层浮层与 hover/active 瞬时态，清单见 `mobile-routes.md` §14。

@@ -4,6 +4,8 @@
 
 ## 1. 按钮
 
+> 文案与溢出硬规则：按钮标签默认单行，禁止自然折行和 `<br>`；中文目标 2–6 字（硬上限 8）、英文目标 1–3 词（硬上限 4）；放不下先缩文案或把说明移出按钮。完整规则见 `content-rules.md`，只有显式加 `.muse-btn--wrap` 的例外场景才允许两行。
+
 ### 1.1 胶囊按钮（主/次）
 
 基础串：`inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-0.5 rounded-full focus:not-focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50`
@@ -96,3 +98,6 @@
 - ❌ 输入框用直角或 12px 圆角；原站是 32px 全胶囊 + 毛玻璃。
 - ❌ 弹窗/面板用纯白；原站浮层是 `fill-blur-thick` 毛玻璃。
 - ❌ 用 accent 蓝做大面积背景；蓝色只出现在主按钮、链接、焦点、选中指示。
+- ❌ 按钮里塞解释性长句任其折成两行，或用 `<br>` 手动换行；默认单行，例外只用 `.muse-btn--wrap`。
+- ❌ 主 CTA 用省略号截断文案，或用固定高度 + `overflow: hidden` 把两行字裁掉；放不下先缩文案或把说明移出按钮。
+- ❌ 仅图标按钮没有 `aria-label`；视觉尺寸保持 24/28/32/36px，但触屏命中区需扩到至少 44×44px（可用 `.muse-hit-44`）。

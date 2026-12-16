@@ -49,6 +49,17 @@
 .muse-btn--glass:hover { filter: brightness(.99); }
 .muse-btn--glass:active { filter: brightness(.975); }
 
+/* 默认单行；仅显式加 .muse-btn--wrap 才允许两行（见 references/content-rules.md） */
+.muse-btn { max-width: 100%; }
+.muse-btn--wrap {
+  white-space: normal; height: auto; min-height: 36px;
+  padding-block: 8px; line-height: 20px;
+  text-wrap: balance; text-align: center;
+}
+.muse-btn--lg.muse-btn--wrap {
+  min-height: 44px; padding-block: 10px; line-height: 22px;
+}
+
 /* 圆图标按钮：24 / 28 / 32 / 36 */
 .muse-iconbtn {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -79,6 +90,19 @@
 .muse-field-help { margin-top: 8px; padding: 0 6px; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
 .muse-link { color: var(--hatch-accent); text-decoration: none; }
 .muse-link:hover, .muse-link:active { text-decoration: underline; }
+
+/* 文案与溢出辅助类（见 references/content-rules.md） */
+.muse-truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.muse-clamp-2, .muse-clamp-4 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.muse-clamp-2 { -webkit-line-clamp: 2; }
+.muse-clamp-4 { -webkit-line-clamp: 4; }
+.muse-hit-44 { position: relative; }
+@media (pointer: coarse) {
+  .muse-hit-44::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+  }
+}
 
 /* 侧栏搜索胶囊 */
 .muse-search {
