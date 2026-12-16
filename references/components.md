@@ -101,3 +101,8 @@
 - ❌ 按钮里塞解释性长句任其折成两行，或用 `<br>` 手动换行；默认单行，例外只用 `.muse-btn--wrap`。
 - ❌ 主 CTA 用省略号截断文案，或用固定高度 + `overflow: hidden` 把两行字裁掉；放不下先缩文案或把说明移出按钮。
 - ❌ 仅图标按钮没有 `aria-label`；视觉尺寸保持 24/28/32/36px，但触屏命中区需扩到至少 44×44px（可用 `.muse-hit-44`）。
+
+## 8. Windows 桌面版补充
+
+- 按钮、输入框、气泡、分段控件与列表行尺寸沿用上表，没有单独的Windows组件刻度。
+- Windows桌面版差异集中在壳层与设置弹窗：Dock因标题栏留白改用78px（`assets/muse-windows.css` 的 `.muse-dock--windows`）；设置主内容区 `min-w-[500px]` 在Windows下改为 `min-w-0`；设置关闭钮为28px高圆钮；通用页“开机运行”开关为 `h-5 w-9 rounded-full`（20×36px）。完整说明见 `windows-app.md`。

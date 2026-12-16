@@ -2,6 +2,8 @@
 
 骨架来自登录态实际 DOM：`div[data-slot=sidebar-wrapper] > [data-slot=flexbox] > 三栏 + Dock`。整页 `h-dvh w-dvw overflow-hidden`，滚动发生在各自的面板内部，不是 window。
 
+> Windows 桌面版差异（6.22.0.0）：Dock宽 **78px**（下图与下文默认值为Web端72px），顶部 `paddingTop=windowControlsTopInset`（原生标题栏注入，兜底 full-app 28px / thread 56px / 其他0），头像槽高72px含`pt-4`；`html[data-hatch-windows-app]` 会禁用 `<768px` 移动端检测并强制所有 `md:` 类生效，窗口再窄也不切成手机布局；设置主面板 `min-w-[500px]` 改 `min-w-0`。详见 `windows-app.md` 与 `assets/muse-windows.css`。
+
 ```
 ┌────┬──────────────┬────────────────────────────┬──────────────────┐
 │Dock│ 会话侧栏(可折叠) │        聊天列（居中 768）        │  右面板(≥312)     │
@@ -17,7 +19,7 @@
 
 | 项 | 规格 |
 | --- | --- |
-| 容器 | `absolute start-0 top-0 bottom-0 hidden md:flex flex-col z-[26]`，内容区左让位 `md:ms-[var(--hatch-shell-nav-inset,72px)]`（默认 72px） |
+| 容器 | `absolute start-0 top-0 bottom-0 hidden md:flex flex-col z-[26]`，内容区左让位 `md:ms-[var(--hatch-shell-nav-inset,72px)]`（Web默认72px；Windows桌面版为78px，见 `windows-app.md`） |
 | 纵向排布 | 上：`pt-4` 固定区（聊天图标）；中：`flex-1 overflow-y-auto scrollbar-hide`，内容 `my-auto` 垂直居中；下：`pb-1`（下载应用、设置） |
 | 项 | 整宽点击区，图标居中；系统图标底 `rounded-full bg-fill-secondary`（`dock-system-icon`，默认 opacity .95，hover/选中 1） |
 | 分组 | 系统区（聊天、搜索）→ 功能图标（动态、点子、目标、资源库）→ 分隔线 `h-px w-7 bg-fill-divider` → 空间图标（各自彩图，hover `scale(1.15)` 150ms ease-out）→ 「创建空间」＋按钮 |
@@ -90,6 +92,7 @@
 ## 7. 响应式与容器查询（移动端细则见 `mobile.md`）
 
 - 断点：`sm 640 / md 768 / lg 1024`（`rem` 基准 16px）。`md`（≥768px）是桌面/移动的分水岭：Dock 是 `hidden md:flex`，底部标签栏是 `md:hidden`。
+- Windows 桌面版例外：`html[data-hatch-windows-app]` 存在时移动端检测的媒体查询变成 `not all`，所有 `md:` 工具类被 `:where([data-hatch-windows-app] *)` 无条件复制生效，因此窗口缩到768px以下也不走本条移动端布局。
 - `<768px`（已实测）：不再有三栏，改为「60px 顶栏（汉堡36圆钮＋112×88头像芯片＋邀请36圆钮）＋全宽聊天流（`px-4`，内容宽=视口−32）＋底部悬浮输入胶囊（`rounded-32`、`px-3 py-3`、高58、左右贴边12、底边留66）＋52px 底部标签栏（6等分、图标盒28）」；旁聊侧栏变成宽75%（上限384px）的左抽屉，右面板变成可拖拽的底部弹层（`rounded-t-24`、最高85dvh）。详见 `mobile.md`。
 - `touch:` 变体：触屏设备上消息旁的操作栏改为常驻（`touch:static touch:scale-100 touch:opacity-100 touch:mb-0`），旁聊行的时间与「···」、气泡最大宽退回 78%；消息「更多」按钮 `size-7` 弹出的是底部弹层而非桌面 popover。
 - `@container/chat-feed`：气泡最大宽用容器宽度算 `min(calc(78% + 1rem), calc(100cqw - 2.75rem))`，右侧留 44px 操作栏位；移动端实测：用户气泡上限78%、助手气泡上限86%（助手气泡 `w-full`）。

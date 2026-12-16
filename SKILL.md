@@ -1,11 +1,11 @@
 ---
 name: muse-ai-ui
-description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：桌面端与移动端两套应用外壳、设计令牌（浅色/深色）、聊天气泡/输入框/Dock/侧栏/底部标签栏/左抽屉/底部弹层/任务列表等组件规格、动效与缓动参数、落地页排版与营销区块。当需要复刻 Muse 风格界面、设计或改版 Muse 类 AI Agent 网页（桌面：左侧 Dock、会话侧栏、聊天流、右侧形象与任务面板；手机：60px 顶栏、底部标签栏、输入胶囊、Sheet 抽屉与弹层）、写对应 CSS/HTML，或对齐 Muse 的气泡圆角、按钮尺寸、字号层级、动效曲线、按钮文案与长文本溢出硬规则时使用。Use when building, replicating, or restyling a Muse-style AI agent web UI on desktop or mobile (tokens, layout, components, motion, landing page).
+description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版UI规范库：桌面端与移动端两套应用外壳、Windows桌面版壳层差异（78px Dock、标题栏顶部留白、Optimistic本地字体、锁定桌面布局）、设计令牌（浅色/深色）、聊天气泡/输入框/Dock/侧栏/底部标签栏/左抽屉/底部弹层/任务列表等组件规格、动效与缓动参数、落地页排版与营销区块。当需要复刻 Muse 风格界面、设计或改版 Muse 类 AI Agent 网页或Windows桌面壳（Web桌面：左侧72px Dock、会话侧栏、聊天流、右侧形象与任务面板；Windows桌面应用：78px Dock、窗口顶部留白、强制桌面布局；手机：60px 顶栏、底部标签栏、输入胶囊、Sheet 抽屉与弹层）、写对应 CSS/HTML，或对齐 Muse 的气泡圆角、按钮尺寸、字号层级、动效曲线、按钮文案与长文本溢出硬规则时使用。Use when building, replicating, or restyling a Muse-style AI agent web UI on desktop or mobile or its Windows desktop shell (tokens, layout, components, motion, landing page, Windows titlebar inset, Optimistic AI fonts).
 ---
 
 # Muse UI 规范（muse.ai）
 
-数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。所有数值取自站点真实令牌与组件类或渲染计算值，不是目测。
+数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。2026-12-16 另静态解析本机安装的 Muse for Windows 6.22.0.0 MSIX 包（`Embed\hatch\index.html`、`Assets\Fonts`、原生 `Muse.Root/Core/Auth` 程序集与清单）补齐 Windows 桌面壳规范。所有数值取自站点真实令牌与组件类或渲染计算值，不是目测。
 
 **读哪个文件**
 
@@ -13,6 +13,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 | --- | --- |
 | 取颜色、字号、圆角、阴影、间距 | `references/tokens.md` |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | `references/app-layout.md` |
+| 搭 Windows 桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏顶部留白、本地 Optimistic 字体、强制桌面布局、Windows 设置项与原生桥接） | `references/windows-app.md` + `assets/muse-windows.css` |
 | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等规格 | `references/components.md` |
 | 按钮/标题/提示/报错/确认弹窗文案，按钮折行、长文本、i18n 与截断规则 | `references/content-rules.md` |
 | 自动检查按钮文案、折行、无障碍名与主 CTA 截断 | `scripts/check_content_rules.py`（`python scripts/check_content_rules.py <文件或目录>`） |
@@ -20,11 +21,11 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 | 搭移动端应用外壳（顶栏、聊天流、输入胶囊、底栏、左抽屉、底部弹层） | `references/mobile.md` |
 | 移动端路由页（动态流、点子列表、目标、资源库）与二级页/弹层（设置根页+11 子页、文件库全视图与空间详情、空间/目标/动态/点子菜单与详情） | `references/mobile-routes.md` §1–§14 |
 | 落地页（营销页、登录面板）结构、字号断点、按钮 | `references/landing.md` |
-| 直接拿现成 CSS | `assets/muse-tokens.css`、`assets/muse-kit.css`（含 `.muse-mobile` 相关类，以及路由页/二级弹层的 `.muse-route*`、`.muse-feed*`、`.muse-idea*`、`.muse-goal*`、`.muse-lib*`、`.muse-invite*`、`.muse-reactions*`、`.muse-menupop*`）；样板：`assets/demo.html`（桌面）、`assets/demo-mobile.html`（手机390×844主聊天）、`assets/demo-mobile-routes.html`（手机路由页+弹层） |
+| 直接拿现成 CSS | `assets/muse-tokens.css`、`assets/muse-kit.css`（含 `.muse-mobile` 相关类，以及路由页/二级弹层的 `.muse-route*`、`.muse-feed*`、`.muse-idea*`、`.muse-goal*`、`.muse-lib*`、`.muse-invite*`、`.muse-reactions*`、`.muse-menupop*`）；Windows桌面版补充层 `assets/muse-windows.css`；样板：`assets/demo.html`（桌面）、`assets/demo-mobile.html`（手机390×844主聊天）、`assets/demo-mobile-routes.html`（手机路由页+弹层） |
 
 ## 30 秒速查（最常被问的硬数字）
 
-- 底色：浅色 `#fcfcfc`（off-white），次级面 `#f3f4f5`；深色底 `#181819`，面板 `#28292b`。**默认浅色**。
+- 底色：浅色 `#fcfcfc`（off-white），次级面 `#f3f4f5`；深色底 `#181819`，面板 `#28292b`。Web默认浅色；**Windows桌面版首帧跟随系统 `prefers-color-scheme`**，原生可再切浅/深。
 - 强调色：`#0064d4`（blue-650），悬停 `#004eab`，深色模式 `#4b93ff`。
 - 主文字 `#111112`；次文字 `rgba(0,4,9,.59)`（`#00040996`）；三级 `rgba(0,7,17,.37)`。
 - 圆角体系是「像素直写」：`rounded-N` = N px（4/6/8/10/12/16/18/20/22/24/28/32…），胶囊是 `rounded-full`。**不是** Tailwind 的 rem 圆角。
@@ -33,9 +34,10 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 - 文案：按钮只写动作，默认单行不折行；中文2–6字、英文1–3词（硬上限8字/4词）；放不下先缩文案或把说明移到标题/辅助文字；只有显式 `.muse-btn--wrap` 才允许两行。
 - 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#fff`、深色 `#252628`。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
 - 输入框（应用内）：胶囊 `rounded-32`，毛玻璃 `bg #ffffffc2 + backdrop-blur 36px`，阴影 elevation-1，内边距 `px-3 py-3`，正文 `15px/24px`，左右圆形按钮 `size-8`。
-- 字体：`ui-sans-serif, system-ui, sans-serif`（系统字体栈，无自定义字体文件），字重 400/500/600 三档。
-- 动效：常用 150/200/300ms；标准曲线 `cubic-bezier(.4,0,.2,1)`，进场 `(0,0,.2,1)`，强曲线 `cubic-bezier(.15,1,.4,1)`；视图切换 100ms。
-- 聊天正文列 `max-w-3xl`（768px），右面板 `min-w-[312px]`，侧栏展开宽 280px，Dock 占位 72px。
+- 字体：Web端 `ui-sans-serif, system-ui, sans-serif`，无自定义字体文件；**Windows桌面版**通过 `data-hatch-windows-host` 启用本地 `Optimistic AI VF`（weight 400 600/400 italic）与 `Optimistic Mono VF`（300 800），回退 `system-ui`/`ui-monospace`；字重仍 400/500/600。
+- 动效：常用 150/200/300ms；标准曲线 `cubic-bezier(.4,0,.2,1)`，进场 `(0,0,.2,1)`，强曲线 `cubic-bezier(.15,1,.4,1)`；视图切换 100ms；Windows桌面版全屏遮罩/quick-search scrim 固定150ms。
+- 聊天正文列 `max-w-3xl`（768px），右面板 `min-w-[312px]`，侧栏展开宽 280px，Dock 占位 Web 端 72px、**Windows桌面版 78px**。
+- Windows桌面版：`html[data-hatch-windows-app]` 禁用移动端断点、强制所有 `md:` 桌面类生效，窗口缩到768px以下也不切手机布局；Dock顶部 `paddingTop=windowControlsTopInset`（原生注入，兜底 full-app 28px / thread 56px / 其他0），头像槽高72px含 `pt-4`；设置主面板 `min-w-[500px]` 改 `min-w-0`；聊天列最小默认宽480px；标题栏为WinUI `AppWindowTitleBar` 自绘（左图标+Muse，右系统最小化/最大化/关闭）。
 - 移动端（<768px）：顶栏高60px、左右按钮36px圆钮；内容列 `px-4`（左右16）；底栏高52（加安全区），6个入口等分，图标盒28；输入胶囊高58、`rounded-32`、左右贴边12、底边在底栏上方66；左抽屉宽75%（上限384）、底部弹层 `rounded-t-24`、最高80/85dvh、拖拽把手48×4；弹层开500ms/关300ms（`ease-in-out`）。
 - 移动端路由页：顶部32px占位 + 60px吸顶页头（标题34/40 600，滚动64px内缩到24px、背景层淡入）；右侧36px圆钮（svg21）。内容列 `max-w-[768px]`（资源库 `max-w-6xl`=1152），左右16；底部留白 `66px+safe`。动态条：图标40、标题18/26 500、正文16/22、动作栏高46；点子行：radius16、pad12、图标44、标题16/22 500、行尾24圆钮；目标行：radius12、pad 10/8、复选24（radius6）、追踪点6+光晕24（3.1s）、类别行高48；资源库卡片：squircle圆角19.9、预览16:10、信息条高65（图标44、标题13/18 600、副标12/16）、更多钮28。
 - 移动端二级弹层：底部弹层统一 `rounded-t-24`、底 `#fcfcfc`、把手48×4；行式弹层（旁聊选项/消息菜单）行高46、radius12、pad 12/16、图标盒20、文字16/22；设置行高44、radius12、图标盒24（svg18）、chevron18（svg14）、右间距 `ps-7` 标题；下拉菜单浮层（对话操作）最小宽224、radius16、pad6、项高36、图标盒20（svg15）、文字14/20、弹簧曲线150ms；消息菜单顶部是28×28表情钮（20px字，hover scale1.25）。
@@ -51,10 +53,10 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 
 ## 落地到代码的步骤
 
-1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）。
-2. 选布局：桌面应用 → `references/app-layout.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
-3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉。
-4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms。
+1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。
+2. 选布局：桌面应用 → `references/app-layout.md`；Windows桌面应用 → `references/app-layout.md` + `references/windows-app.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
+3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
+4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
 5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
 6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`，先清掉 error，再处理 warning。
 7. 交付前过一遍自检清单。
@@ -79,6 +81,9 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 - [ ] 移动端资源库卡片是 squircle 圆角（16px 基准，支持 `corner-shape` 时 19.9px）+ 1px 边框 + 16:10 预览 + 65px 信息条，不是普通 12px 圆角卡片。
 - [ ] 二级弹层只有底部弹层（圆角顶24）和锚定下拉菜单（radius16、最小宽224）两种；行式操作统一 46px 高、radius12、图标盒20，设置列表行是 44px 高、图标盒24；危险项（删除）文字 `#c01f37` 而不是整行红底。
 - [ ] 深色下没有残留浅色写死值：页面/弹层/卡片底是 `#181819` 而不是 `#fcfcfc` 或纯黑；圆钮底走 `--fill-secondary-elevated`（`rgba(255,255,255,.12)`）；危险项走 `--text-destructive`（深色 `#fa4758`）；资源库卡片描边深色是白6%；遮罩深色 `rgba(255,255,255,.06)`；切换只在 `<html>` 加 `.dark`，组件尺寸不变。
+- [ ] Windows桌面版首帧前已加 `data-hatch-windows-app` 与 `data-hatch-windows-host`；窗口缩到768px以下仍保持桌面Dock+三栏，没有切出手机底栏/Sheet。
+- [ ] Windows桌面版Dock宽78px、头像槽高72px；Dock顶部留白读 `windowControlsTopInset`（原生值，兜底全应用28px/独立会话56px），没有写死成所有窗口通用值。
+- [ ] Windows桌面版字体为 `Optimistic AI VF` / `Optimistic Mono VF` 并带回退；设置主面板 `min-width:0`；全屏遮罩/quick-search scrim 150ms；首帧主题跟随系统 `prefers-color-scheme`，标题栏颜色随主题同步。
 
 ## 明确的边界
 
@@ -88,7 +93,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web 端 UI 规范库：�
 - 数值来自令牌与类名矩阵（移动端另加390×844设备模拟下的元素量测），非真机、非逐像素截图；若与原站差 1–2px，以原站截图为准并回写本文件。
 - 移动端覆盖主聊天、旁聊抽屉、更多弹层、状态弹层、动态/点子/目标/文件库四个路由页，以及邀请、设置（根页 + 11 个二级子页）、旁聊选项、对话操作菜单、消息菜单、空间下拉/空间选项、目标头部/行选项、动态版块编辑、动态单元选项、点子更多菜单、点子详情、文件库全部视图与空间详情；仍需注意的边界只有设置「退出」确认弹层（避免登出未点）、权限选择/连接器授权等更深一层浮层与 hover/active 瞬时态，清单见 `mobile-routes.md` §14。
 - 手机原生 App 不在范围；所有移动端数值来自 Chromium 390×844 设备模拟，不是 iOS 真机。
-- 主题覆盖：浅色全量实测；深色已覆盖主聊天/四路由页/首批弹层，并在 2026-12-16 用真 Chrome `.dark` 复测设置子页（通用/浏览器/连接器）、更多/设置根页、文件库空间视图与菜单、空间详情、目标头部/行选项、动态编辑/单元选项、点子更多菜单/详情等关键二级界面；结论是尺寸全同、只有表面色变化，数值见 `mobile-routes.md` §9/§13、`app-layout.md` §8、`tokens.md` §3，`assets/muse-tokens.css` 的 `.dark` 块与实测一致。其余未逐页复测的二级界面按同一套语义令牌推导。
+- Windows桌面版数值来自2026-12-16本机安装的 `Facebook.Muse 6.22.0.0` MSIX包静态源码，不是登录态逐屏截图；原生WinUI登录/引导/错误恢复页不在Web Hatch令牌体系内。包内 Optimistic 字体文件不随仓库分发，复刻时需自备或使用系统字体回退。详见 `references/windows-app.md` §12。
+- 主题覆盖：浅色全量实测；深色已覆盖主聊天/四路由页/首批弹层，并在 2026-12-16 用真 Chrome `.dark` 复测设置子页（通用/浏览器/连接器）、更多/设置根页、文件库空间视图与菜单、空间详情、目标头部/行选项、动态编辑/单元选项、点子更多菜单/详情等关键二级界面；结论是尺寸全同、只有表面色变化，数值见 `mobile-routes.md` §9/§13、`app-layout.md` §8、`tokens.md` §3，`assets/muse-tokens.css` 的 `.dark` 块与实测一致。其余未逐页复测的二级界面按同一套语义令牌推导。Windows桌面版核心色令牌与Web一致，首帧读系统深浅色，原生 `setTheme()` 可再覆盖。
 
 ## 仓库与许可
 

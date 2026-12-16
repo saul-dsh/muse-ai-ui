@@ -104,8 +104,9 @@
 
 ## 4. 字体与字级
 
-- `--font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"`（系统栈，站点不加载自定义字体）
+- `--font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"`（Web系统栈，Web站点不加载自定义字体）
 - `--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`
+- Windows桌面版：`html[data-hatch-windows-host]` 把 `--font-optimistic` 覆盖为 `"Optimistic AI VF", system-ui, sans-serif`（本地woff2：400 600 normal display block + 400 italic block），`--font-optimistic-mono` 覆盖为 `"Optimistic Mono VF", ui-monospace, monospace`（300 800 normal display swap）；`body` 字族 `var(--font-optimistic),"Optimistic",system-ui,sans-serif`。字体文件不随仓库分发，缺失时按变量回退系统字体。详见 `windows-app.md` §3。
 - 字重：400 normal / 500 medium / 600 emphasized（无 700+，除极少数 bold 变体）
 - 字距：`--tracking-tight -.025em`；标题特调 `-.01em`（landing display）
 - 数字均用 `font-variant-numeric: tabular-nums`（右面板时间/频率）
@@ -164,3 +165,10 @@
 ## 8. 动效令牌
 
 `--ease-in: cubic-bezier(.4,0,1,1)` · `--ease-out: cubic-bezier(0,0,.2,1)` · `--ease-in-out: cubic-bezier(.4,0,.2,1)` · 站点另有强缓动 `cubic-bezier(.15,1,.4,1)`。详见 `motion.md`。
+
+## 9. Windows 桌面版
+
+- 颜色、字级、圆角、阴影令牌与Web端相同，不改数值；桌面版不引入第二套色板。
+- 首帧主题由内联脚本读取 `prefers-color-scheme` 切换 `.dark`/`.light`，原生 `setTheme()` 可再覆盖；支持 `blue/green/red/purple/pink/orange/monochrome` 强调色（`data-accent-color`）。
+- 桌面壳硬尺寸：Dock宽78px（Web 72px）、Dock头像槽高72px含`pt-4`、窗口顶部留白 `windowControlsTopInset`（兜底 full-app 28px / thread 56px / 其他0）、默认聊天列最小宽480px、设置主面板 `min-w-0`。
+- 字体覆盖与本地Optimistic字面见 §4、`windows-app.md` §3；CSS补充层见 `assets/muse-windows.css`。

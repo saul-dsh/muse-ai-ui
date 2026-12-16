@@ -22,6 +22,9 @@
 | `300ms` | 滚动条淡入 `duration-300`；Dock 按钮入场 `duration-300 ease-[cubic-bezier(.15,1,.4,1)]`；头像淡入 `duration-300 ease-out` |
 | `400ms` | 落地页头像「按住」计数动画 `.4s linear forwards`（`@property --landing-rebus-hold`） |
 | `500ms` | 落地页主题切换区块：`background-color, border-color, color, fill, stroke` `.5s ease-in-out` |
+| Windows桌面版特例 | 全屏对话框遮罩、内容区遮罩、`quick-search-scrim` 用 `[[data-hatch-windows-app]_&]:duration-150` 把源码类里的 `duration-1000` 覆盖为 **150ms**；Windows下不启用移动端抽屉/底部弹层500/300ms |
+
+> Windows 桌面版其余动效（150/200/300ms、曲线、Dock入场180ms、空间图标缩放150ms、减弱动效）与Web端相同，详见 `windows-app.md` §8。桌面版移动端检测被禁用，因此移动端Sheet动画不会在Windows窗口里出现。
 
 ## 3. 状态反馈（按钮/图标/行的默认动效）
 

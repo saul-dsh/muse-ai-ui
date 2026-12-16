@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Muse Windows 桌面版补充层 —— 取自 Muse for Windows 6.22.0.0 安装包
+   依赖：assets/muse-tokens.css、assets/muse-kit.css
+   使用：
+     <html data-hatch-windows-host>        启用 Windows 宿主字体变量
+     <html data-hatch-windows-app>         启用桌面应用布局修正
+     <aside class="muse-dock muse-dock--windows"> ... </aside>
+   字体文件不在仓库内提供；没有安装字体时按同名变量回退到 system-ui。
+   ========================================================================== */
+
+:root {
+  /* 原生窗口注入 windowControlsTopInset 前，全应用窗口的兜底值；
+     独立会话窗口（thread）用 56px，其他 surface 用 0 */
+  --muse-window-controls-inset: 28px;
+
+  /* Windows 桌面版与 Web 端不同的硬尺寸 */
+  --muse-windows-dock-width: 78px;
+  --muse-windows-dock-avatar-slot: 72px;
+  --muse-windows-chat-min-width: 480px;
+  --muse-windows-scrim-duration: 150ms;
+
+  /* Web 默认字体栈（原站 --font-optimistic 的 Web 值） */
+  --font-optimistic: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-optimistic-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* 原生壳注入 window.__hatchWindowsHost = true 后，页面脚本给 <html> 加此属性。
+   对应包内 3 个 FontFace：
+   Optimistic AI VF 400 600 normal block / 400 italic block
+   Optimistic Mono VF 300 800 normal swap */
+:root[data-hatch-windows-host] {
+  --font-optimistic: "Optimistic AI VF", system-ui, sans-serif;
+  --font-optimistic-mono: "Optimistic Mono VF", ui-monospace, monospace;
+}
+
+html[data-hatch-windows-host] body {
+  font-family: var(--font-optimistic), "Optimistic", system-ui, sans-serif;
+}
+
+html[data-hatch-windows-host] :is(code, pre, kbd, samp) {
+  font-family: var(--font-optimistic-mono), ui-monospace, monospace;
+}
+
+/* 桌面 Dock：78px 轨道 + 标题栏顶部留白。头像槽高 72px、
+   内缩 16px，用它承接原站 data-hatch-dock-avatar-slot。 */
+.muse-dock--windows {
+  width: var(--muse-windows-dock-width);
+  padding-top: var(--muse-window-controls-inset);
+  padding-bottom: 4px;
+}
+
+.muse-dock-avatar-slot {
+  flex: none;
+  height: var(--muse-windows-dock-avatar-slot);
+  padding-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Windows 桌面版把全屏遮罩 / quick-search scrim 统一压到 150ms；
+   原包内的类名是 duration-1000，这里给 kit 里的遮罩补一个对应覆盖。 */
+html[data-hatch-windows-app] .muse-sheet-overlay {
+  transition-duration: var(--muse-windows-scrim-duration);
+  animation-duration: var(--muse-windows-scrim-duration);
+}
+
+/* 设置页主内容区在 Windows 下允许继续缩窄（Web 原值 min-width:500px 改为 0）。 */
+.muse-settings-pane--windows {
+  min-width: 0;
+}
+
+/* Electron / Tauri / WebView 自绘标题栏时可直接用；WinUI 3 用 AppWindowTitleBar。
+   左侧图标与“Muse”文本保持垂直居中，右侧为系统最小化/最大化/关闭按钮。 */
+.muse-window-titlebar {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: var(--muse-window-controls-inset);
+  padding-inline: 12px;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.muse-window-titlebar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-optimistic), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.muse-window-titlebar__controls {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+/* 桌面应用在任意窗口宽度下都维持桌面布局，不启用移动端折叠；复刻页面时
+   不要给带 data-hatch-windows-app 的根节点套 <768px 的移动端媒体查询。 */
