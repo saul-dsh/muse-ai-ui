@@ -2,7 +2,7 @@
 
 骨架来自登录态实际 DOM：`div[data-slot=sidebar-wrapper] > [data-slot=flexbox] > 三栏 + Dock`。整页 `h-dvh w-dvw overflow-hidden`，滚动发生在各自的面板内部，不是 window。
 
-> Windows 桌面版差异（6.22.0.0）：Dock宽 **78px**（下图与下文默认值为Web端72px），顶部 `paddingTop=windowControlsTopInset`（原生标题栏注入，兜底 full-app 28px / thread 56px / 其他0），头像槽高72px含`pt-4`；`html[data-hatch-windows-app]` 会禁用 `<768px` 移动端检测并强制所有 `md:` 类生效，窗口再窄也不切成手机布局；设置主面板 `min-w-[500px]` 改 `min-w-0`。详见 `windows-app.md` 与 `assets/muse-windows.css`。
+> Windows 桌面版差异（6.33.100.0 安装包复核）：Dock宽 **78px**（下图与下文默认值为Web端72px），顶部 `paddingTop=windowControlsTopInset`（原生标题栏注入，兜底 full-app 28px / thread 56px / 其他0），顶部槽高72px=16px `pt-4` + 56px 内容，常规桌面下为空留白、**不放Logo**（仅在旁聊侧栏固定且聊天折叠等特定状态才放入口）；设置主面板 `min-w-[500px]` 改 `min-w-0`。详见 `windows-app.md` 与 `assets/muse-windows.css`。
 
 ```
 ┌────┬──────────────┬────────────────────────────┬──────────────────┐
@@ -15,16 +15,21 @@
 └────┴──────────────┴────────────────────────────┴──────────────────┘
 ```
 
-## 1. Dock（最左竖向图标栏）
+## 1. Dock（最左竖向图标栏，6.33.100.0 桌面版源码复核）
 
 | 项 | 规格 |
 | --- | --- |
-| 容器 | `absolute start-0 top-0 bottom-0 hidden md:flex flex-col z-[26]`，内容区左让位 `md:ms-[var(--hatch-shell-nav-inset,72px)]`（Web默认72px；Windows桌面版为78px，见 `windows-app.md`） |
-| 纵向排布 | 上：`pt-4` 固定区（聊天图标）；中：`flex-1 overflow-y-auto scrollbar-hide`，内容 `my-auto` 垂直居中；下：`pb-1`（下载应用、设置） |
-| 项 | 整宽点击区，图标居中；系统图标底 `rounded-full bg-fill-secondary`（`dock-system-icon`，默认 opacity .95，hover/选中 1） |
-| 分组 | 系统区（聊天、搜索）→ 功能图标（动态、点子、目标、资源库）→ 分隔线 `h-px w-7 bg-fill-divider` → 空间图标（各自彩图，hover `scale(1.15)` 150ms ease-out）→ 「创建空间」＋按钮 |
-| 空间图标 | `.space-icon.space-icon-no-shadow`（opacity .9，hover `filter: brightness(1.1)`，active `brightness(1.2)` 100ms），img `h-[90%] w-[90%] object-contain` |
-| 出现动效 | `[data-hatch-dock-rail][data-reveal-active=true] .hatch-dock-reveal-item { animation: .18s ease-out both hatch-dock-icon-reveal }`（`opacity 0 + translateX(-12px)` → 原位），`prefers-reduced-motion` 时关闭 |
+| 容器 | `div[data-hatch-dock]` `absolute start-0 top-0 bottom-0 hidden md:flex flex-col z-[26]`；`--hatch-shell-nav-inset` Windows桌面版 78px。外栏透明，右缘一条 `w-px` `bg-fill-divider`；外侧 `transition-shadow duration-200`，仅打开溢出菜单时切 `shadow-blur-elevation-03 bg-bg-primary`。 |
+| 纵向结构 | 顶部固定槽 `h-[72px]`（常态空白，不放Logo）；中段 `flex-1 overflow-y-auto scrollbar-hide` 内层 `my-auto` 垂直居中；底部工具区 `relative z-10 min-h-[125px] pb-1 mt-auto`，**无横向分隔线**，设置按钮贴底（距底4px）。 |
+| 响应式项高 | 桌面项高 `clamp(32px, calc(100/9 dvh - 304/9px), 56px)`（约 `(100dvh - 304px) / 9`，900px高时=56px，650px时≈38.4px），上下 `padding-block:5px`（`itemGap/2`，gap=10px），行间无额外 gap；**不是固定48px**。 |
+| 可视图标底 | `44×44 rounded-full`（`size=56 > 40` 时 `min(44,size)`）；未激活**透明**，hover / focus-visible / 激活统一 `bg-fill-secondary`（不是 elevated）；`transition:background-color,opacity 200ms`，按下态 `transition-duration:100ms`，**无缩放、无弹跳**。 |
+| 图标 | 静态/海报态字号 24px（`itemSize>40 ? 24 : round(2/3*itemSize)`）；Lottie 画框 32px；颜色 `text-text-primary`（不是 secondary），`.dock-system-icon` 默认 `opacity:.95`，hover / 激活 / 按下到 `1`。 |
+| 设置按钮 | 底部工具区唯一贴底项：整行可点、内层 44px 圆；常态就有底 `bg-fill-secondary-elevated`（深色 `bg-fill-primary`），hover `bg-fill-secondary`；图标本身是两横线菜单图标（不是独立主题切换钮）。 |
+| 系统图标动画 | 系统导航（Chat/Search/Feed/Ideas/Goals/Library/Connections）是内容语义化 Lottie 微动效（聊天气泡轻摆+三点依次弹出、搜索镜圈描出、目标打勾、资源库四形状描出、点子灯泡摇摆、连接双人晃动），60fps 约51–65帧=0.85–1.08s；`l2r`：pointerenter（在整行）或 focus 触发，播放中忽略重复触发，`onComplete` 停末帧并复位，离开后再进入可从头重播；切页不自动重播。 |
+| 分组 | 系统区（聊天、搜索）→ 功能/空间图标（动态、点子、目标、资源库、连接、Agent）→ 分隔线 `h-px w-7 bg-fill-divider` → 空间图标（各自彩图，hover `scale(1.15)` 150ms ease-out）→「创建空间」＋按钮；无未读角标时不显示，音频播放时当前来源底部才出现 4 条强调色波形。 |
+| 空间图标 | `.space-icon.space-icon-no-shadow`（opacity .9，hover `filter: brightness(1.1)`，active `brightness(1.2)` 100ms），img `h-[90%] w-[90%] object-contain`。 |
+| 出现动效 | `[data-hatch-dock-rail][data-reveal-active=true] .hatch-dock-reveal-item { animation: .18s ease-out both hatch-dock-icon-reveal }`（`opacity 0 + translateX(-12px)` → 原位），逐项延迟 `index*30ms`；底部设置项延迟 330ms；`prefers-reduced-motion` 关闭；只在首次挂载/首开跑一次，不随路由重播。 |
+| 提示气泡 | 每个 Dock 项包 Radix Tooltip：Provider `delayDuration:0`、`skipDelayDuration:1500`；content `side="right" sideOffset={-4}`，`rounded-8`，`text-caption-1`（12/16），`px-2 py-1.5`，`bg-fill-blur-thick` + `backdrop-blur-elevation-03`（blur 60px）+ `shadow-blur-elevation-03`，`text-text-primary`；内容 `gap-2` 放标签与快捷键（快捷键 `text-text-secondary`）；进场 `fade-in-0 zoom-in-95 slide-in-from-left-2`（150ms），无序文延迟。 |
 
 ## 2. 会话侧栏（“旁聊”面板）
 

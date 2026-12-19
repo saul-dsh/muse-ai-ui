@@ -30,6 +30,7 @@
 
 - 胶囊按钮：`transition` 不写死，直接 `hover:brightness-95 active:brightness-90`（浅色）/ `hover:brightness-110 active:brightness-95`（深色）；应用内更轻：`hover .99 → active .975`，深色 active `.90`。
 - 圆图标按钮：`hover:bg-fill-secondary`（或 `fill-secondary-elevated`）+ `active:brightness(.965)`（深色 `.9`）。
+- Dock 提示气泡：Radix Tooltip `fade-in-0 zoom-in-95 slide-in-from-left-2`（约150ms，从左侧 -8px 滑入并 95%→100% 放大），0延迟，`side=right sideOffset=-4`，`skipDelayDuration=1500`（在相邻项间快速移动时即时切换，不重复动画）；关闭淡出同上反向。
 - `.dock-system-icon`：默认 `opacity:.95`；`[data-active=true]`、`:hover`、`.group:hover` → `1`；`:active` → `1` 且 `transition-duration:.1s`。
 - 空间图标：`opacity:.9; transition: filter .2s`；hover `brightness(1.1)` + opacity 1；active `brightness(1.2)` + `transition: filter .1s`；外层 `group-hover:scale-[1.15]` 150ms ease-out。
 - 消息操作栏：`opacity-0 scale-95` → `group-hover/msg` / `focus-within` / `[data-state=open]` 时 `opacity-100 scale-100`，`transition-[opacity,scale]`（默认 150ms）。
@@ -38,6 +39,16 @@
 - 表情反应钮（消息菜单）：28×28 圆钮，`transition-transform` + `hover:scale-125`。
 - 资源库卡片：整卡 hover 叠一层 `fill-secondary-elevated-hover/50` 半透明遮罩（`transition-colors` 150ms）；行尾「更多选项」容器 `opacity-0` → `group-hover`/`group-focus-within` 时 `opacity-100`。
 - 滚动条滑块：`opacity-0` + `transition-opacity duration-300 ease-[ease]`；`group-hover/scroller` 时 `opacity-100 duration-0`（悬停即时出现）。
+- **Dock 系统导航图标（Muse 6.33.100.0 安装包反解 Lottie JSON 实测）**：`chat / search / feed / ideas / goals / library / connections` 不是静态 SVG，而是**按图标语义设计的一次性线性 Lottie 微动效**，不是把所有路径机械描一遍：
+  - `SystemChat` 65帧/60fps≈1.08s：4层，气泡层轻微旋转位移，3个点依次缩放弹出回弹（像“正在输入”提示）。
+  - `SystemSearch` 51帧≈0.85s：镜圈与手柄两条 trim path 描出。
+  - `SystemIdeas` 65帧：母控制层旋转，灯泡线稿 + 灯泡实心点 + 光线层 trim 描出。
+  - `SystemGoals` 65帧：母层旋转，勾选框与对勾 trim 描出（对勾最后画出）。
+  - `SystemLibrary` 65帧：圆、方、菱形、三角四个形状各自 trim path 依次描出。
+  - `SystemConnections` 60帧：双人组微旋转/缩放；`SystemFeed` 61帧：遮罩擦除式显影。
+  - 触发与重播（`l2r()` + `$fn`）：Lottie 懒加载，`pointerenter`（挂在整行点击区）或 `focus` 调 `play()`；**播放中重复触发会被忽略**（`s.current`），`onComplete` 调 `stop()` 复位，所以离开后再进入会从开头重播；**不在路由切换时自动重播、不做整图标缩放**。
+  - 尺寸：Lottie 画框 32px、渲染器 `svg`、`loop=false`、停末帧；深色下 Lottie 层 `dark:invert`。`SystemChat` 60fps/65帧；缩放系数 `SystemChat 1.063 / SystemSearch 1.048 / SystemFeed 1.008 / SystemIdeas .919 / SystemGoals .705 / SystemLibrary 1.023 / SystemConnections 1.006`，`SystemFeed` 起始帧6其余0。
+  - 无 Lottie 资源时的 SVG 近似原则：每个图标单独设计语义顺序（如首页屋顶→墙→门、打板眼廓→瞳孔落点、龙虎榜主星→副星、ETF上椭圆→圆柱→腰线、美股基线→走势→落点、消息池外环→内环→刻度→中心点、设置齿轮转半格并描出），总时长 0.6–0.9s，用一条缓和曲线，实心点睛只做一次 pop/pulse；不要整图标 `scale(1.08)`、不要按下回弹、不要每次切页延迟重描。
 
 ## 4. 关键帧
 
@@ -45,7 +56,7 @@
 
 | 名称 | 内容 | 备注 |
 | --- | --- | --- |
-| `hatch-dock-icon-reveal` | `0%{opacity:0;transform:translateX(-12px)} → 100%{opacity:1;transform:none}` | Dock `[data-reveal-active=true]` 时每项 `.18s ease-out both`，逐项 `--i` 延迟 |
+| `hatch-dock-icon-reveal` | `0%{opacity:0;transform:translateX(-12px)} → 100%{opacity:1;transform:none}` | Dock `[data-reveal-active=true]` 时每项 `.18s ease-out both`，`--i*n*30ms` 延迟（0/30/60…；底部设置项330ms）；仅首开，不随切页重播 |
 | `hatch-pane-enter-from-right` / `exit-to-right` | `translateX(20px)→0` / `0→20px` | 路由面板切页 |
 | `hatch-pane-scale-in` / `scale-out` | `scale(.985)→1` / `1→.985` | 面板缩放 |
 | `hatch-pane-view-transition-fade-in/out`、`hatch-full-page-shell-fade-in/out` | `opacity 0↔1` | 全页壳层 |
@@ -99,7 +110,10 @@
 - 触发时根节点挂 `[data-hatch-view-transition=...]`，各面板 `view-transition-name`：`hatch-chat`、`hatch-route-panel`、`hatch-content-panel`、`hatch-full-page-shell`、`hatch-dock`。
 - 组动画统一：`::view-transition-group(<name>) { animation-duration: .1s; animation-timing-function: cubic-bezier(.15,1,.4,1); overflow: hidden }`；引导流程用 `ease-out .1s`。
 - `hatch-full-chat-to-sidebar` / 反向：`hatch-dock` 组 `z-index:2` 且 `animation:.1s linear both hatch-view-transition-group-still`（Dock 不参与变形）。
-- `::view-transition-old/new(root)` 关闭默认交叉淡化（`animation: none; mix-blend-mode: normal`）。
+- 根快照完全不动：`::view-transition-old(root) / new(root) / group(root) { animation: none; mix-blend-mode: normal }`；`group(<name>)` 100ms `cubic-bezier(.15,1,.4,1)`、`overflow:hidden`、`object-fit:none; width/height:100%`。
+- 面板本体只做淡入淡出：旧面板 `80ms ease-out` fade-out，新面板 `80ms cubic-bezier(.15,1,.4,1)` fade-in；没有整页左右滑动、没有整页缩放。
+- 路由提交前预取：Dock 项 `onMouseEnter / onFocus` 调用路由预取；`startViewTransition` 回调里 `flushSync` 同步提交 React DOM。移动端或 `prefers-reduced-motion` 命中时直接跳过动画同步更新。
+- 跨文档多页应用不要套整页 `::view-transition-old/new(root)` 位移/缩放（要等新文档加载 + 整页截图，容易掉帧）；保持 Dock/顶栏静止，只让内容区 80–90ms 纯 opacity 淡入，并在悬停/聚焦时预取目标路由。
 
 ## 6. 落地页动效（GSAP ScrollTrigger）
 
