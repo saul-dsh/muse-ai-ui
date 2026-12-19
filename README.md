@@ -1,31 +1,95 @@
-# muse-ai-ui
+<p align="center">
+  <img src="assets/preview/hero.png" alt="muse-ai-ui — Muse UI design system, Agent Skill and CSS kit" width="100%">
+</p>
 
-把 [muse.ai](https://muse.ai)（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版界面拆成可复用的 **Agent Skill** 和现成 CSS：数据来自登录态真实 DOM与计算样式，覆盖桌面端、移动端、浅色/深色主题、四个路由页以及50+个二级页面和弹层；另含 Muse for Windows 6.22.0.0 安装包的桌面壳规范。
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f7cf6?style=flat-square"></a>
+  <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
+  <a href="references/windows-app.md"><img alt="Muse 6.33 verified" src="https://img.shields.io/badge/Muse-6.33%20verified-22c55e?style=flat-square"></a>
+  <a href="#覆盖范围"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
+  <a href="#核心令牌速览"><img alt="Themes" src="https://img.shields.io/badge/theme-Light%20%2F%20Dark-f59e0b?style=flat-square"></a>
+</p>
 
+<p align="center">
+  <b>把 muse.ai 的界面拆成可复用的设计规范、Agent Skill 与 CSS 组件库。</b><br>
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#预览">预览</a> ·
+  <a href="#覆盖范围">覆盖范围</a> ·
+  <a href="SKILL.md">SKILL.md</a> ·
+  <a href="assets/demo.html">桌面端样板</a> ·
+  <a href="assets/demo-mobile.html">移动端样板</a>
+</p>
+
+把 [muse.ai](https://muse.ai)（Meta 的个人 AI 助理 Muse）的 Web端、Windows桌面版与移动端界面，拆成可复用的 **Agent Skill**、设计规范与 CSS 组件库：数据来自登录态真实 DOM 与计算样式，覆盖桌面三栏、移动端路由页、浅色/深色主题与50+个二级页面及弹层。
+
+> [!WARNING]
 > 非 Meta 官方项目，与 muse.ai / Meta 无关联、未获背书。仓库内容仅用于学习、兼容实现和设计参考；muse.ai 的界面、名称与标识归其权利人所有，请勿直接搬运品牌素材或用于冒充官方产品。
 
-## 这是什么
+## 目录
 
-- **一个完整的设计规范库**：设计令牌、布局骨架、按钮/输入框/气泡/卡片/列表规格、字号层级、圆角、间距、阴影、动效曲线与关键帧，以及按钮文案、长文本溢出、国际化与截断硬规则。
-- **给 Agent 用的 Skill**：`SKILL.md` 按任务告诉 Agent 该读哪份参考文件，并附四条设计主线、代码落地步骤和交付前自检清单；`references/content-rules.md` 提供可直接执行的文案与布局约束。
-- **可以落地的文件**：`assets/muse-tokens.css` 保留原站令牌命名；`assets/muse-kit.css` 提供 `.muse-*` 组件类（含 `.muse-btn--wrap`、`.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`）；Windows桌面壳补充层 `assets/muse-windows.css` 提供78px Dock、标题栏留白、本地Optimistic字体变量与自绘标题栏工具类；三个静态 HTML 样板可直接在浏览器打开对照；`scripts/check_content_rules.py` 用标准库检查按钮折行、超长文案、图标按钮可访问名和主 CTA 截断。
+- [为什么值得用](#为什么值得用)
+- [预览](#预览)
+- [覆盖范围](#覆盖范围)
+- [快速开始](#快速开始)
+- [核心令牌速览](#核心令牌速览)
+- [仓库里有什么](#仓库里有什么)
+- [参考文档怎么读](#参考文档怎么读)
+- [文案与按钮硬规则](#文案与按钮硬规则)
+- [Windows桌面版专项](#windows桌面版专项)
+- [已知边界](#已知边界)
+- [贡献](#贡献)
+- [许可](#许可)
+
+## 为什么值得用
+
+- **给 Agent 的 Skill，不是一份散装文档**：`SKILL.md` 按任务告诉 Agent 该读哪份参考文件，并附四条设计主线、代码落地步骤与交付前自检清单；`references/content-rules.md` 把容易翻车的文案/按钮折行/截断规则写成可直接执行的约束。
+- **规范能落地成代码**：`assets/muse-tokens.css` 保留原站令牌命名，`assets/muse-kit.css` 提供 `.muse-*` 组件类，`assets/muse-windows.css` 补齐 Windows桌面壳；三个静态 HTML 样板可直接在浏览器打开对照。
+- **覆盖到细节**：从78px Dock、60px 吸顶页头、分段滑块、搜索胶囊、自绘滚动条，到气泡22px角帽、按钮36/44px高度、500/300ms 底部弹层、语义线性 Lottie 微动效，都有对应数值与实现参考。
+- **6.33版本已复核**：2026-12-19重读本机 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 安装包，复核 Dock、滚动条、分段控件、路由页、深色令牌与 Windows 主题桥接差异，并回写到 `SKILL.md` 与 `references/`。
+
+## 预览
+
+**桌面端 · 浅色 / 深色**
+
+<p align="center">
+  <a href="assets/demo.html"><img src="assets/preview/desktop-light.png" width="49%" alt="Muse 风格桌面端浅色样板：72px Dock、会话侧栏、聊天流与右侧面板"></a>
+  <a href="assets/demo.html"><img src="assets/preview/desktop-dark.png" width="49%" alt="Muse 风格桌面端深色样板"></a>
+</p>
+
+<p align="center"><sub>桌面端三栏 + Dock + 聊天气泡 + 右面板 · 点击打开 <code>assets/demo.html</code></sub></p>
+
+**移动端 · 390×844**
+
+<p align="center">
+  <a href="assets/demo-mobile.html"><img src="assets/preview/mobile-light.png" width="29%" alt="移动端主聊天浅色样板"></a>
+  &nbsp;
+  <a href="assets/demo-mobile.html"><img src="assets/preview/mobile-dark.png" width="29%" alt="移动端主聊天深色样板"></a>
+</p>
+
+<p align="center"><sub>移动端主聊天 · 浅色 / 深色 · 点击打开 <code>assets/demo-mobile.html</code></sub></p>
+
+<p align="center">
+  <a href="assets/demo-mobile-routes.html"><img src="assets/preview/mobile-routes.png" width="84%" alt="移动端路由页样板：动态、点子、目标等页面"></a>
+</p>
+
+<p align="center"><sub>移动端路由页：<code>/feed</code> 动态、<code>/ideas</code> 点子、<code>/goals</code> 目标 · 点击打开 <code>assets/demo-mobile-routes.html</code></sub></p>
 
 ## 覆盖范围
 
 | 范围 | 内容 |
 | --- | --- |
 | Web桌面端 | 左侧72px Dock、280px 会话侧栏、聊天流、输入框、右侧形象与任务面板、旁聊/消息菜单/邀请等弹层 |
-| Windows桌面版（6.22.0.0） | WinUI 3 + WebView2壳层：78px Dock、`windowControlsTopInset`标题栏顶部留白（原生注入，兜底全应用28px/独立会话56px）、本地Optimistic AI VF/Optimistic Mono VF字体、首帧跟随系统深浅色、绑定`data-hatch-windows-app`后禁用全部移动端断点、全屏遮罩/scrim 150ms、设置主面板`min-w-0`、Windows开机启动/快捷键/系统设置项、原生桥接字段与权限 |
+| Windows桌面版（6.22基线，6.33复核） | WinUI 3 + WebView2壳层：78px Dock、`windowControlsTopInset` 标题栏顶部留白（原生注入，兜底全应用28px/独立会话56px）、本地 Optimistic AI VF/Optimistic Mono VF 字体、首帧跟随系统深浅色、绑定 `data-hatch-windows-app` 后禁用全部移动端断点、全屏遮罩/scrim 150ms、设置主面板 `min-w-0`；6.33复核补充 Dock 语义线性 Lottie、主题三态与原生标题栏/窗口背景桥接 |
 | 移动端主界面 | 60px 顶栏、聊天流、58px 输入胶囊、52px 底部标签栏、左抽屉、底部弹层与状态弹层 |
 | 移动端路由页 | `/feed` 动态、`/ideas` 点子、`/goals` 目标、`/library/artifacts` 文件库 |
-| 二级页面与弹层 | 设置根页 + 11 个子页；文件库空间/文档/图片/视频/播客/系统文件与空间详情；空间菜单、目标选项、动态编辑、动态单元选项、点子更多菜单与详情；旁聊选项、消息菜单、对话操作菜单等 |
+| 二级页面与弹层 | 设置根页 + 11个子页；文件库空间/文档/图片/视频/播客/系统文件与空间详情；空间菜单、目标选项、动态编辑、动态单元选项、点子更多菜单与详情；旁聊选项、消息菜单、对话操作菜单等 |
 | 主题 | 浅色全量实测；深色覆盖主聊天、四个路由页、首批弹层，并复测设置子页、文件库、目标/动态/点子等关键二级界面 |
-| 动效 | 标准/进场/强曲线、菜单弹簧曲线、路由页标题滚动缩放、底部弹层开 500ms/关 300ms、抽屉 500/300ms、脉动点 3.1s、减弱动效兜底 |
+| 动效 | 标准/进场/强曲线、菜单弹簧曲线、路由页标题滚动缩放、底部弹层开500ms/关300ms、抽屉500/300ms、脉动点3.1s、Dock 语义线性 Lottie、减弱动效兜底 |
 | 文案与溢出 | 按钮默认单行、中文2–6字/英文1–3词（硬上限8字/4词）、`.muse-btn--wrap` 两行例外、主 CTA 不截断、标题/报错/空状态写法、触屏命中区与 i18n 兜底；附 `scripts/check_content_rules.py` |
 
-实测环境：Windows Chrome 登录态 + DevTools 设备模拟 `390×844`、DPR 2、触屏 iPhone UA；深色在真实页面给 `<html>` 加 `.dark` 后直接量测。Web桌面数据取自真实渲染 DOM 与样式表；Windows桌面壳数据取自本机安装的 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` MSIX 包内 `Embed\hatch\index.html`、字体目录、i18n 与原生 `Muse.Root/Core/Auth` 程序集（静态分析）。采集日期：2026-12-15/16。
+实测环境：2026-12-15/16 在 Windows Chrome 登录态 + DevTools 设备模拟 `390×844`、DPR 2、触屏 iPhone UA 采集；深色在真实页面给 `<html>` 加 `.dark` 后直接量测。Web桌面数据取自真实渲染 DOM 与样式表；Windows桌面壳基线取自本机 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` MSIX 包内 `Embed\hatch\index.html`、字体目录、i18n 与原生 `Muse.Root/Core/Auth` 程序集（静态分析）；2026-12-19在 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 上复核关键差异。
 
-## 快速使用
+## 快速开始
 
 ### 1. 作为 Agent Skill 安装
 
@@ -49,11 +113,33 @@ git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
 <link rel="stylesheet" href="assets/muse-kit.css">
 ```
 
-默认浅色；在 `<html>` 或任意祖先加 `.dark`（也支持 `data-theme="dark"`）切深色。Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。直接打开以下样板查看效果：
+默认浅色；在 `<html>` 或任意祖先加 `.dark`（也支持 `data-theme="dark"`）切深色。Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。
 
-- `assets/demo.html`：桌面端三栏 + Dock + 聊天气泡 + 右面板
-- `assets/demo-mobile.html`：移动端主聊天 390×844
-- `assets/demo-mobile-routes.html`：移动端 /feed、/ideas、/goals、/library 与消息菜单
+最小示例：
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/muse-tokens.css">
+  <link rel="stylesheet" href="assets/muse-kit.css">
+</head>
+<body class="muse">
+  <button class="muse-btn muse-btn--primary">新建对话</button>
+  <div class="muse-bubble muse-bubble--agent">已整理好今天的待办。</div>
+</body>
+</html>
+```
+
+直接打开以下样板查看效果：
+
+| 样板 | 内容 |
+| --- | --- |
+| [`assets/demo.html`](assets/demo.html) | 桌面端三栏 + Dock + 聊天气泡 + 右面板 |
+| [`assets/demo-mobile.html`](assets/demo-mobile.html) | 移动端主聊天 390×844 |
+| [`assets/demo-mobile-routes.html`](assets/demo-mobile-routes.html) | 移动端 `/feed`、`/ideas`、`/goals`、`/library` 与消息菜单 |
 
 ### 3. 生成后检查文案与按钮溢出
 
@@ -62,26 +148,6 @@ python scripts/check_content_rules.py assets/ path/to/page.html
 ```
 
 脚本只用 Python 标准库，检查按钮内 `<br>`、超长文案、仅图标按钮缺少可访问名、按钮内联 `white-space: normal` 未走 `.muse-btn--wrap`、主 CTA 使用省略/截断类，以及 `.muse-btn` 是否缺少 `white-space: nowrap`。有 error 时退出码为 1，可以直接接进 CI 或交付前检查。
-
-## 目录
-
-| 路径 | 内容 |
-| --- | --- |
-| `SKILL.md` | Agent 入口：读文件表、30 秒速查、设计语言四条主线、落地步骤、自检清单、边界 |
-| `references/tokens.md` | 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows桌面版令牌差异 |
-| `references/app-layout.md` | 桌面端应用外壳与右侧任务面板布局（含Windows桌面版Dock/断点差异提示） |
-| `references/windows-app.md` | Muse for Windows 6.22.0.0壳层规范：宿主标记、本地Optimistic字体、WinUI标题栏与`windowControlsTopInset`、78px Dock、强制桌面布局、Windows设置项、原生桥接、复刻步骤与自检 |
-| `references/components.md` | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等（含Windows桌面版补充） |
-| `references/content-rules.md` | 按钮/标题/提示/报错文案，单行与两行例外、长文本截断、触屏命中区、i18n 与自检清单 |
-| `references/motion.md` | 时长、缓动、关键帧、滚动动效、减弱动效 |
-| `references/mobile.md` | 移动端应用外壳、聊天流、输入胶囊、底栏、抽屉、弹层 |
-| `references/mobile-routes.md` | 移动端路由页、设置子页、文件库全视图与二级弹层实测（§1–§14） |
-| `references/landing.md` | 营销落地页与登录面板 |
-| `assets/muse-tokens.css` | 浅色/深色设计令牌 |
-| `assets/muse-kit.css` | 可直接用的 `.muse-*` 组件类，含移动端路由页与二级弹层补充类、`.muse-btn--wrap` 与文案溢出辅助类 |
-| `assets/muse-windows.css` | Windows桌面版补充层：78px Dock、标题栏留白变量、自绘标题栏工具类、Optimistic字体变量、150ms遮罩与设置面板`min-width:0` |
-| `scripts/check_content_rules.py` | 标准库检查脚本：按钮折行/超长文案/图标按钮可访问名/主 CTA 截断/CSS nowrap |
-| `assets/demo*.html` | 桌面端、移动端、移动端路由页三个静态样板 |
 
 ## 核心令牌速览
 
@@ -93,20 +159,94 @@ python scripts/check_content_rules.py assets/ path/to/page.html
 | 次文字 | `rgba(0,4,9,.59)` | `rgba(242,247,255,.53)` |
 | 主操作蓝 | `#0064d4` | `#1793ff` |
 | 危险红 | `#c01f37` | `#fa4758` |
-| 助手气泡 | `#ffffff` | `#1f1f20` |
+| 助手气泡 | `#e9eaeb` | `#1f1f20` |
 | 用户气泡 | `#cbe5ff` | `#0074e8` |
 
-更多令牌、组件尺寸与动效参数见 `references/`。
+更多令牌、组件尺寸与动效参数见 [`references/tokens.md`](references/tokens.md)、[`references/components.md`](references/components.md) 与 [`references/motion.md`](references/motion.md)。
+
+## 仓库里有什么
+
+```text
+muse-ai-ui/
+├── SKILL.md                    # Agent 入口：读文件表、30秒速查、设计主线、落地步骤、自检清单
+├── references/
+│   ├── tokens.md               # 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows令牌差异
+│   ├── app-layout.md           # 桌面端应用外壳与右侧任务面板布局
+│   ├── windows-app.md          # Windows桌面壳：Dock、标题栏留白、字体、桥接、6.33复核
+│   ├── components.md           # 按钮、输入框、气泡、分段控件、任务行、Dock图标
+│   ├── content-rules.md        # 文案、按钮折行、长文本截断、触屏命中区、i18n
+│   ├── motion.md               # 时长、缓动、关键帧、滚动动效、Dock Lottie、减弱动效
+│   ├── mobile.md               # 移动端外壳、聊天流、输入胶囊、底栏、抽屉、弹层
+│   ├── mobile-routes.md        # 四个路由页、设置11子页、文件库全视图与二级弹层
+│   └── landing.md              # 营销落地页与登录面板
+├── assets/
+│   ├── muse-tokens.css         # 浅色/深色设计令牌
+│   ├── muse-kit.css            # 可直接用的 .muse-* 组件类与文案溢出辅助类
+│   ├── muse-windows.css        # Windows桌面版补充层：78px Dock、标题栏留白、自绘标题栏
+│   ├── demo.html               # 桌面端静态样板
+│   ├── demo-mobile.html        # 移动端主聊天静态样板
+│   ├── demo-mobile-routes.html # 移动端路由页与弹层静态样板
+│   └── preview/                # README 预览图与社交预览图
+├── scripts/
+│   └── check_content_rules.py  # 标准库检查脚本：按钮折行/超长文案/可访问名/主CTA截断/CSS nowrap
+├── LICENSE
+└── README.md
+```
+
+## 参考文档怎么读
+
+| 你正在做 | 先读 |
+| --- | --- |
+| 接一个 Agent 任务、不确定从哪份文件开始 | [`SKILL.md`](SKILL.md) |
+| 取颜色、字号、圆角、阴影、间距 | [`references/tokens.md`](references/tokens.md) |
+| 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | [`references/app-layout.md`](references/app-layout.md) |
+| 搭 Windows桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏留白、本地 Optimistic 字体） | [`references/windows-app.md`](references/windows-app.md) + [`assets/muse-windows.css`](assets/muse-windows.css) |
+| 写按钮、输入框、气泡、分段控件、任务行、Dock 图标 | [`references/components.md`](references/components.md) |
+| 写按钮/标题/提示/报错/确认弹窗文案，或处理折行/截断 | [`references/content-rules.md`](references/content-rules.md) |
+| 查过渡时长、缓动、关键帧、Dock Lottie | [`references/motion.md`](references/motion.md) |
+| 搭移动端外壳、聊天流、输入胶囊、底栏、抽屉、弹层 | [`references/mobile.md`](references/mobile.md) |
+| 写移动端路由页、设置子页、文件库与二级弹层 | [`references/mobile-routes.md`](references/mobile-routes.md) |
+| 写营销落地页或登录面板 | [`references/landing.md`](references/landing.md) |
+
+## 文案与按钮硬规则
+
+- **按钮只写动作**：默认单行，中文目标2–6字、英文目标1–3词；硬上限8字/4词。放不下先缩文案，或把说明移到标题/辅助文字。
+- **两行只走显式例外**：禁止在按钮里写 `<br>` 或依赖自然折行；确需两行时只用 `.muse-btn--wrap`，并用 `min-height` + 上下内边距，不固定高度硬裁。
+- **主 CTA 不截断**：主按钮禁止省略号截断；长文本改用 `.muse-truncate`、`.muse-clamp-2/4` 或辅助说明。
+- **可访问性硬约束**：仅图标按钮必须有 `aria-label`；触屏命中区≥44×44px（视觉尺寸可保持24/28/32/36px）。
+
+| 不建议 | 推荐 |
+| --- | --- |
+| 按钮写“确认并继续下一步操作” | 按钮写“继续”，把说明放到正文或辅助文字 |
+| 按钮内用 `<br>` 强制换两行 | 缩到单行；确需两行只用 `.muse-btn--wrap` |
+| 主 CTA 用省略号截断 | 主 CTA 完整显示；辅助信息截断 |
+| 仅图标按钮没有可访问名 | 加 `aria-label="关闭"`，并按需扩大命中区 |
+
+## Windows桌面版专项
+
+- **布局**：78px Dock、顶部72px槽位留白、中段垂直居中、底部工具区贴底；`data-hatch-windows-app` 禁用移动端断点，窗口缩到768px以下仍保持桌面三栏。
+- **标题栏**：WinUI 3 `AppWindowTitleBar` 自绘；顶部留白读取 `windowControlsTopInset`（原生注入，兜底全应用28px/独立会话56px），用于 Dock 轨道、独立线程/全屏页高度与浮层避让。
+- **字体**：Windows宿主专属 `Optimistic AI VF` 与 `Optimistic Mono VF`；仓库不包含字体文件，缺少字体时用相同 CSS 变量回退到 `system-ui` / `ui-monospace`。
+- **主题**：首帧跟随系统 `prefers-color-scheme`，支持 `system` / `light` / `dark` 三态并监听系统变化；应用内切换与系统变化都通过原生桥接同步标题栏和窗口背景，固定明暗偏好不被系统主题回调刷回。
+- **动效**：全屏遮罩/quick-search scrim 固定150ms；6.33 Dock 系统导航图标为语义化线性 Lottie 微动效（60fps 约0.85–1.08s，进入整行/聚焦触发，播放中不打断）。
+
+复刻步骤、原生桥接字段与自检清单见 [`references/windows-app.md`](references/windows-app.md)。
 
 ## 已知边界
 
 - 手机原生 App 不在范围，所有移动端数值来自 Chromium 设备模拟，不是 iOS 真机。
-- Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 包静态源码，不是登录态逐屏截图；原生WinUI登录/引导/错误恢复页不在Web Hatch令牌体系内；包内Optimistic字体文件与Meta图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 `references/windows-app.md` §12。
+- Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 包静态源码与 `6.33.100.0` 复核，不是登录态逐屏截图；原生 WinUI 登录/引导/错误恢复页不在 Web Hatch 令牌体系内；包内 Optimistic 字体文件与 Meta 图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 [`references/windows-app.md`](references/windows-app.md) §12。
 - 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active 过渡帧；非中文界面文案差异。
-- 这是 2026-12-16 的页面快照。muse.ai 后续改版后，以实际页面为准更新本仓库。
+- 这是 2026-12-15/16 的页面快照，Windows桌面版补充至 2026-12-19 的6.33复核。muse.ai 后续改版后，以实际页面为准更新本仓库。
 - `references/content-rules.md` 是为 AI 生成补充的项目约束，不是 muse.ai 原站文案实测；默认采用按钮单行路线，两行只走 `.muse-btn--wrap` 显式例外。
 - 文档中花括号 `{...}` 的日期、百分比、设备名、助手名、服务域名等均为脱敏占位；不含任何账号凭证、Cookie 或真实个人数据。
+
+## 贡献
+
+欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。提交前请运行 `scripts/check_content_rules.py`，并在 PR 里写清采集版本、环境与复现路径。
 
 ## 许可
 
 本仓库的文档、CSS 与示例代码采用 [MIT License](LICENSE)。第三方名称与界面设计相关权利归其各自权利人所有。
+
+README 版面参考了社区流行的 [Best-README-Template](https://github.com/othneildrew/Best-README-Template)、[Standard Readme](https://github.com/richardlitt/standard-readme) 与 [VitePress](https://vitepress.dev/) / [Starlight](https://starlight.astro.build/) 的首页结构。
