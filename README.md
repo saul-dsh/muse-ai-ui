@@ -144,12 +144,13 @@ git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
 ### 3. 生成后检查文案与按钮溢出
 
 ```bash
+python scripts/sync_tokens.py --check
 python scripts/check_content_rules.py assets/ path/to/page.html
 python scripts/check_content_rules.py assets/ --json
 python -m unittest discover -s tests -v
 ```
 
-脚本只依赖 Python 标准库，要求 Python 3.9+（CI 跑 3.9/3.11/3.13），检查：
+两个脚本只依赖 Python 标准库，要求 Python 3.9+（CI 跑 3.9/3.11/3.13）。`sync_tokens.py --check` 校验 `tokens/tokens.json` 生成的 CSS/README/文档表格没有漂移；`check_content_rules.py` 检查：
 
 - `<button>`、`role="button"` 与 `input[type="button|submit|reset"]` 的 `<br>`、可见文案字数（`.sr-only`/`hidden` 等隐藏文本不计入）与句末标点；
 - 可访问名称：仅图标按钮必须提供 `aria-label` 或能解析到非空文本的 `aria-labelledby`（不再用 `title` 兜底）；组件白名单类先查名称再豁免文案规则；
@@ -171,24 +172,31 @@ python -m unittest discover -s tests -v
 
 ## 核心令牌速览
 
+<!-- TOKENS:core:start — generated from tokens/tokens.json -->
+
 | 令牌 | 浅色 | 深色 |
 | --- | --- | --- |
-| 页面底色 | `#fcfcfc` | `#181819` |
-| 次级面 | `#f3f4f5` | `#28292b` |
-| 主文字 | `#111112` | `#ffffff` |
-| 次文字 | `rgba(0,4,9,.59)` | `rgba(242,247,255,.53)` |
-| 主操作蓝 | `#0064d4` | `#1793ff` |
-| 危险红 | `#c01f37` | `#fa4758` |
-| 助手气泡 | `#e9eaeb` | `#1f1f20` |
-| 用户气泡 | `#cbe5ff` | `#0074e8` |
+| 页面底色 · `--bg-primary` | `#fcfcfc` | `#181819` |
+| 次级底 · `--bg-secondary` | `#f3f4f5` | `#181819` |
+| 次级面 · `--fill-secondary` | `#f3f4f5` | `#28292b` |
+| 主文字 · `--text-primary` | `#111112` | `#fff` |
+| 次文字 · `--text-secondary` | `#00040996` | `#f2f7ff87` |
+| 主操作蓝 · `--hatch-primary-action-background` | `#0064d4` | `#1793ff` |
+| 危险红 · `--text-destructive` | `#c01f37` | `#fa4758` |
+| 助手气泡 · `--hatch-agent-bubble-bg` | `#e9eaeb` | `#1f1f20` |
+| 用户气泡 · `--chat-user-bubble` | `#cbe5ff` | `#0074e8` |
 
-更多令牌、组件尺寸与动效参数见 [`references/tokens.md`](references/tokens.md)、[`references/components.md`](references/components.md) 与 [`references/motion.md`](references/motion.md)。
+<!-- TOKENS:core:end -->
+
+更多令牌、组件尺寸与动效参数见 [`references/tokens.md`](references/tokens.md)、[`references/components.md`](references/components.md) 与 [`references/motion.md`](references/motion.md)。令牌以 [`tokens/tokens.json`](tokens/tokens.json) 为单一数据源，修改后运行 `python scripts/sync_tokens.py` 重新生成 CSS 与文档表格；CI 会校验是否漂移。
 
 ## 仓库里有什么
 
 ```text
 muse-ai-ui/
 ├── SKILL.md                    # Agent 入口：读文件表、30秒速查、设计主线、落地步骤、自检清单
+├── tokens/
+│   └── tokens.json             # 设计令牌单一数据源：基础色板、语义色、深色覆盖、字级与文档表定义
 ├── references/
 │   ├── tokens.md               # 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows令牌差异
 │   ├── app-layout.md           # 桌面端应用外壳与右侧任务面板布局
@@ -200,7 +208,7 @@ muse-ai-ui/
 │   ├── mobile-routes.md        # 四个路由页、设置11子页、文件库全视图与二级弹层
 │   └── landing.md              # 营销落地页与登录面板
 ├── assets/
-│   ├── muse-tokens.css         # 浅色/深色设计令牌
+│   ├── muse-tokens.css         # 由 tokens.json 生成的浅色/深色设计令牌（勿手改）
 │   ├── muse-kit.css            # 可直接用的 .muse-* 组件类与文案溢出辅助类
 │   ├── muse-windows.css        # Windows桌面版补充层：78px Dock、标题栏留白、自绘标题栏
 │   ├── demo.html               # 桌面端静态样板
@@ -208,12 +216,14 @@ muse-ai-ui/
 │   ├── demo-mobile-routes.html # 移动端路由页与弹层静态样板
 │   └── preview/                # README 预览图与社交预览图
 ├── scripts/
+│   ├── sync_tokens.py          # 从 tokens.json 生成 CSS/文档表格并校验漂移
 │   └── check_content_rules.py  # 标准库检查脚本：按钮/可访问名/截断/图片alt/CSS级联检查
 ├── tests/
 │   ├── fixtures/               # 合法、违规、CSS 覆盖与豁免样例
-│   └── test_check_content_rules.py
+│   ├── test_check_content_rules.py
+│   └── test_sync_tokens.py     # 令牌生成、解析链、漂移检测与退出码测试
 ├── .github/
-│   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：样板检查 + 单元测试
+│   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：令牌漂移 + 样板检查 + 单元测试
 ├── LICENSE
 └── README.md
 ```
@@ -268,14 +278,15 @@ muse-ai-ui/
 
 ## 贡献
 
-欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。提交前请运行：
+欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。改令牌只改 `tokens/tokens.json` 并运行 `python scripts/sync_tokens.py`，不要手改生成文件。提交前请运行：
 
 ```bash
+python scripts/sync_tokens.py --check
 python scripts/check_content_rules.py assets/
 python -m unittest discover -s tests -v
 ```
 
-并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6。
+并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6，令牌变更需同步更新 `tokens/tokens.json`。
 
 ## 许可
 

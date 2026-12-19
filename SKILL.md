@@ -11,7 +11,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 | 要做的事 | 读 |
 | --- | --- |
-| 取颜色、字号、圆角、阴影、间距 | `references/tokens.md` |
+| 取颜色、字号、圆角、阴影、间距 | `references/tokens.md`；改令牌数值只改 `tokens/tokens.json` 再运行 `python scripts/sync_tokens.py` |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | `references/app-layout.md` |
 | 搭 Windows 桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏顶部留白、本地 Optimistic 字体、强制桌面布局、Windows 设置项与原生桥接） | `references/windows-app.md` + `assets/muse-windows.css` |
 | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等规格 | `references/components.md` |
@@ -32,7 +32,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - 间距基数 4px（`--spacing: 4px`），`h-9`=36、`h-11`=44、`h-12`=48、`size-6`=24、`size-7`=28、`size-8`=32、`size-9`=36、`size-10`=40、`size-14`=56。
 - 按钮：普通胶囊高 36px（`h-9 px-3.5 rounded-full text-subheadline-medium`），主提交高 44px（`h-11 w-full text-body-medium`），图标圆钮 24/28/32/36px（`size-6/7/8/9`）。悬停用 `brightness(.95)`、按下 `brightness(.90/.965)`，不改背景色。
 - 文案：按钮只写动作，默认单行不折行；中文2–6字、英文1–3词（硬上限8字/4词）；放不下先缩文案或把说明移到标题/辅助文字；只有显式 `.muse-btn--wrap` 才允许两行。
-- 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#fff`、深色 `#252628`。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
+- 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#e9eaeb`、深色 `#1f1f20`（`--hatch-agent-bubble-bg`；旧令牌 `--chat-agent-bubble` 为 `#fff`/`#252628`，DOM 实际不取它）。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
 - 输入框（应用内）：胶囊 `rounded-32`，毛玻璃 `bg #ffffffc2 + backdrop-blur 36px`，阴影 elevation-1，内边距 `px-3 py-3`，正文 `15px/24px`，左右圆形按钮 `size-8`。
 - 字体：Web端 `ui-sans-serif, system-ui, sans-serif`，无自定义字体文件；**Windows桌面版**通过 `data-hatch-windows-host` 启用本地 `Optimistic AI VF`（weight 400 600/400 italic）与 `Optimistic Mono VF`（300 800），回退 `system-ui`/`ui-monospace`；字重仍 400/500/600。
 - 动效：常用 150/200/300ms；标准曲线 `cubic-bezier(.4,0,.2,1)`，进场 `(0,0,.2,1)`，强曲线 `cubic-bezier(.15,1,.4,1)`；视图切换 100ms；Windows桌面版全屏遮罩/quick-search scrim 固定150ms。**Dock系统导航图标是语义化线性Lottie微动效（6.33实测：60fps约0.85–1.08s，进入整行/聚焦触发，播放中不打断、播完后再进入可重播，切页不自动重播；整图标不做scale弹跳，SVG近似按图标设计语义顺序，0.6–0.9s）**。
@@ -54,13 +54,13 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 ## 落地到代码的步骤
 
-1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。
+1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。需要改令牌数值时只改 `tokens/tokens.json`，运行 `python scripts/sync_tokens.py` 重新生成 CSS、README 核心表和 `references/tokens.md` 的生成表，再用 `python scripts/sync_tokens.py --check` 确认无漂移。
 2. 选布局：桌面应用 → `references/app-layout.md`；Windows桌面应用 → `references/app-layout.md` + `references/windows-app.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
 3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
 5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
 6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`（Python 3.9+；退出码 0=通过、1=有 error、2=路径无效或无文件；`--json` 输出 schema 2.0），先清掉 error，再处理 warning；确需豁免时用同行 `<!-- muse-check-ignore: CODE | 理由 -->` / `/* muse-check-ignore: CODE | 理由 */`，不要往白名单加类名。
-7. 交付前过一遍自检清单；改了脚本后运行 `python -m unittest discover -s tests -v`。
+7. 交付前过一遍自检清单；改过令牌后运行 `python scripts/sync_tokens.py --check`，改了脚本后运行 `python -m unittest discover -s tests -v`。
 
 ## 自检清单
 
@@ -72,6 +72,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 主 CTA 未被省略号截断；两行例外只加 `.muse-btn--wrap` 并用 `min-height` + 上下内边距，不固定高度硬裁。
 - [ ] 仅图标按钮都有可访问名称（`aria-label` 或能解析到非空文本的 `aria-labelledby`，不再接受 `title` 兜底）；触屏命中区≥44×44px；`img` 有 `alt`。
 - [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且退出码为 0（无 error；路径写错会返回 2，不能当成通过）。
+- [ ] 改动过 `tokens/tokens.json` 时，已运行 `python scripts/sync_tokens.py` 且 `python scripts/sync_tokens.py --check` 退出码为 0。
 - [ ] 气泡圆角 22px 且带角帽；用户气泡右对齐、助手气泡左对齐无头像。
 - [ ] 文本色只用 primary/secondary/tertiary 三级，没有自造灰。
 - [ ] 每个 transition 都是 150/200/300ms 之一，且带 `prefers-reduced-motion` 兜底。
