@@ -205,6 +205,9 @@ muse-ai-ui/
 │   ├── tokens.md               # 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows令牌差异
 │   ├── evidence.md             # 证据分级（A/B/C/D/P）、采集方法、版本矩阵与方法论边界
 │   ├── coverage.md             # 覆盖率矩阵：逐界面/弹层的主题、状态、证据等级与未覆盖清单
+│   ├── accessibility.md        # 可访问性：焦点管理、live region、ARIA、对比度缺口、减弱动效、验收清单
+│   ├── states.md               # 组件状态矩阵：默认/交互/禁用/加载/错误/空态/长文案/RTL/减弱动效
+│   ├── mobile-device-checklist.md # 移动端真机验证清单（iOS Safari / Android Chrome 当前待测）
 │   ├── app-layout.md           # 桌面端应用外壳与右侧任务面板布局
 │   ├── windows-app.md          # Windows桌面壳：Dock、标题栏留白、字体、桥接、6.33复核
 │   ├── components.md           # 按钮、输入框、气泡、分段控件、任务行、Dock图标
@@ -228,7 +231,7 @@ muse-ai-ui/
 │   ├── fixtures/               # 合法、违规、CSS 覆盖与豁免样例
 │   ├── test_check_content_rules.py
 │   ├── test_sync_tokens.py     # 令牌生成、解析链、漂移检测与退出码测试
-│   └── test_docs_links.py      # 文档相对链接、证据等级块与覆盖率矩阵结构测试
+│   └── test_docs_links.py      # 文档链接、证据等级块、覆盖率/状态矩阵、可访问性与真机清单结构测试
 ├── .github/
 │   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：令牌漂移 + 样板检查 + 单元测试
 ├── LICENSE
@@ -240,6 +243,9 @@ muse-ai-ui/
 | 你正在做 | 先读 |
 | --- | --- |
 | 核对某条结论的来源、证据等级、采集方法或没覆盖哪些界面 | [`references/evidence.md`](references/evidence.md) + [`references/coverage.md`](references/coverage.md) |
+| 写键盘焦点、弹层焦点陷阱、Esc、aria-live、ARIA、对比度与减弱动效 | [`references/accessibility.md`](references/accessibility.md) |
+| 补齐 loading / error / empty / 长文案 / 中英混排 / RTL 等状态 | [`references/states.md`](references/states.md) |
+| 做移动端 iOS Safari / Android Chrome 真机验收与回填 | [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md) |
 | 接一个 Agent 任务、不确定从哪份文件开始 | [`SKILL.md`](SKILL.md) |
 | 取颜色、字号、圆角、阴影、间距 | [`references/tokens.md`](references/tokens.md) |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | [`references/app-layout.md`](references/app-layout.md) |
@@ -256,7 +262,7 @@ muse-ai-ui/
 - **按钮只写动作**：默认单行，中文目标2–6字、英文目标1–3词；硬上限8字/4词。放不下先缩文案，或把说明移到标题/辅助文字。
 - **两行只走显式例外**：禁止在按钮里写 `<br>` 或依赖自然折行；确需两行时只用 `.muse-btn--wrap`，并用 `min-height` + 上下内边距，不固定高度硬裁。
 - **主 CTA 不截断**：主按钮禁止省略号截断；长文本改用 `.muse-truncate`、`.muse-clamp-2/4` 或辅助说明。
-- **可访问性硬约束**：仅图标按钮必须有 `aria-label`；触屏命中区≥44×44px（视觉尺寸可保持24/28/32/36px）。
+- **可访问性硬约束**：仅图标按钮必须有可访问名（`aria-label` 或能解析到非空文本的 `aria-labelledby`）；触屏命中区≥44×44px（视觉尺寸可保持24/28/32/36px）；弹层焦点陷阱、Esc 关闭、关闭后焦点归还、聊天 `aria-live` 策略与对比度边界见 [`references/accessibility.md`](references/accessibility.md)。
 
 | 不建议 | 推荐 |
 | --- | --- |
@@ -278,10 +284,11 @@ muse-ai-ui/
 ## 已知边界
 
 - 逐项覆盖率、证据等级与完整未覆盖清单见 [`references/coverage.md`](references/coverage.md) 与 [`references/evidence.md`](references/evidence.md)；本段只是摘要。
-- 移动端数值来自 Chromium 390×844 设备模拟，不是 iOS Safari/Android Chrome 真机；手机原生 App 不在范围，安全区/软键盘为换算与模拟结论。
+- 移动端数值来自 Chromium 390×844 设备模拟，不是 iOS Safari/Android Chrome 真机；手机原生 App 不在范围，安全区/软键盘为换算与模拟结论。真机验证分栏、执行步骤与待填记录见 [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md)，当前 iOS Safari / Android Chrome 两栏均为“未测”。
 - Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 静态基线 + `6.33.100.0` 关键差异复核（静态源码，复核项见 [`windows-app.md` §13](references/windows-app.md#6-33-recheck)），不是登录态逐屏截图，也不是 6.33 全量重测；原生 WinUI 登录/引导/错误恢复页不在 Web Hatch 令牌体系内；包内 Optimistic 字体文件与 Meta 图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 [`references/windows-app.md`](references/windows-app.md) §12。
 - 深色数据主要通过真实页面强制加 `.dark` 量测，只覆盖关键界面；未逐页复测的二级界面为令牌推导，不等同于设置菜单切换、持久化与系统主题监听路径。
-- 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active/pressed 过渡帧；键盘焦点管理/减弱动效运行时验证；非中文界面文案差异。
+- 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active/pressed 过渡帧；键盘焦点管理/减弱动效运行时验证；非中文界面文案差异。各组件的状态补齐规则已写入 [`references/states.md`](references/states.md)，焦点/live region/对比度规则已写入 [`references/accessibility.md`](references/accessibility.md)，但它们属于 P 级规范要求或对标核验，运行时焦点陷阱、Esc、焦点归还、读屏播报与多宽度渲染仍待浏览器自动化补测。
+- 可访问性对比度按 sRGB 相对亮度手算：浅色三级/四级文字、深色三级文字与深色主按钮白字（`#fff` on `#1793ff`，约3.16:1）不达 WCAG 2.2 AA 普通文字4.5:1；三级/四级只用于占位/非关键辅助，深色主按钮处理方案见 [`references/accessibility.md`](references/accessibility.md) §6。
 - 这是 2026-12-15/16 的页面快照，Windows桌面版补充至 2026-12-19 的 6.33 关键差异复核。muse.ai 后续改版后，以实际页面为准更新本仓库。
 - `references/content-rules.md` 的证据等级为 P（项目自定规范），不是 muse.ai 原站文案实测；默认采用按钮单行路线，两行只走 `.muse-btn--wrap` 显式例外。
 - 文档中花括号 `{...}` 的日期、百分比、设备名、助手名、服务域名等均为脱敏占位；原始采集快照未入库，不含任何账号凭证、Cookie 或真实个人数据；预览图均为仓库静态样板渲染，不是原站截图。

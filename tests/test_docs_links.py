@@ -6,13 +6,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_DOCS = [
+    "accessibility.md",
     "app-layout.md",
     "components.md",
     "content-rules.md",
+    "coverage.md",
     "landing.md",
-    "mobile.md",
+    "mobile-device-checklist.md",
     "mobile-routes.md",
+    "mobile.md",
     "motion.md",
+    "states.md",
     "tokens.md",
     "windows-app.md",
 ]
@@ -71,6 +75,75 @@ class DocsConsistencyTests(unittest.TestCase):
         self.assertIn('<a id="6-33-recheck"></a>', windows)
         self.assertIn("## 13. 6.33 关键差异复核", windows)
         self.assertIn("不是登录态逐屏截图", windows)
+
+    def test_accessibility_doc_covers_focus_live_regions_and_contrast(self):
+        text = (ROOT / "references" / "accessibility.md").read_text(encoding="utf-8")
+        for token in (
+            "aria-modal",
+            "inert",
+            "Esc",
+            "归还",
+            "aria-live",
+            "aria-busy",
+            "role=\"alert\"",
+            "WCAG 2.2 AA",
+            "深色主按钮",
+            "prefers-reduced-motion",
+            "44×44px",
+            "states.md",
+            "mobile-device-checklist.md",
+            "forced-colors",
+        ):
+            self.assertIn(token, text)
+        self.assertIn(".muse-sr-only", (ROOT / "assets" / "muse-kit.css").read_text(encoding="utf-8"))
+
+    def test_states_matrix_has_required_columns_and_component_rows(self):
+        text = (ROOT / "references" / "states.md").read_text(encoding="utf-8")
+        header = next(line for line in text.splitlines() if line.startswith("| 组件组"))
+        for column in (
+            "默认",
+            "Hover",
+            "Active",
+            "Focus",
+            "Disabled",
+            "Loading",
+            "Error",
+            "Empty",
+            "长文案 / 混排",
+            "RTL",
+            "减弱动效",
+        ):
+            self.assertIn(column, header)
+        for group in (
+            "胶囊按钮",
+            "图标圆钮",
+            "输入框 / 聊天输入胶囊",
+            "聊天气泡",
+            "分段控件",
+            "列表行 / 任务行",
+            "Dock 项",
+            "底部弹层 / 对话框",
+            "菜单 / 下拉项",
+            "设置行 / 开关",
+            "资源库卡片",
+        ):
+            self.assertIn(group, text)
+        self.assertNotIn("none 状态只靠颜色", text)
+
+    def test_mobile_device_checklist_is_explicitly_untested_and_split_by_platform(self):
+        text = (ROOT / "references" / "mobile-device-checklist.md").read_text(encoding="utf-8")
+        for token in (
+            "iOS Safari 真机",
+            "Android Chrome 真机",
+            "未测",
+            "待填",
+            "16px",
+            "visualViewport",
+            "interactive-widget",
+            "env(safe-area-inset-bottom)",
+            "回填",
+        ):
+            self.assertIn(token, text)
 
 
 if __name__ == "__main__":

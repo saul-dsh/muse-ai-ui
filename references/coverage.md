@@ -1,8 +1,10 @@
 # 覆盖率矩阵与未覆盖清单
 
+> **证据等级**：A+B/C/D（原站渲染、源码、安装包静态分析与推导的项目结论）与 P（项目自定规范）混合；本表只汇总逐项覆盖与缺口，每行具体等级见“等级”列，分级定义与版本矩阵见 [`evidence.md`](evidence.md)。
+
 图例：**✅** 已逐项采集；**◐** 关键代表/部分实测；**○** 仅原站源码、类名或静态规则可见；**—** 未测 / 未覆盖；**N/A** 不适用。证据等级 A/B/C/D/P 的含义与采集环境见 [`evidence.md`](evidence.md)。
 
-所有 Web 数值来自 Windows 本机 Chrome 登录态；移动端为 Chrome DevTools 390×844 设备模拟 + 无头 Chrome 量测，**不是 iOS / Android 真机**。深色数据是在真实页面强制加 `<html>.dark` 后量测，不等于设置菜单切换路径；“键盘焦点”“减弱动效”列的 `○` 只表示源码里读到对应规则，未做逐页交互验证。
+所有 Web 数值来自 Windows 本机 Chrome 登录态；移动端为 Chrome DevTools 390×844 设备模拟 + 无头 Chrome 量测，**不是 iOS / Android 真机**。深色数据是在真实页面强制加 `<html>.dark` 后量测，不等于设置菜单切换路径；“键盘焦点”“减弱动效”列的 `○` 只表示源码里读到对应规则，未做逐页交互验证。各组件的状态补齐与可访问性要求（含焦点管理、live region、对比度）见 [`states.md`](states.md)、[`accessibility.md`](accessibility.md)；移动端真机验证分栏与待填记录见 [`mobile-device-checklist.md`](mobile-device-checklist.md)，当前为未测。
 
 ## 1. 覆盖率矩阵
 
@@ -34,13 +36,14 @@
 ## 2. 未覆盖与已知缺口
 
 - **交互深水区**：设置「退出」确认弹层（刻意未点，避免退出登录态）；设置浏览器权限项右侧各选择弹层；连接器连接/授权流程；`创建空间`之外的创建按钮预填与创建后流程；图片 tile 的 context menu；空间「更多选项 → 移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页。
-- **状态**：hover / active / pressed 过渡帧与瞬时色未逐帧采集；键盘焦点管理（焦点陷阱、关闭后归还、Esc、`aria-expanded`/`aria-modal`/`aria-live`、焦点顺序）、减弱动效运行时行为未逐页验证，均需要后续浏览器自动化补测。
-- **移动真机**：iOS Safari / Android Chrome 真机未测；安全区 `env(safe-area-inset-*)`、软键盘弹出时的可视高度与输入框避让、iOS 输入框字号、滚动锁定与手势关闭目前只有类名/模拟/推导依据。
+- **状态**：hover / active / pressed 过渡帧与瞬时色未逐帧采集；键盘焦点管理（焦点陷阱、关闭后归还、Esc、`aria-expanded`/`aria-modal`/`aria-live`、焦点顺序）、减弱动效运行时行为未逐页验证，均需要后续浏览器自动化补测。要求与逐组件补齐规则已写在 [`accessibility.md`](accessibility.md) 与 [`states.md`](states.md)（B 级已确认 + P 级补齐），不是运行时通过。
+- **移动真机**：iOS Safari / Android Chrome 真机未测；安全区 `env(safe-area-inset-*)`、软键盘弹出时的可视高度与输入框避让、iOS 输入框字号、滚动锁定与手势关闭目前只有类名/模拟/推导依据，按 [`mobile-device-checklist.md`](mobile-device-checklist.md) 执行并回填后再升级覆盖率。
+- **可访问性对比度**：按 sRGB 相对亮度手算，浅色三级/四级文字、深色三级文字与深色主按钮白字不达 WCAG 2.2 AA 普通文字4.5:1；处理边界见 [`accessibility.md`](accessibility.md) §6。
 - **Windows**：仅有 MSIX 静态分析，没有登录态逐屏截图；6.33 只做关键差异复核，不是全量重测；UIA 可访问名称、高对比度模式（`forced-colors`）、多显示器 DPI 缩放、触摸板手势、托盘菜单、原生 Toast 样式、不同 Windows 版本标题栏按钮像素差异未测。
 - **主题**：未逐页复测的深色界面为 D 级令牌推导；账号通过 `<html>` 内联 `--chat-*` 自定义聊天配色时，内联优先级高于 `.dark`，见 [`tokens.md`](tokens.md) §3。
 - **国际化**：非中文界面文案、RTL 布局、超长翻译未采集。
 - **原生 App**：手机原生 App 不在范围，本库只覆盖 Web 界面；Windows 原生壳内登录/引导页不在 Hatch 令牌体系内。
-- **自动化**：多宽度浏览器渲染检查、视觉回归与交互测试尚未接入（见 `tests/` 当前只覆盖内容规则脚本与令牌生成脚本）。
+- **自动化**：多宽度浏览器渲染检查、视觉回归与交互测试尚未接入（`tests/` 当前覆盖内容文案规则、令牌生成与文档链接一致性）。
 
 ## 3. 维护方式
 

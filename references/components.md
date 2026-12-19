@@ -1,6 +1,6 @@
 # 组件规格（类名 → 数值）
 
-> **证据等级**：A+B（原站真实类名串 + 登录态渲染计算值，浅色为主；深色差异来自 2026-12-16 关键界面复测）+ C（§8 Windows 6.22 基线/6.33 关键差异静态复核）。未逐页复测的状态、平台差异及其他补充规则属于 D/P；逐项状态见 [`coverage.md`](coverage.md)，分级定义见 [`evidence.md`](evidence.md)。
+> **证据等级**：A+B（原站真实类名串 + 登录态渲染计算值，浅色为主；深色差异来自 2026-12-16 关键界面复测）+ C（§8 Windows 6.22 基线/6.33 关键差异静态复核）。未逐页复测的状态、平台差异及其他补充规则属于 D/P；逐项状态见 [`coverage.md`](coverage.md)，分级定义见 [`evidence.md`](evidence.md)。各组件的 loading / error / empty / 长文案 / RTL / 减弱动效补齐规则见 [`states.md`](states.md)，焦点与可访问性硬约束见 [`accessibility.md`](accessibility.md)。
 
 所有「配方」都是原站真实类名串的翻译；`h-9`=36px、`size-8`=32px、`rounded-16`=16px（见 `tokens.md` §5/§6）。浅色为默认，括号里是深色差异。
 

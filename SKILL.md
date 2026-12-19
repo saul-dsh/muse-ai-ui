@@ -13,6 +13,9 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 | --- | --- |
 | 取颜色、字号、圆角、阴影、间距 | `references/tokens.md`；改令牌数值只改 `tokens/tokens.json` 再运行 `python scripts/sync_tokens.py` |
 | 核对证据等级、采集方法、覆盖矩阵与未测缺口 | `references/evidence.md` + `references/coverage.md` |
+| 键盘焦点、弹层焦点陷阱/Esc/焦点归还、aria-live、ARIA、对比度与减弱动效 | `references/accessibility.md` |
+| 补组件的 loading / error / empty / 长文案 / 中英混排 / RTL / 减弱动效状态 | `references/states.md` |
+| 移动端 iOS Safari / Android Chrome 真机验收、记录与回填 | `references/mobile-device-checklist.md` |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | `references/app-layout.md` |
 | 搭 Windows 桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏顶部留白、本地 Optimistic 字体、强制桌面布局、Windows 设置项与原生桥接） | `references/windows-app.md` + `assets/muse-windows.css` |
 | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等规格 | `references/components.md` |
@@ -57,11 +60,12 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。需要改令牌数值时只改 `tokens/tokens.json`，运行 `python scripts/sync_tokens.py` 重新生成 CSS、README 核心表和 `references/tokens.md` 的生成表，再用 `python scripts/sync_tokens.py --check` 确认无漂移。
 2. 选布局：桌面应用 → `references/app-layout.md`；Windows桌面应用 → `references/app-layout.md` + `references/windows-app.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
-3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
+3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区/屏幕阅读器文本可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`、`.muse-sr-only`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
 5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
 6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`（Python 3.9+；退出码 0=通过、1=有 error、2=路径无效或无文件；`--json` 输出 schema 2.0），先清掉 error，再处理 warning；确需豁免时用同行 `<!-- muse-check-ignore: CODE | 理由 -->` / `/* muse-check-ignore: CODE | 理由 */`，不要往白名单加类名。
 7. 交付前过一遍自检清单；改过令牌后运行 `python scripts/sync_tokens.py --check`，改了脚本后运行 `python -m unittest discover -s tests -v`。
+8. 可访问性与状态：按 `references/accessibility.md` 实现焦点陷阱、`aria-modal`、Esc 关闭与焦点归还、菜单 `aria-expanded`/方向键、聊天流 `role="log"` + `aria-busy` + 独立状态播报；按 `references/states.md` 补齐 loading/error/empty/长文案/RTL/减弱动效；不要在缺少令牌时自造数值。移动端上线前按 `references/mobile-device-checklist.md` 在 iOS Safari / Android Chrome 真机回填，未回填前不要把模拟结论写成真机实测。
 
 ## 自检清单
 
@@ -72,6 +76,12 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 按钮文案默认单行、无 `<br>` 或自然折行；中文≤6字（硬上限8）、英文≤3词（硬上限4）；放不下时先缩文案或把说明移出按钮。
 - [ ] 主 CTA 未被省略号截断；两行例外只加 `.muse-btn--wrap` 并用 `min-height` + 上下内边距，不固定高度硬裁。
 - [ ] 仅图标按钮都有可访问名称（`aria-label` 或能解析到非空文本的 `aria-labelledby`，不再接受 `title` 兜底）；触屏命中区≥44×44px；`img` 有 `alt`。
+- [ ] 弹层 `role="dialog" aria-modal="true"` + `aria-labelledby`；打开焦点进入、Tab 循环、背景 `inert`、Esc 关闭、关闭后焦点归还触发器（嵌套逐层归还）；菜单触发器 `aria-expanded`/`aria-haspopup`，`↑/↓/Home/End/Enter/Esc` 可用。
+- [ ] 聊天流 `role="log"`；流式回复只加 `aria-busy`，用单独 `.muse-sr-only` 状态节点播报「生成中/完成」，不逐 token 刷屏；错误用 `role="alert"` 或状态节点且只播报一次。
+- [ ] 每个组件补齐 default / hover / active / focus-visible / disabled；表单、列表、弹层、聊天补 loading / error / empty（见 `references/states.md`）；状态不能只靠颜色表达。
+- [ ] 长文案/中英混排/URL/代码块不撑破容器；产品支持 RTL 时用逻辑属性并镜像方向图标；减弱动效下没有位移、缩放、连续脉动或自动播放的 Lottie。
+- [ ] 对比度：正文/关键控件达 WCAG 2.2 AA；三级/四级文字只做占位或非关键辅助；深色主按钮白字缺口按 `references/accessibility.md` §6 处理（改深色前景或压深背景），不要忽略。
+- [ ] 移动端真机（iOS Safari / Android Chrome）按 `references/mobile-device-checklist.md` 验收并回填；未测项不得写成真机通过；iOS 可聚焦输入字号≥16px。
 - [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且退出码为 0（无 error；路径写错会返回 2，不能当成通过）。
 - [ ] 改动过 `tokens/tokens.json` 时，已运行 `python scripts/sync_tokens.py` 且 `python scripts/sync_tokens.py --check` 退出码为 0。
 - [ ] 气泡圆角 22px 且带角帽；用户气泡右对齐、助手气泡左对齐无头像。
@@ -95,7 +105,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - 站内 `--spacing-density`（.875/1/1.125）与 `--radius-density`（.5/1/1.2）是「紧凑/默认/宽松」三档主题，默认 1；复刻时不需要实现，除非要做密度切换。
 - 数值来自令牌与类名矩阵（移动端另加390×844设备模拟下的元素量测），非真机、非逐像素截图；若与原站差 1–2px，以原站截图为准并回写本文件。
 - 移动端覆盖主聊天、旁聊抽屉、更多弹层、状态弹层、动态/点子/目标/文件库四个路由页，以及邀请、设置（根页 + 11 个二级子页）、旁聊选项、对话操作菜单、消息菜单、空间下拉/空间选项、目标头部/行选项、动态版块编辑、动态单元选项、点子更多菜单、点子详情、文件库全部视图与空间详情；仍需注意的边界只有设置「退出」确认弹层（避免登出未点）、权限选择/连接器授权等更深一层浮层与 hover/active 瞬时态，清单见 `mobile-routes.md` §14。
-- 手机原生 App 不在范围；所有移动端数值来自 Chromium 390×844 设备模拟，不是 iOS 真机。
+- 手机原生 App 不在范围；所有移动端数值来自 Chromium 390×844 设备模拟，不是 iOS 真机。真机清单与待填记录见 `references/mobile-device-checklist.md`，iOS Safari / Android Chrome 当前均为“未测”，回填后再升级覆盖率与证据等级。
+- 可访问性：原站 CSS/DOM 可见的焦点样式、ARIA、Radix 用法为 B 级；焦点陷阱、Esc、焦点归还、`aria-live`、键盘顺序、对比度边界与状态补齐写入 `references/accessibility.md`、`references/states.md`，属于 P 级规范或对标核验，运行时尚未自动化验证。按 sRGB 相对亮度手算，浅色三级/四级文字、深色三级文字与深色主按钮白字（约3.16:1）不达 WCAG 2.2 AA 正文4.5:1；处理方案见 `references/accessibility.md` §6。
 - Windows桌面版数值来自2026-12-16本机安装的 `Facebook.Muse 6.22.0.0` MSIX包静态基线，以及2026-12-19对 `Facebook.Muse_6.33.100.0` 安装包的关键差异静态复核（复核项见 `references/windows-app.md` §13）；不是登录态逐屏截图，也不是6.33全量重测；原生WinUI登录/引导/错误恢复页不在Web Hatch令牌体系内。包内 Optimistic 字体文件不随仓库分发，复刻时需自备或使用系统字体回退。详见 `references/windows-app.md` §12。
 - 主题覆盖：浅色全量实测；深色已覆盖主聊天/四路由页/首批弹层，并在 2026-12-16 用真 Chrome `.dark` 复测设置子页（通用/浏览器/连接器）、更多/设置根页、文件库空间视图与菜单、空间详情、目标头部/行选项、动态编辑/单元选项、点子更多菜单/详情等关键二级界面；结论是尺寸全同、只有表面色变化，数值见 `mobile-routes.md` §9/§13、`app-layout.md` §8、`tokens.md` §3，`assets/muse-tokens.css` 的 `.dark` 块与实测一致。其余未逐页复测的二级界面按同一套语义令牌推导。Windows桌面版核心色令牌与Web一致，首帧读系统深浅色，原生 `setTheme()` 可再覆盖。深色数据是在真实页面强制给 `<html>` 加 `.dark` 量测，不等同于设置菜单切换、持久化与系统主题监听路径；逐项覆盖率与未测项见 `references/coverage.md`。
 

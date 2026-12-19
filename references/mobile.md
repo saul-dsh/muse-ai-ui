@@ -116,11 +116,17 @@
 | 路由页头 | 顶占位32 + 页头60，标题34/40→24（滚64px），右钮36 |
 | 资源库卡片 | 圆角19.9（squircle上限），预览16:10，信息条高65 |
 
-## 9. 安全区与真机换算
+## 9. 安全区、软键盘与真机验证
 
-- 有 Home Indicator 的 iPhone：底栏高 = 52 + 34 = 86px；输入层底部留白 = 66 + 34 = 100px；底部弹层额外加 `env(safe-area-inset-bottom)`。
+### 9.1 Chromium 模拟结论与换算（A/B + D）
+
+- 有 Home Indicator 的 iPhone：底栏高 = 52 + 34 = 86px；输入层底部留白 = 66 + 34 = 100px；底部弹层额外加 `env(safe-area-inset-bottom)`。这是基于安全区34px的换算，不是真机量测。
 - 刘海/灵动岛横屏时左右 `env(safe-area-inset-left/right)` 会由壳层、输入层、抽屉、底部弹层的 `inset`/`padding` 自动吸收。
-- 本页数值来自 Chromium 设备模拟，不是 iOS Safari 真机实测；`dvh`、`env()`、软键盘 `interactive-widget` 的真实行为以真机为准（Android Chrome 支持 `resizes-content`，iOS Safari 靠 `keyboard-inset-height` 兜底但支持度有限）。
+- 本页数值来自 Chromium 设备模拟，不是 iOS Safari / Android Chrome 真机实测；`dvh`、`env()`、软键盘 `interactive-widget` 的真实行为以真机为准（Android Chrome 支持 `resizes-content`，iOS Safari 靠 `keyboard-inset-height` 兜底但支持度有限）。
+
+### 9.2 真机验证结果（待测）
+
+截至 2026-12-19：**iOS Safari 真机未测，Android Chrome 真机未测**。真机与模拟分栏记录、执行步骤、iOS 输入框≥16px 防缩放处理与回填规则见 [`mobile-device-checklist.md`](mobile-device-checklist.md)。在回填前，相关结论保持 D 级，不写成真机实测。
 
 ## 10. 未覆盖范围
 
