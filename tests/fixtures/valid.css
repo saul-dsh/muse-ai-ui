@@ -1,0 +1,9 @@
+.muse-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.muse-btn--wrap {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+}

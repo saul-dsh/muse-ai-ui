@@ -5,7 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f7cf6?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
-  <a href="references/windows-app.md"><img alt="Muse 6.33 verified" src="https://img.shields.io/badge/Muse-6.33%20verified-22c55e?style=flat-square"></a>
+  <a href="references/windows-app.md"><img alt="Muse 6.33 关键差异复核" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-22c55e?style=flat-square"></a>
   <a href="#覆盖范围"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
   <a href="#核心令牌速览"><img alt="Themes" src="https://img.shields.io/badge/theme-Light%20%2F%20Dark-f59e0b?style=flat-square"></a>
 </p>
@@ -52,27 +52,27 @@
 **桌面端 · 浅色 / 深色**
 
 <p align="center">
-  <a href="assets/demo.html"><img src="assets/preview/desktop-light.png" width="49%" alt="Muse 风格桌面端浅色样板：72px Dock、会话侧栏、聊天流与右侧面板"></a>
-  <a href="assets/demo.html"><img src="assets/preview/desktop-dark.png" width="49%" alt="Muse 风格桌面端深色样板"></a>
+  <img src="assets/preview/desktop-light.png" width="49%" alt="Muse 风格桌面端浅色样板：72px Dock、会话侧栏、聊天流与右侧面板">
+  <img src="assets/preview/desktop-dark.png" width="49%" alt="Muse 风格桌面端深色样板">
 </p>
 
-<p align="center"><sub>桌面端三栏 + Dock + 聊天气泡 + 右面板 · 点击打开 <code>assets/demo.html</code></sub></p>
+<p align="center"><sub>桌面端三栏 + Dock + 聊天气泡 + 右面板 · 样板文件 <code>assets/demo.html</code></sub></p>
 
 **移动端 · 390×844**
 
 <p align="center">
-  <a href="assets/demo-mobile.html"><img src="assets/preview/mobile-light.png" width="29%" alt="移动端主聊天浅色样板"></a>
+  <img src="assets/preview/mobile-light.png" width="29%" alt="移动端主聊天浅色样板">
   &nbsp;
-  <a href="assets/demo-mobile.html"><img src="assets/preview/mobile-dark.png" width="29%" alt="移动端主聊天深色样板"></a>
+  <img src="assets/preview/mobile-dark.png" width="29%" alt="移动端主聊天深色样板">
 </p>
 
-<p align="center"><sub>移动端主聊天 · 浅色 / 深色 · 点击打开 <code>assets/demo-mobile.html</code></sub></p>
+<p align="center"><sub>移动端主聊天 · 浅色 / 深色 · 样板文件 <code>assets/demo-mobile.html</code></sub></p>
 
 <p align="center">
-  <a href="assets/demo-mobile-routes.html"><img src="assets/preview/mobile-routes.png" width="84%" alt="移动端路由页样板：动态、点子、目标等页面"></a>
+  <img src="assets/preview/mobile-routes.png" width="84%" alt="移动端路由页样板：动态、点子、目标等页面">
 </p>
 
-<p align="center"><sub>移动端路由页：<code>/feed</code> 动态、<code>/ideas</code> 点子、<code>/goals</code> 目标 · 点击打开 <code>assets/demo-mobile-routes.html</code></sub></p>
+<p align="center"><sub>移动端路由页：<code>/feed</code> 动态、<code>/ideas</code> 点子、<code>/goals</code> 目标 · 样板文件 <code>assets/demo-mobile-routes.html</code></sub></p>
 
 ## 覆盖范围
 
@@ -145,9 +145,29 @@ git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
 
 ```bash
 python scripts/check_content_rules.py assets/ path/to/page.html
+python scripts/check_content_rules.py assets/ --json
+python -m unittest discover -s tests -v
 ```
 
-脚本只用 Python 标准库，检查按钮内 `<br>`、超长文案、仅图标按钮缺少可访问名、按钮内联 `white-space: normal` 未走 `.muse-btn--wrap`、主 CTA 使用省略/截断类，以及 `.muse-btn` 是否缺少 `white-space: nowrap`。有 error 时退出码为 1，可以直接接进 CI 或交付前检查。
+脚本只依赖 Python 标准库，要求 Python 3.9+（CI 跑 3.9/3.11/3.13），检查：
+
+- `<button>`、`role="button"` 与 `input[type="button|submit|reset"]` 的 `<br>`、可见文案字数（`.sr-only`/`hidden` 等隐藏文本不计入）与句末标点；
+- 可访问名称：仅图标按钮必须提供 `aria-label` 或能解析到非空文本的 `aria-labelledby`（不再用 `title` 兜底）；组件白名单类先查名称再豁免文案规则；
+- 主 CTA（`.muse-btn--primary`、`.muse-invite__cta`）自身或内部子元素的截断类（含 `.muse-clamp-2/4`）；`.muse-btn--lg` 与 `.muse-btn--block` 不再单独视为主 CTA；
+- `<img>` / `<input type="image">` 的 `alt`；内联 `white-space: normal` 是否配 `.muse-btn--wrap`；
+- CSS 中 `.muse-btn` 基础选择器按源码顺序与 `!important` 计算后的最终 `white-space` 是否为 `nowrap`。
+
+退出码：`0` 无生效 error，`1` 有 error，`2` 输入无效（路径不存在、扩展名不支持或没有可检查文件）。JSON 输出带 `schema_version: "2.0"`、`tool`、`ok`、`invalid_inputs`、`exempted` 与逐条 `results`。合理例外用同行注释豁免并写明理由，报告仍会列出被豁免项：
+
+```html
+<button class="muse-btn">这是固定品牌的长按钮 <!-- muse-check-ignore: BUTTON_LABEL_LONG | 品牌固定文案 --></button>
+```
+
+```css
+.muse-btn { white-space: normal; } /* muse-check-ignore: CSS_NOWRAP | 反例演示 */
+```
+
+更完整的规则说明见 [`references/content-rules.md`](references/content-rules.md) §6。
 
 ## 核心令牌速览
 
@@ -188,7 +208,12 @@ muse-ai-ui/
 │   ├── demo-mobile-routes.html # 移动端路由页与弹层静态样板
 │   └── preview/                # README 预览图与社交预览图
 ├── scripts/
-│   └── check_content_rules.py  # 标准库检查脚本：按钮折行/超长文案/可访问名/主CTA截断/CSS nowrap
+│   └── check_content_rules.py  # 标准库检查脚本：按钮/可访问名/截断/图片alt/CSS级联检查
+├── tests/
+│   ├── fixtures/               # 合法、违规、CSS 覆盖与豁免样例
+│   └── test_check_content_rules.py
+├── .github/
+│   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：样板检查 + 单元测试
 ├── LICENSE
 └── README.md
 ```
@@ -243,7 +268,14 @@ muse-ai-ui/
 
 ## 贡献
 
-欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。提交前请运行 `scripts/check_content_rules.py`，并在 PR 里写清采集版本、环境与复现路径。
+欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。提交前请运行：
+
+```bash
+python scripts/check_content_rules.py assets/
+python -m unittest discover -s tests -v
+```
+
+并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6。
 
 ## 许可
 

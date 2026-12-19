@@ -121,20 +121,45 @@ button { white-space: normal; }                 /* 所有按钮都可能折行 *
 
 ## 6. 自动检查与交付前自检
 
-先跑确定性检查脚本（只依赖 Python 标准库）：
+先跑确定性检查脚本（只依赖 Python 标准库，要求 Python 3.9+，已在 3.9/3.11/3.13 跑 CI）：
 
 ```bash
 python scripts/check_content_rules.py assets/ path/to/your-page.html
+python scripts/check_content_rules.py assets/ --json
+python -m unittest discover -s tests -v
 ```
 
 脚本会检查：
 
-- 操作按钮内的 `<br>`；
-- 按钮可见文案的中文字符数/英文词数（超过硬上限报 error，偏长报 warning）；
-- 仅图标按钮缺少 `aria-label` / `aria-labelledby` / `title`；
+- `<button>`、`role="button"` 与 `input[type="button|submit|reset"]` 的 `<br>`；
+- 按钮**可见文案**（`.sr-only`、`hidden`、`display:none`、`aria-hidden="true"` 等隐藏文本不计入）的中文字符数/英文词数（超过硬上限报 error，偏长报 warning）与句末标点；
+- 可访问名称：缺文本时必须有非空 `aria-label` 或能解析到非空文本的 `aria-labelledby`；`title` 不再被当作名称；悬空/空 `aria-labelledby` 报 `ARIA_LABELLEDBY_DANGLING`；组件白名单类（整行/整卡片动作）仍先查名称，再豁免文案长度/`<br>`/截断规则；
 - 按钮内联 `white-space: normal` 未声明 `.muse-btn--wrap`；
-- 主 CTA 使用 `truncate` / `line-clamp` 类；
-- CSS 中 `.muse-btn` 是否缺少 `white-space: nowrap`。
+- 主 CTA（`.muse-btn--primary`、`.muse-invite__cta`）自身或内部子元素使用 `truncate`、`text-ellipsis`、`muse-truncate`、`line-clamp-*`、`muse-clamp-*`；`.muse-btn--lg` 与 `.muse-btn--block` 只是尺寸/布局修饰，不再单独当作主 CTA；
+- `<img>` / `<input type="image">` 是否缺少 `alt` 属性（装饰图用 `alt=""`）；
+- CSS 中 `.muse-btn` 基础选择器按源码顺序与 `!important` 计算后，最终生效的 `white-space` 必须为 `nowrap`；只看第一个匹配块会漏掉后续覆盖。
+
+退出码与 JSON：
+
+- `0`：检查完成，无生效 error（warning 和已豁免项允许）；
+- `1`：存在生效 error；
+- `2`：输入无效（路径不存在、扩展名不支持、空目录没有可检查文件）；即使同时传了有效目录也返回 `2`，有效目录仍会被检查并在 JSON 里列出；
+- `--json` 输出包含 `schema_version`（当前 `2.0`）、`tool`（名称/版本/`supported_python`）、`ok`、`exit_code`、`files`、`invalid_inputs`、`errors`、`warnings`、`exempted` 与 `results`；`results[]` 每项含 `exempted` 与 `exemption_reason`。
+
+行内豁免（必须写理由，报告仍会列出被豁免项，但不计入 error/warning）：
+
+```html
+<button class="muse-btn">这是固定品牌的长按钮 <!-- muse-check-ignore: BUTTON_LABEL_LONG | 品牌固定文案 --></button>
+```
+
+```css
+.muse-btn { white-space: normal; } /* muse-check-ignore: CSS_NOWRAP | 反例演示 */
+```
+
+- 注释只作用于**同一源码行**上对应的规则 code，多个 code 用逗号分隔；`<button>` 多行时把注释写在开始标签所在行。
+- 缺少 `| 理由` 不会生效，并额外报 `EXEMPTION_REASON_MISSING`；不要再通过往 `SKIP_COPY_CLASSES` 塞类名来扩大豁免范围。
+
+测试与 CI：`tests/test_check_content_rules.py` 覆盖退出码矩阵、每个错误码的触发与不触发用例、CSS 反例、空标签、悬空 `aria-labelledby`、中英混排、隐藏文本与豁免；`.github/workflows/ci.yml` 在 Python 3.9/3.11/3.13 上跑样板检查与全部测试。
 
 脚本不能替代视觉检查。交付前仍要过一遍：
 

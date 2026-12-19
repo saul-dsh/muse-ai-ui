@@ -59,8 +59,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
 5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
-6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`，先清掉 error，再处理 warning。
-7. 交付前过一遍自检清单。
+6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`（Python 3.9+；退出码 0=通过、1=有 error、2=路径无效或无文件；`--json` 输出 schema 2.0），先清掉 error，再处理 warning；确需豁免时用同行 `<!-- muse-check-ignore: CODE | 理由 -->` / `/* muse-check-ignore: CODE | 理由 */`，不要往白名单加类名。
+7. 交付前过一遍自检清单；改了脚本后运行 `python -m unittest discover -s tests -v`。
 
 ## 自检清单
 
@@ -70,8 +70,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 按钮是 36 或 44 高，或 24/28/32/36 的圆钮；悬停是亮度变化，不是换色。
 - [ ] 按钮文案默认单行、无 `<br>` 或自然折行；中文≤6字（硬上限8）、英文≤3词（硬上限4）；放不下时先缩文案或把说明移出按钮。
 - [ ] 主 CTA 未被省略号截断；两行例外只加 `.muse-btn--wrap` 并用 `min-height` + 上下内边距，不固定高度硬裁。
-- [ ] 仅图标按钮都有 `aria-label`；触屏命中区≥44×44px（视觉尺寸可保持 24/28/32/36）。
-- [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且无 error。
+- [ ] 仅图标按钮都有可访问名称（`aria-label` 或能解析到非空文本的 `aria-labelledby`，不再接受 `title` 兜底）；触屏命中区≥44×44px；`img` 有 `alt`。
+- [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且退出码为 0（无 error；路径写错会返回 2，不能当成通过）。
 - [ ] 气泡圆角 22px 且带角帽；用户气泡右对齐、助手气泡左对齐无头像。
 - [ ] 文本色只用 primary/secondary/tertiary 三级，没有自造灰。
 - [ ] 每个 transition 都是 150/200/300ms 之一，且带 `prefers-reduced-motion` 兜底。
