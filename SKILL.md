@@ -5,13 +5,14 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 # Muse UI 规范（muse.ai）
 
-数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。2026-12-16 另静态解析本机安装的 Muse for Windows 6.22.0.0 MSIX 包（`Embed\hatch\index.html`、`Assets\Fonts`、原生 `Muse.Root/Core/Auth` 程序集与清单）补齐 Windows 桌面壳规范；2026-12-19 复核更新后的 `Facebook.Muse_6.33.100.0` 安装包（同一路径结构）关键令牌、Dock、滚动条、分段控件与路由页，结论未变、Dock 6.33 细节已并入下表。所有数值取自站点真实令牌与组件类或渲染计算值，不是目测。
+数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。2026-12-16 另静态解析本机安装的 Muse for Windows 6.22.0.0 MSIX 包（`Embed\hatch\index.html`、`Assets\Fonts`、原生 `Muse.Root/Core/Auth` 程序集与清单）补齐 Windows 桌面壳规范；2026-12-19 复核更新后的 `Facebook.Muse_6.33.100.0` 安装包（同一路径结构）关键令牌、Dock、滚动条、分段控件与路由页，结论未变、Dock 6.33 细节已并入下表。所有数值来自 A/B/C 级证据或明确标注的推导/项目规范，不是目测；证据等级（A/B/C/D/P）、版本矩阵与逐项覆盖见 `references/evidence.md`、`references/coverage.md`，累计“50+份”指 DOM/样式快照份数而非独立页面数。
 
 **读哪个文件**
 
 | 要做的事 | 读 |
 | --- | --- |
 | 取颜色、字号、圆角、阴影、间距 | `references/tokens.md`；改令牌数值只改 `tokens/tokens.json` 再运行 `python scripts/sync_tokens.py` |
+| 核对证据等级、采集方法、覆盖矩阵与未测缺口 | `references/evidence.md` + `references/coverage.md` |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | `references/app-layout.md` |
 | 搭 Windows 桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏顶部留白、本地 Optimistic 字体、强制桌面布局、Windows 设置项与原生桥接） | `references/windows-app.md` + `assets/muse-windows.css` |
 | 按钮、输入框、气泡、分段控件、任务行、Dock 图标等规格 | `references/components.md` |
@@ -35,7 +36,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - 聊天气泡：四角 22px，并用 `min(22px, 60%)` 做「角帽」；用户气泡浅色 `#cbe5ff`、深色 `#0074e8`；助手气泡浅色 `#e9eaeb`、深色 `#1f1f20`（`--hatch-agent-bubble-bg`；旧令牌 `--chat-agent-bubble` 为 `#fff`/`#252628`，DOM 实际不取它）。用户气泡最大宽 78%（触屏）/ 86%，助手侧同量级。
 - 输入框（应用内）：胶囊 `rounded-32`，毛玻璃 `bg #ffffffc2 + backdrop-blur 36px`，阴影 elevation-1，内边距 `px-3 py-3`，正文 `15px/24px`，左右圆形按钮 `size-8`。
 - 字体：Web端 `ui-sans-serif, system-ui, sans-serif`，无自定义字体文件；**Windows桌面版**通过 `data-hatch-windows-host` 启用本地 `Optimistic AI VF`（weight 400 600/400 italic）与 `Optimistic Mono VF`（300 800），回退 `system-ui`/`ui-monospace`；字重仍 400/500/600。
-- 动效：常用 150/200/300ms；标准曲线 `cubic-bezier(.4,0,.2,1)`，进场 `(0,0,.2,1)`，强曲线 `cubic-bezier(.15,1,.4,1)`；视图切换 100ms；Windows桌面版全屏遮罩/quick-search scrim 固定150ms。**Dock系统导航图标是语义化线性Lottie微动效（6.33实测：60fps约0.85–1.08s，进入整行/聚焦触发，播放中不打断、播完后再进入可重播，切页不自动重播；整图标不做scale弹跳，SVG近似按图标设计语义顺序，0.6–0.9s）**。
+- 动效：常用 150/200/300ms；标准曲线 `cubic-bezier(.4,0,.2,1)`，进场 `(0,0,.2,1)`，强曲线 `cubic-bezier(.15,1,.4,1)`；视图切换 100ms；Windows桌面版全屏遮罩/quick-search scrim 固定150ms。**Dock系统导航图标是语义化线性Lottie微动效（6.33安装包静态反解：60fps约0.85–1.08s，进入整行/聚焦触发，播放中不打断、播完后再进入可重播，切页不自动重播；整图标不做scale弹跳，SVG近似按图标设计语义顺序，0.6–0.9s）**。
 - Dock（桌面6.33）：78px宽、顶部72px留白不放Logo、中段垂直居中、底部工具区125px贴底且无横线；项高 `clamp(32px, calc((100dvh - 304px)/9), 56px)`、gap 10px，可视图标底44px圆；未激活透明，hover/聚焦/激活统一 `fill-secondary` 200ms、按下100ms；图标24px、主色 `.95→1`；设置项常态 `fill-secondary-elevated` 圆底；提示气泡右偏-4px、圆角8、12/16、`px-2 py-1.5`、毛玻璃blur60+三级阴影，0延迟、移过1.5s内即时切换。
 - 聊天正文列 `max-w-3xl`（768px），右面板 `min-w-[312px]`，侧栏展开宽 280px，Dock 占位 Web 端 72px、**Windows桌面版 78px**。
 - Windows桌面版：`html[data-hatch-windows-app]` 禁用移动端断点、强制所有 `md:` 桌面类生效，窗口缩到768px以下也不切手机布局；Dock顶部 `paddingTop=windowControlsTopInset`（原生注入，兜底 full-app 28px / thread 56px / 其他0），顶部槽72px=16px `pt-4`+56px 留白（常态不放Logo）；设置主面板 `min-w-[500px]` 改 `min-w-0`；聊天列最小默认宽480px；标题栏为WinUI `AppWindowTitleBar` 自绘（左图标+Muse，右系统最小化/最大化/关闭）。
@@ -95,8 +96,8 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - 数值来自令牌与类名矩阵（移动端另加390×844设备模拟下的元素量测），非真机、非逐像素截图；若与原站差 1–2px，以原站截图为准并回写本文件。
 - 移动端覆盖主聊天、旁聊抽屉、更多弹层、状态弹层、动态/点子/目标/文件库四个路由页，以及邀请、设置（根页 + 11 个二级子页）、旁聊选项、对话操作菜单、消息菜单、空间下拉/空间选项、目标头部/行选项、动态版块编辑、动态单元选项、点子更多菜单、点子详情、文件库全部视图与空间详情；仍需注意的边界只有设置「退出」确认弹层（避免登出未点）、权限选择/连接器授权等更深一层浮层与 hover/active 瞬时态，清单见 `mobile-routes.md` §14。
 - 手机原生 App 不在范围；所有移动端数值来自 Chromium 390×844 设备模拟，不是 iOS 真机。
-- Windows桌面版数值来自2026-12-16本机安装的 `Facebook.Muse 6.22.0.0` MSIX包静态源码，不是登录态逐屏截图；原生WinUI登录/引导/错误恢复页不在Web Hatch令牌体系内。包内 Optimistic 字体文件不随仓库分发，复刻时需自备或使用系统字体回退。详见 `references/windows-app.md` §12。
-- 主题覆盖：浅色全量实测；深色已覆盖主聊天/四路由页/首批弹层，并在 2026-12-16 用真 Chrome `.dark` 复测设置子页（通用/浏览器/连接器）、更多/设置根页、文件库空间视图与菜单、空间详情、目标头部/行选项、动态编辑/单元选项、点子更多菜单/详情等关键二级界面；结论是尺寸全同、只有表面色变化，数值见 `mobile-routes.md` §9/§13、`app-layout.md` §8、`tokens.md` §3，`assets/muse-tokens.css` 的 `.dark` 块与实测一致。其余未逐页复测的二级界面按同一套语义令牌推导。Windows桌面版核心色令牌与Web一致，首帧读系统深浅色，原生 `setTheme()` 可再覆盖。
+- Windows桌面版数值来自2026-12-16本机安装的 `Facebook.Muse 6.22.0.0` MSIX包静态基线，以及2026-12-19对 `Facebook.Muse_6.33.100.0` 安装包的关键差异静态复核（复核项见 `references/windows-app.md` §13）；不是登录态逐屏截图，也不是6.33全量重测；原生WinUI登录/引导/错误恢复页不在Web Hatch令牌体系内。包内 Optimistic 字体文件不随仓库分发，复刻时需自备或使用系统字体回退。详见 `references/windows-app.md` §12。
+- 主题覆盖：浅色全量实测；深色已覆盖主聊天/四路由页/首批弹层，并在 2026-12-16 用真 Chrome `.dark` 复测设置子页（通用/浏览器/连接器）、更多/设置根页、文件库空间视图与菜单、空间详情、目标头部/行选项、动态编辑/单元选项、点子更多菜单/详情等关键二级界面；结论是尺寸全同、只有表面色变化，数值见 `mobile-routes.md` §9/§13、`app-layout.md` §8、`tokens.md` §3，`assets/muse-tokens.css` 的 `.dark` 块与实测一致。其余未逐页复测的二级界面按同一套语义令牌推导。Windows桌面版核心色令牌与Web一致，首帧读系统深浅色，原生 `setTheme()` 可再覆盖。深色数据是在真实页面强制给 `<html>` 加 `.dark` 量测，不等同于设置菜单切换、持久化与系统主题监听路径；逐项覆盖率与未测项见 `references/coverage.md`。
 
 ## 仓库与许可
 

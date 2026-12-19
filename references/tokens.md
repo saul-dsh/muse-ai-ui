@@ -4,6 +4,8 @@
 
 > 本文件中带 `TOKENS:*` 注释标记的表格由 [`tokens/tokens.json`](../tokens/tokens.json) 生成，修改令牌只改 JSON，再运行 `python scripts/sync_tokens.py`；CI 用 `sync_tokens.py --check` 校验是否漂移。`assets/muse-tokens.css` 同样由该脚本生成。
 
+> **证据等级**：A+B（2026-12-15 原站主样式表 + 登录态计算值；深色为 2026-12-16 真 Chrome 强制 `.dark` 复测关键界面）+ C（Windows 6.33 复核仅静态确认令牌与 Web 一致）；未逐页复测的深色界面为 D 级令牌推导。见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 ## 1. 灰阶 `--ai-gray-*`（冷调中性色，数值越小越浅）
 
 <!-- TOKENS:greys:start — generated from tokens/tokens.json -->

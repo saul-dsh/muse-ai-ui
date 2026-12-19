@@ -1,5 +1,7 @@
 # 移动端 mobile（<768px 的 Web 应用界面）
 
+> **证据等级**：A+B（2026-12-16 Chromium 390×844 设备模拟 + 无头 Chrome 量测；不是 iOS/Android 真机）+ D（安全区/软键盘换算、未逐页复测的深色界面）。深色关键界面为真 Chrome 强制 `.dark` 复测；焦点/减弱动效运行时未逐页验证。见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 数据来源：2026-12-16 用本机 Chrome 登录态进入 muse.ai，DevTools 设备模拟 390×844、dpr 2、触屏、iPhone UA，分别抓取：主聊天、旁聊左抽屉、更多底部弹层、状态底部弹层 4 份渲染 DOM；再把主聊天 DOM 放进无头 Chrome（390×844、触屏）量 `getBoundingClientRect` 与计算样式。同日又抓了动态/点子/目标/文件库 4 个路由页与 5 个二级弹层/菜单，见 `mobile-routes.md`。标「实测」的是量出来的，标「类名」的是 Tailwind 类换算（4px 基数）。账号自定义聊天皮肤不纳入规范，气泡配色记录站点默认令牌。
 
 ## 1. 断点与视口

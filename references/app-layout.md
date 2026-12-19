@@ -1,5 +1,7 @@
 # 应用外壳布局（登录后的主界面）
 
+> **证据等级**：A+B（Web 桌面为 2026-12-15/16 登录态 DOM/计算样式，组件尺寸与类名来自原站样式分包）+ C（Windows 6.22 基线/6.33 关键差异复核，仅静态源码）。深色只复测关键界面，未逐页复测的深色与瞬时态为 D；键盘焦点/减弱动效未逐页实测。详见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 骨架来自登录态实际 DOM：`div[data-slot=sidebar-wrapper] > [data-slot=flexbox] > 三栏 + Dock`。整页 `h-dvh w-dvw overflow-hidden`，滚动发生在各自的面板内部，不是 window。
 
 > Windows 桌面版差异（6.33.100.0 安装包复核）：Dock宽 **78px**（下图与下文默认值为Web端72px），顶部 `paddingTop=windowControlsTopInset`（原生标题栏注入，兜底 full-app 28px / thread 56px / 其他0），顶部槽高72px=16px `pt-4` + 56px 内容，常规桌面下为空留白、**不放Logo**（仅在旁聊侧栏固定且聊天折叠等特定状态才放入口）；设置主面板 `min-w-[500px]` 改 `min-w-0`。详见 `windows-app.md` 与 `assets/muse-windows.css`。

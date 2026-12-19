@@ -1,5 +1,7 @@
 # 落地页（营销页与登录面板）
 
+> **证据等级**：B（muse.ai 未登录首页的 SSR 文本、类名、`landing-*` 样式与 GSAP 规则；未做逐断点渲染截图实测）。动效运行时表现与未采集断点为 D；见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 来源：muse.ai 未登录首页的 SSR 文本、类名与 `landing-*` 自定义样式。营销页与登录面板是同一页（Hero 下方直接嵌入登录表单）。
 
 ## 1. 区块顺序

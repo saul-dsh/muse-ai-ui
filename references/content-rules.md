@@ -1,5 +1,7 @@
 # 文案与内容规则（生成界面的硬约束）
 
+> **证据等级**：P（项目自定规范，不是 muse.ai 原站实测）。规则参考通用设计系统的取舍，落地检查由 `scripts/check_content_rules.py` 执行；证据分级定义见 [`evidence.md`](evidence.md)。
+
 本文件是使用 `muse-ai-ui` 生成或改版界面时必须遵守的文案、按钮溢出和长内容布局规则。它不是 muse.ai 原站文案的实测记录；原站的组件尺寸、颜色、动效仍以 `tokens.md`、`components.md`、`mobile.md` 等实测文档为准。
 
 优先级：用户明确要求的规则 > 本文件硬规则 > 组件示例文案。设计系统之间的做法会冲突（例如 Primer 禁止按钮折行，Carbon 允许按钮折行），本项目默认选择“按钮单行、放不下先改文案”的 Primer 路线，只有显式使用 `.muse-btn--wrap` 才进入 Carbon 式两行例外。

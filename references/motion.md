@@ -1,5 +1,7 @@
 # 动效 motion（时长 / 曲线 / 关键帧 / 滚动动效）
 
+> **证据等级**：B（原站 CSS/JS 关键帧、类名、时长与曲线规则）+ C（6.33 安装包反解 Dock Lottie JSON）；未做逐场景录屏测帧。减弱动效仅源码规则可见，未逐页做运行时验证；实际帧率与低端设备表现未测。见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 ## 1. 四条曲线
 
 | 名称 | 值 | 用途 |
@@ -39,7 +41,7 @@
 - 表情反应钮（消息菜单）：28×28 圆钮，`transition-transform` + `hover:scale-125`。
 - 资源库卡片：整卡 hover 叠一层 `fill-secondary-elevated-hover/50` 半透明遮罩（`transition-colors` 150ms）；行尾「更多选项」容器 `opacity-0` → `group-hover`/`group-focus-within` 时 `opacity-100`。
 - 滚动条滑块：`opacity-0` + `transition-opacity duration-300 ease-[ease]`；`group-hover/scroller` 时 `opacity-100 duration-0`（悬停即时出现）。
-- **Dock 系统导航图标（Muse 6.33.100.0 安装包反解 Lottie JSON 实测）**：`chat / search / feed / ideas / goals / library / connections` 不是静态 SVG，而是**按图标语义设计的一次性线性 Lottie 微动效**，不是把所有路径机械描一遍：
+- **Dock 系统导航图标（Muse 6.33.100.0 安装包静态反解 Lottie JSON，证据等级 C）**：`chat / search / feed / ideas / goals / library / connections` 不是静态 SVG，而是**按图标语义设计的一次性线性 Lottie 微动效**，不是把所有路径机械描一遍：
   - `SystemChat` 65帧/60fps≈1.08s：4层，气泡层轻微旋转位移，3个点依次缩放弹出回弹（像“正在输入”提示）。
   - `SystemSearch` 51帧≈0.85s：镜圈与手柄两条 trim path 描出。
   - `SystemIdeas` 65帧：母控制层旋转，灯泡线稿 + 灯泡实心点 + 光线层 trim 描出。

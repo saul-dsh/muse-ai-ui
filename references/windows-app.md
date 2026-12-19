@@ -1,14 +1,17 @@
 # Windows 桌面版（Muse for Windows）UI 与壳层规范
 
+> **证据等级**：C（安装包静态分析）。6.22.0.0 为2026-12-16首次解析基线；6.33.100.0 为2026-12-19关键差异复核，不是登录态逐屏截图，也不是全量重测。复核项与未覆盖范围见 §12、§13；分级说明见 [`evidence.md`](evidence.md)，界面覆盖见 [`coverage.md`](coverage.md)。
+
 来源：2026-12-16 静态解析本机 `WindowsApps` 下安装的 MSIX 包 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt`（版本6.22.0.0，x64，发布者Meta）。数据来自包内 `Embed\hatch\index.html`、`Embed\hatch\metaconfig.json`、`Embed\hatch\i18n\`、`Assets\Fonts\`、`AppxManifest.xml` 以及 `Muse.Root.dll`、`Muse.Core.dll`、`Muse.Auth.dll` 的可读字符串，不是网页渲染截图。
 
-> 2026-12-19 复核：本机已更新为 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`，重读 `Embed\hatch\index.html` 与字体目录；窗口壳、字体、锁定桌面布局、Dock 78px、标题栏主题同步等结论与下表一致。6.33 新增的 Dock 语义线性 Lottie、滚动条、分段滑块、搜索胶囊与路由页 60px 吸顶页头细节见 `SKILL.md`、`motion.md`、`components.md`、`app-layout.md`；本文件路径中的 6.22 为首次解析时的包版本存档。主页面仍由 WebView2 承载同一套 Hatch 前端与设计令牌，Windows 版差异集中在窗口壳、字体、响应式锁定、Dock 尺寸和原生能力桥接。
+> 2026-12-19 复核：本机已更新为 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`，重读 `Embed\hatch\index.html` 与字体目录；窗口壳、字体、锁定桌面布局、Dock 78px、标题栏主题同步等结论与下表一致。6.33 新增的 Dock 语义线性 Lottie、滚动条、分段滑块、搜索胶囊与路由页 60px 吸顶页头细节见 §13，并已并入 `motion.md`、`components.md`、`app-layout.md`、`mobile-routes.md`；本文件路径中的 6.22 为首次解析时的包版本存档。主页面仍由 WebView2 承载同一套 Hatch 前端与设计令牌，Windows 版差异集中在窗口壳、字体、响应式锁定、Dock 尺寸和原生能力桥接。
 
 ## 1. 安装包与运行架构
 
 | 项 | 规格 |
 | --- | --- |
-| 包名 | `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` |
+| 包名（基线） | `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` |
+| 包名（关键差异复核） | `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`（2026-12-19，复核范围见 §13） |
 | 安装形态 | 带签名的MSIX/Store包，x64，默认安装到 `C:\Program Files\WindowsApps\` 下 |
 | 原生壳 | WinUI 3 + Windows App SDK，`.NET 10`（工程目标 `net10.0-windows10.0.19041.0`）；主进程 `Muse.Root.exe`，另带 `Muse.ChromeHost.exe`、`Muse.FileWorker.exe` |
 | Web 视图 | WebView2；包内 `Embed\hatch\index.html` 约45.96MB，是自包含HTML，CSS/JS chunks/i18n全部内嵌，没有独立 `.css`/`.js` 文件 |
@@ -180,6 +183,25 @@ var BS = zS()
 
 ## 12. 边界
 
-- 以上为6.22.0.0安装包静态源码结论，未在登录态下逐屏截图量测；原生标题栏实际像素高度由壳注入 `windowControlsTopInset`，文档只给兜底与布局用法。
+- 本文件是 **6.22.0.0 静态基线 + 6.33.100.0 关键差异复核**，两次均为安装包静态源码结论，未在登录态下逐屏截图量测；原生标题栏实际像素高度由壳注入 `windowControlsTopInset`，文档只给兜底与布局用法。
+- 6.33 复核范围仅限于 §13 列出的差异项（Dock、滚动条、分段控件、搜索胶囊、路由页吸顶页头、主题桥接与字体目录），不包含对 6.22 全部页面/弹层的重新逐项核对；不要把 6.33 复核表述成“6.33 全量实测”。
 - 原生壳 XAML 内部的登录/首次引导/错误恢复页面（如“Muse 未加载 / 加载 Muse 时出错，请重试。”）属于WinUI原生界面，不在Web `Embed\hatch` 令牌体系内；本文件只覆盖登录后的Web主界面与壳层差异。
-- 未覆盖：多显示器DPI缩放、Windows高对比度模式（forced-colors）、触摸板手势、托盘菜单、原生Toast样式、各Windows版本标题栏按钮实测差异。
+- 未覆盖：多显示器DPI缩放、Windows高对比度模式（forced-colors）、UIA 可访问名称与键盘导航、触摸板手势、托盘菜单、原生Toast样式、各Windows版本标题栏按钮实测差异。
+
+<a id="6-33-recheck"></a>
+
+## 13. 6.33 关键差异复核
+
+复核日期：2026-12-19。对象：本机 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 安装包。方法：静态读取包内 `Embed\hatch\index.html`（自包含前端）、字体目录与相关资源；证据等级 C，不是登录态截图。
+
+| 复核项 | 6.22 基线 | 6.33 复核结论 | 写回位置 |
+| --- | --- | --- | --- |
+| 安装包与运行架构 | `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt`，WebView2 + WinUI 3 | 包名升到 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`；前端仍自包含在 `Embed\hatch\index.html`，字体目录复核一致；未重做原生程序集全量比对 | 本文件 §1 |
+| 窗口壳、标题栏、主题桥接 | WinUI `AppWindowTitleBar` 自绘、`windowControlsTopInset` 兜底、首帧 `prefers-color-scheme`、三态与原生主题同步 | 复核结论未变；`system`/`light`/`dark` 三态及切换时同步标题栏/窗口背景的规则保持一致 | 本文件 §4、§6、§9；`assets/muse-windows.css` |
+| Dock 与锁定桌面布局 | 78px Dock、顶部72px槽位、禁用移动端断点、聊天列最小480px | 结论未变；Dock 项高 `clamp(32px, calc((100dvh - 304px)/9), 56px)`、gap 10px、可视图标底44px圆、底部工具区125px；hover/聚焦/激活统一 `fill-secondary` 200ms、按下100ms | `app-layout.md` §1；`assets/muse-windows.css` |
+| Dock 图标动效 | 原站 Web 版 Dock 动效未逐图标反解 | 6.33 包内反解出语义化线性 Lottie：`chat/search/feed/ideas/goals/library/connections`，60fps 约0.85–1.08s，进入整行/聚焦触发，播放中不打断、切页不自动重播；整图标不做 scale 弹跳 | `motion.md` §3–§4；`SKILL.md` 速查 |
+| 滚动条、分段滑块、搜索胶囊 | 首次解析以壳层与主要布局结论为主，未单列 | 6.33 复核补入桌面壳内与 Web 同源的细节：滚动条轨道16px透明、滑块12px内缩4px、`rounded-4`、`--scroll-thumb`，默认透明、容器 hover/聚焦显形；分段控件与搜索胶囊沿用对应组件规格 | `components.md` §4、§6、§9；`app-layout.md` §2 |
+| 路由页 60px 吸顶页头 | 移动端路由页页头规则 | 标题滚动缩放（64px 内缩到24px）与背景层淡入规则保持，并入路由页文档 | `mobile-routes.md` §1；`motion.md` |
+| 字体与回退 | `Optimistic AI VF` / `Optimistic Mono VF`，缺字体回退系统栈 | 复核字体目录与字体覆盖变量一致；字体文件仍不随本仓库分发 | 本文件 §3；`tokens.md` §4 |
+
+未纳入 6.33 复核：UIA 可访问名称、Windows 高对比度模式、多显示器 DPI、托盘/Toast 菜单样式、原生 WinUI 登录/引导/错误恢复页，以及逐屏像素截图对比——这些仍是 §12 所列缺口。

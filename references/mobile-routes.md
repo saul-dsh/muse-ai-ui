@@ -1,5 +1,7 @@
 # 移动端路由页与二级弹层（390×844 实测）
 
+> **证据等级**：A+B（2026-12-15/16 Chromium 390×844 设备模拟，累计 50+ 份 DOM/样式快照，非独立页面数）+ D（未逐页复测的深色二级界面与安全区换算）。深色为真 Chrome 强制 `.dark` 复测关键代表界面；不是真机，焦点/减弱动效运行时未逐页验证。见 [`evidence.md`](evidence.md)、[`coverage.md`](coverage.md)。
+
 数据来源：2026-12-15/16，Windows 本机 Chrome 登录态 + DevTools 设备模拟（390×844、dpr 2、触屏）抓取 /feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层，随后 2026-12-16 用真 Chrome 注入脚本继续抓取设置 11 个二级子页、文件库全视图与空间详情、空间菜单、目标/动态/点子二级弹层共 50+ 份实时 DOM（`getBoundingClientRect`/`getComputedStyle`，深浅色两轮），关键帧取自线上 CSS 分包（`2m8dosk9fx5kc.css`、`3w2g2f4xp314t.css`）。数值为无刘海、无安全区状态；深色在真 Chrome 页面切 `.dark` 直接量测。
 
 ## 1. 路由页共同骨架（动态 / 点子 / 目标 / 文件库）

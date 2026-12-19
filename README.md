@@ -5,7 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f7cf6?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
-  <a href="references/windows-app.md"><img alt="Muse 6.33 关键差异复核" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-22c55e?style=flat-square"></a>
+  <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 关键差异复核" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-22c55e?style=flat-square"></a>
   <a href="#覆盖范围"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
   <a href="#核心令牌速览"><img alt="Themes" src="https://img.shields.io/badge/theme-Light%20%2F%20Dark-f59e0b?style=flat-square"></a>
 </p>
@@ -20,7 +20,7 @@
   <a href="assets/demo-mobile.html">移动端样板</a>
 </p>
 
-把 [muse.ai](https://muse.ai)（Meta 的个人 AI 助理 Muse）的 Web端、Windows桌面版与移动端界面，拆成可复用的 **Agent Skill**、设计规范与 CSS 组件库：数据来自登录态真实 DOM 与计算样式，覆盖桌面三栏、移动端路由页、浅色/深色主题与50+个二级页面及弹层。
+把 [muse.ai](https://muse.ai)（Meta 的个人 AI 助理 Muse）的 Web端、Windows桌面版与移动端界面，拆成可复用的 **Agent Skill**、设计规范与 CSS 组件库：数据来自登录态真实 DOM、计算样式与安装包静态分析，覆盖桌面三栏、移动端路由页、浅色/深色主题与多组二级页面/弹层（累计 50+ 份 DOM/样式快照，非独立页面数）。逐项覆盖、证据等级与未测缺口见 [`references/coverage.md`](references/coverage.md) 与 [`references/evidence.md`](references/evidence.md)。
 
 > [!WARNING]
 > 非 Meta 官方项目，与 muse.ai / Meta 无关联、未获背书。仓库内容仅用于学习、兼容实现和设计参考；muse.ai 的界面、名称与标识归其权利人所有，请勿直接搬运品牌素材或用于冒充官方产品。
@@ -45,9 +45,11 @@
 - **给 Agent 的 Skill，不是一份散装文档**：`SKILL.md` 按任务告诉 Agent 该读哪份参考文件，并附四条设计主线、代码落地步骤与交付前自检清单；`references/content-rules.md` 把容易翻车的文案/按钮折行/截断规则写成可直接执行的约束。
 - **规范能落地成代码**：`assets/muse-tokens.css` 保留原站令牌命名，`assets/muse-kit.css` 提供 `.muse-*` 组件类，`assets/muse-windows.css` 补齐 Windows桌面壳；三个静态 HTML 样板可直接在浏览器打开对照。
 - **覆盖到细节**：从78px Dock、60px 吸顶页头、分段滑块、搜索胶囊、自绘滚动条，到气泡22px角帽、按钮36/44px高度、500/300ms 底部弹层、语义线性 Lottie 微动效，都有对应数值与实现参考。
-- **6.33版本已复核**：2026-12-19重读本机 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 安装包，复核 Dock、滚动条、分段控件、路由页、深色令牌与 Windows 主题桥接差异，并回写到 `SKILL.md` 与 `references/`。
+- **6.33 关键差异已静态复核**：2026-12-19重读本机 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 安装包，复核 Dock 与图标 Lottie、滚动条、分段控件、搜索胶囊、路由页页头与 Windows 主题桥接差异（[`复核项清单`](references/windows-app.md#6-33-recheck)）。这是静态源码复核，不是登录态逐屏截图，也不是 6.33 全量重测。
 
 ## 预览
+
+> 预览图全部由本仓库 `assets/demo*.html` 静态样板渲染生成，不是 muse.ai 原站截图，不含真实账号、头像、邮箱或品牌素材。
 
 **桌面端 · 浅色 / 深色**
 
@@ -87,7 +89,9 @@
 | 动效 | 标准/进场/强曲线、菜单弹簧曲线、路由页标题滚动缩放、底部弹层开500ms/关300ms、抽屉500/300ms、脉动点3.1s、Dock 语义线性 Lottie、减弱动效兜底 |
 | 文案与溢出 | 按钮默认单行、中文2–6字/英文1–3词（硬上限8字/4词）、`.muse-btn--wrap` 两行例外、主 CTA 不截断、标题/报错/空状态写法、触屏命中区与 i18n 兜底；附 `scripts/check_content_rules.py` |
 
-实测环境：2026-12-15/16 在 Windows Chrome 登录态 + DevTools 设备模拟 `390×844`、DPR 2、触屏 iPhone UA 采集；深色在真实页面给 `<html>` 加 `.dark` 后直接量测。Web桌面数据取自真实渲染 DOM 与样式表；Windows桌面壳基线取自本机 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` MSIX 包内 `Embed\hatch\index.html`、字体目录、i18n 与原生 `Muse.Root/Core/Auth` 程序集（静态分析）；2026-12-19在 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 上复核关键差异。
+逐项覆盖率、证据等级与未测缺口见 [`references/coverage.md`](references/coverage.md)；证据分级定义、版本矩阵与采集方法见 [`references/evidence.md`](references/evidence.md)。
+
+实测环境：2026-12-15/16 在 Windows Chrome 登录态 + DevTools 设备模拟 `390×844`、DPR 2、触屏 iPhone UA 采集（移动端不是 iOS/Android 真机）；深色是在真实页面强制给 `<html>` 加 `.dark` 后量测，只覆盖关键界面，未逐页复测的深色界面按语义令牌推导。Web桌面浅色数据取自真实渲染 DOM 与样式表；Windows桌面壳基线取自本机 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` MSIX 包内 `Embed\hatch\index.html`、字体目录、i18n 与原生 `Muse.Root/Core/Auth` 程序集（静态分析）；2026-12-19在 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 上做关键差异静态复核，不是全量实测。原始采集快照未入库，预览图均为仓库静态样板渲染。
 
 ## 快速开始
 
@@ -199,6 +203,8 @@ muse-ai-ui/
 │   └── tokens.json             # 设计令牌单一数据源：基础色板、语义色、深色覆盖、字级与文档表定义
 ├── references/
 │   ├── tokens.md               # 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows令牌差异
+│   ├── evidence.md             # 证据分级（A/B/C/D/P）、采集方法、版本矩阵与方法论边界
+│   ├── coverage.md             # 覆盖率矩阵：逐界面/弹层的主题、状态、证据等级与未覆盖清单
 │   ├── app-layout.md           # 桌面端应用外壳与右侧任务面板布局
 │   ├── windows-app.md          # Windows桌面壳：Dock、标题栏留白、字体、桥接、6.33复核
 │   ├── components.md           # 按钮、输入框、气泡、分段控件、任务行、Dock图标
@@ -221,7 +227,8 @@ muse-ai-ui/
 ├── tests/
 │   ├── fixtures/               # 合法、违规、CSS 覆盖与豁免样例
 │   ├── test_check_content_rules.py
-│   └── test_sync_tokens.py     # 令牌生成、解析链、漂移检测与退出码测试
+│   ├── test_sync_tokens.py     # 令牌生成、解析链、漂移检测与退出码测试
+│   └── test_docs_links.py      # 文档相对链接、证据等级块与覆盖率矩阵结构测试
 ├── .github/
 │   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：令牌漂移 + 样板检查 + 单元测试
 ├── LICENSE
@@ -232,6 +239,7 @@ muse-ai-ui/
 
 | 你正在做 | 先读 |
 | --- | --- |
+| 核对某条结论的来源、证据等级、采集方法或没覆盖哪些界面 | [`references/evidence.md`](references/evidence.md) + [`references/coverage.md`](references/coverage.md) |
 | 接一个 Agent 任务、不确定从哪份文件开始 | [`SKILL.md`](SKILL.md) |
 | 取颜色、字号、圆角、阴影、间距 | [`references/tokens.md`](references/tokens.md) |
 | 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | [`references/app-layout.md`](references/app-layout.md) |
@@ -269,12 +277,14 @@ muse-ai-ui/
 
 ## 已知边界
 
-- 手机原生 App 不在范围，所有移动端数值来自 Chromium 设备模拟，不是 iOS 真机。
-- Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 包静态源码与 `6.33.100.0` 复核，不是登录态逐屏截图；原生 WinUI 登录/引导/错误恢复页不在 Web Hatch 令牌体系内；包内 Optimistic 字体文件与 Meta 图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 [`references/windows-app.md`](references/windows-app.md) §12。
-- 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active 过渡帧；非中文界面文案差异。
-- 这是 2026-12-15/16 的页面快照，Windows桌面版补充至 2026-12-19 的6.33复核。muse.ai 后续改版后，以实际页面为准更新本仓库。
-- `references/content-rules.md` 是为 AI 生成补充的项目约束，不是 muse.ai 原站文案实测；默认采用按钮单行路线，两行只走 `.muse-btn--wrap` 显式例外。
-- 文档中花括号 `{...}` 的日期、百分比、设备名、助手名、服务域名等均为脱敏占位；不含任何账号凭证、Cookie 或真实个人数据。
+- 逐项覆盖率、证据等级与完整未覆盖清单见 [`references/coverage.md`](references/coverage.md) 与 [`references/evidence.md`](references/evidence.md)；本段只是摘要。
+- 移动端数值来自 Chromium 390×844 设备模拟，不是 iOS Safari/Android Chrome 真机；手机原生 App 不在范围，安全区/软键盘为换算与模拟结论。
+- Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 静态基线 + `6.33.100.0` 关键差异复核（静态源码，复核项见 [`windows-app.md` §13](references/windows-app.md#6-33-recheck)），不是登录态逐屏截图，也不是 6.33 全量重测；原生 WinUI 登录/引导/错误恢复页不在 Web Hatch 令牌体系内；包内 Optimistic 字体文件与 Meta 图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 [`references/windows-app.md`](references/windows-app.md) §12。
+- 深色数据主要通过真实页面强制加 `.dark` 量测，只覆盖关键界面；未逐页复测的二级界面为令牌推导，不等同于设置菜单切换、持久化与系统主题监听路径。
+- 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active/pressed 过渡帧；键盘焦点管理/减弱动效运行时验证；非中文界面文案差异。
+- 这是 2026-12-15/16 的页面快照，Windows桌面版补充至 2026-12-19 的 6.33 关键差异复核。muse.ai 后续改版后，以实际页面为准更新本仓库。
+- `references/content-rules.md` 的证据等级为 P（项目自定规范），不是 muse.ai 原站文案实测；默认采用按钮单行路线，两行只走 `.muse-btn--wrap` 显式例外。
+- 文档中花括号 `{...}` 的日期、百分比、设备名、助手名、服务域名等均为脱敏占位；原始采集快照未入库，不含任何账号凭证、Cookie 或真实个人数据；预览图均为仓库静态样板渲染，不是原站截图。
 
 ## 贡献
 
@@ -286,7 +296,7 @@ python scripts/check_content_rules.py assets/
 python -m unittest discover -s tests -v
 ```
 
-并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6，令牌变更需同步更新 `tokens/tokens.json`。
+并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6，令牌变更需同步更新 `tokens/tokens.json`，新增或复测界面需按 `references/evidence.md` 标注证据等级并更新 `references/coverage.md`。
 
 ## 许可
 
