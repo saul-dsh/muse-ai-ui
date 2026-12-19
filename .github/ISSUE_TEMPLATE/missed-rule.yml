@@ -1,0 +1,69 @@
+name: 漏检规则 / Missed rule
+description: 检查脚本漏报、误报，或需要新增/豁免一条文案与可访问性规则
+title: "[checker] <短描述>"
+labels: ["checker", "needs-repro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请提供最小可复现片段、实际命令与输出。检查器退出码：0 通过 / 1 有 error / 2 输入无效。
+  - type: input
+    id: rule
+    attributes:
+      label: 规则或错误码
+      description: 例如 ICON_NAME、PRIMARY_CTA_TRUNCATE、CSS_NOWRAP、ARIA_LABELLEDBY_DANGLING，或新规则建议
+      placeholder: "PRIMARY_CTA_TRUNCATE / 新规则"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - 漏报（应该报错但通过）
+        - 误报（不该报错但报错）
+        - 退出码 / JSON 输出问题
+        - 新规则或合理化豁免
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: 最小 HTML / CSS 复现
+      render: html
+      placeholder: |
+        <button class="muse-btn ...">...</button>
+        .muse-btn { ... }
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 vs 实际结果
+      placeholder: "期望：退出码 1，错误码 ...；实际：退出码 0"
+    validations:
+      required: true
+  - type: textarea
+    id: command-output
+    attributes:
+      label: 执行的命令与输出
+      render: shell
+      placeholder: |
+        python scripts/check_content_rules.py path/to/file.html --json
+        { ... }
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python 版本与脚本版本
+      placeholder: "Python 3.13 / check_content_rules 2.0.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认
+      options:
+        - label: 片段为合成/脱敏内容，不含真实账号信息或品牌素材
+          required: true

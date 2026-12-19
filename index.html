@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muse-ai-ui — Muse-style UI reference, Agent Skill and CSS kit</title>
+  <meta name="description" content="Unofficial Muse-style UI specification, Agent Skill and CSS kit: measured tokens, desktop/mobile demos, accessibility and state matrices.">
+  <meta property="og:title" content="muse-ai-ui — Muse-style UI reference">
+  <meta property="og:description" content="Unofficial Muse-style UI specification, Agent Skill and CSS kit with evidence-graded measurements and static demos.">
+  <meta property="og:image" content="https://saul-dsh.github.io/muse-ai-ui/assets/preview/social-preview.png">
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="stylesheet" href="assets/muse-tokens.css">
+  <link rel="stylesheet" href="assets/muse-kit.css">
+  <style>
+    :root {
+      --site-max: 1180px;
+      --site-gutter: 24px;
+      --site-radius: 24px;
+      --site-card: var(--bg-primary);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background:
+        radial-gradient(900px 480px at 82% -8%, #cbe5ff66, transparent 68%),
+        radial-gradient(760px 420px at 4% 8%, #e6f7ff80, transparent 64%),
+        var(--bg-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; }
+    code, pre { font-family: var(--font-mono); }
+    .site-shell { width: min(100% - var(--site-gutter) * 2, var(--site-max)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--fill-divider);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+    .brand__mark {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px;
+      background: var(--fill-inverted); color: var(--text-on-inverted); font-size: 14px; font-weight: 600;
+    }
+    .brand__tag {
+      padding: 2px 7px; border-radius: 9999px; background: var(--fill-secondary);
+      color: var(--text-secondary); font-size: 11px; line-height: 16px; font-weight: 500;
+    }
+    .nav__links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav__link {
+      padding: 8px 12px; border-radius: 9999px; color: var(--text-secondary);
+      font-size: 14px; line-height: 20px; font-weight: 500; transition: background-color .15s var(--ease-in-out), color .15s var(--ease-in-out);
+    }
+    .nav__link:hover { background: var(--fill-secondary); color: var(--text-primary); }
+    .nav__link:focus-visible, .site-btn:focus-visible, .card__link:focus-visible { outline: 2px solid var(--fill-outline); outline-offset: 2px; }
+    .nav__cta { height: 34px; padding: 0 14px; font-size: 13px; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(44px, 7vw, 88px) clamp(36px, 5vw, 64px);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border: 1px solid var(--fill-divider); border-radius: 9999px; background: var(--fill-blur-thick);
+      color: var(--text-secondary); font-size: 12px; line-height: 16px; font-weight: 500;
+    }
+    .eyebrow__dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--hatch-accent); box-shadow: 0 0 0 4px var(--hatch-accent-bg); }
+    h1 { margin: 20px 0 0; font-size: clamp(38px, 5.6vw, 68px); line-height: 1.03; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+    h1 span { color: var(--text-secondary); }
+    .lede { margin: 22px 0 0; max-width: 58ch; color: var(--text-secondary); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; }
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+    .site-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 20px; border: 0; border-radius: 9999px;
+      font: 500 15px/22px var(--font-sans); cursor: pointer; white-space: nowrap;
+      transition: filter .15s var(--ease-in-out), background-color .15s var(--ease-in-out);
+    }
+    .site-btn--primary { background: var(--hatch-primary-action-background); color: var(--hatch-primary-action-foreground); }
+    .site-btn--primary:hover { filter: brightness(.95); }
+    .site-btn--primary:active { filter: brightness(.9); }
+    .site-btn--ghost { background: var(--fill-secondary-elevated); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--fill-divider); }
+    .site-btn--ghost:hover { background: var(--fill-secondary-elevated-hover); }
+    .site-btn svg { width: 16px; height: 16px; flex: none; }
+    .hero__facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .hero__facts li {
+      padding: 6px 10px; border-radius: 10px; background: var(--fill-secondary);
+      color: var(--text-secondary); font-size: 12px; line-height: 16px; font-weight: 500;
+    }
+    .hero__visual { position: relative; min-width: 0; }
+    .browser {
+      position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--fill-divider);
+      background: var(--bg-primary); box-shadow: 0 24px 70px #1111121f, 0 2px 10px #11111214;
+    }
+    .browser__bar { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--fill-divider); background: var(--fill-secondary); }
+    .browser__dots { display: flex; gap: 6px; }
+    .browser__dots span { width: 9px; height: 9px; border-radius: 9999px; background: var(--fill-tertiary); }
+    .browser__url { margin-inline: auto; padding: 3px 12px; border-radius: 9999px; background: var(--bg-primary); color: var(--text-tertiary); font-size: 11px; line-height: 16px; }
+    .browser img { display: block; width: 100%; }
+    .float-card {
+      position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 14px; border: 1px solid var(--fill-divider); background: var(--fill-blur-thick);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-elevation-2);
+      font-size: 12px; line-height: 16px; font-weight: 500;
+    }
+    .float-card small { display: block; color: var(--text-secondary); font-size: 11px; font-weight: 400; }
+    .float-card--a { left: -18px; bottom: 30px; }
+    .float-card--b { right: -14px; top: 64px; }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 8px; flex: none; box-shadow: inset 0 0 0 1px #0000001a; }
+    .section { padding-block: clamp(42px, 6vw, 76px); }
+    .section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+    .section__head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+    .section__head p { margin: 8px 0 0; max-width: 62ch; color: var(--text-secondary); font-size: 15px; line-height: 1.55; }
+    .section__kicker { margin: 0 0 8px; color: var(--hatch-accent); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--fill-divider); border-radius: var(--site-radius); background: var(--fill-blur-thick); overflow: hidden;
+    }
+    .stat { padding: 20px 22px; }
+    .stat + .stat { border-inline-start: 1px solid var(--fill-divider); }
+    .stat strong { display: block; font-size: 28px; line-height: 34px; letter-spacing: -.03em; font-weight: 600; }
+    .stat span { display: block; margin-top: 4px; color: var(--text-secondary); font-size: 13px; line-height: 18px; }
+    .demo-grid { display: grid; grid-template-columns: 1.35fr .8fr .8fr; gap: 18px; align-items: stretch; }
+    .demo-card {
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+      border: 1px solid var(--fill-divider); border-radius: var(--site-radius); background: var(--site-card);
+      box-shadow: 0 1px 2px #1111120d; transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+    }
+    .demo-card:hover { transform: translateY(-3px); box-shadow: 0 18px 42px #1111121a; }
+    .demo-card__media { display: flex; align-items: flex-start; justify-content: center; height: 300px; padding: 18px 18px 0; background: linear-gradient(180deg, var(--fill-secondary), var(--bg-primary)); overflow: hidden; }
+    .demo-card__media img { width: 100%; height: 100%; object-fit: contain; object-position: top center; border-radius: 14px 14px 0 0; box-shadow: 0 8px 28px #1111121f; background: var(--bg-primary); }
+    .demo-card__media--mobile img { width: auto; max-width: 100%; }
+    .demo-card__body { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 18px 20px 20px; border-top: 1px solid var(--fill-divider); }
+    .demo-card__tag { display: inline-flex; width: fit-content; padding: 3px 8px; border-radius: 9999px; background: var(--fill-secondary); color: var(--text-secondary); font-size: 11px; line-height: 16px; font-weight: 500; }
+    .demo-card__body h3 { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.01em; }
+    .demo-card__body p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 19px; }
+    .card__link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; color: var(--hatch-accent); font-size: 13px; line-height: 18px; font-weight: 600; width: fit-content; }
+    .card__link svg { width: 14px; height: 14px; }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feature { min-width: 0; padding: 22px; border: 1px solid var(--fill-divider); border-radius: 20px; background: var(--fill-blur-thick); }
+    .feature__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--fill-secondary); color: var(--text-primary); margin-bottom: 16px; }
+    .feature__icon svg { width: 18px; height: 18px; }
+    .feature h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+    .feature p { margin: 6px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 20px; }
+    .feature code { padding: 1px 5px; border-radius: 5px; background: var(--fill-secondary); font-size: 12px; }
+    .tokens-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .token-card { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--fill-divider); border-radius: 16px; background: var(--site-card); }
+    .token-card__chip { width: 42px; height: 42px; border-radius: 12px; flex: none; box-shadow: inset 0 0 0 1px #0000001f; }
+    .token-card__meta { min-width: 0; }
+    .token-card__meta strong { display: block; font-size: 13px; line-height: 18px; font-weight: 600; }
+    .token-card__meta code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); font-size: 11px; line-height: 16px; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 20px; align-items: start; }
+    .code-card { min-width: 0; overflow: hidden; border-radius: 20px; border: 1px solid var(--fill-divider); background: #111112; color: #f2f7ff; box-shadow: 0 16px 40px #1111121f; }
+    .code-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #ffffff1a; color: #f2f7ff87; font-size: 12px; line-height: 16px; }
+    .code-card pre { margin: 0; padding: 18px 16px 20px; overflow-x: auto; font-size: 12px; line-height: 1.65; tab-size: 2; }
+    .code-card code { font-family: var(--font-mono); }
+    .code-card .tok-tag { color: #82b4ff; }
+    .code-card .tok-attr { color: #fbbf24; }
+    .code-card .tok-str { color: #86efac; }
+    .code-card .tok-com { color: #f2f7ff87; }
+    .check-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .check-list li { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid var(--fill-divider); border-radius: 16px; background: var(--fill-blur-thick); font-size: 14px; line-height: 20px; }
+    .check-list svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--green-650); }
+    .check-list code { padding: 1px 5px; border-radius: 5px; background: var(--fill-secondary); font-size: 12px; }
+    .boundary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .boundary { min-width: 0; padding: 20px; border-radius: 20px; border: 1px solid var(--fill-divider); background: var(--site-card); }
+    .boundary__badge { display: inline-flex; padding: 3px 9px; border-radius: 9999px; font-size: 11px; line-height: 16px; font-weight: 600; margin-bottom: 12px; }
+    .boundary--measured .boundary__badge { background: #dcfce7; color: #166534; }
+    .boundary--derived .boundary__badge { background: #fef3c7; color: #92400e; }
+    .boundary--untested .boundary__badge { background: #fee2e2; color: #991b1b; }
+    .boundary h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; }
+    .boundary p { margin: 6px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 20px; }
+    .cta-band {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      padding: clamp(24px, 4vw, 40px); border-radius: 28px; border: 1px solid var(--fill-divider);
+      background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 45%, #eef4ff 100%);
+    }
+    .cta-band h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; }
+    .cta-band p { margin: 8px 0 0; max-width: 54ch; color: var(--text-secondary); font-size: 14px; line-height: 21px; }
+    .cta-band__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .site-footer { margin-top: 40px; border-top: 1px solid var(--fill-divider); padding-block: 28px 40px; color: var(--text-secondary); font-size: 12px; line-height: 19px; }
+    .site-footer__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .site-footer p { margin: 0; max-width: 76ch; }
+    .site-footer nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    .site-footer a { color: var(--text-primary); font-weight: 500; }
+    .site-footer a:hover { text-decoration: underline; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero__visual { max-width: 720px; }
+      .demo-grid { grid-template-columns: 1fr 1fr; }
+      .demo-card:first-child { grid-column: 1 / -1; }
+      .features, .boundary-grid { grid-template-columns: 1fr 1fr; }
+      .tokens-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 680px) {
+      :root { --site-gutter: 16px; }
+      .nav__links .nav__link:not(.nav__cta) { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-inline-start: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--fill-divider); }
+      .demo-grid, .features, .boundary-grid { grid-template-columns: minmax(0, 1fr); }
+      .demo-card:first-child { grid-column: auto; }
+      .demo-card__media { height: 250px; }
+      .float-card--a { left: 8px; bottom: 12px; }
+      .float-card--b { right: 8px; top: 48px; }
+      .section__head { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .demo-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="muse">
+  <header class="site-header">
+    <div class="site-shell nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="muse-ai-ui home">
+        <span class="brand__mark" aria-hidden="true">m</span>
+        <span>muse-ai-ui</span>
+        <span class="brand__tag">unofficial</span>
+      </a>
+      <nav class="nav__links" aria-label="Site sections">
+        <a class="nav__link" href="#demos">Demos</a>
+        <a class="nav__link" href="#inside">Inside</a>
+        <a class="nav__link" href="#tokens">Tokens</a>
+        <a class="nav__link" href="#quick-start">Quick start</a>
+        <a class="nav__link" href="#boundaries">Boundaries</a>
+        <a class="nav__link" href="https://github.com/saul-dsh/muse-ai-ui/blob/main/README.zh-CN.md" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="muse-btn muse-btn--primary nav__cta" href="https://github.com/saul-dsh/muse-ai-ui">View on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="site-shell hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Unofficial Muse-style UI reference · v0.1.0</div>
+        <h1 id="hero-title">Muse-style UI,<br><span>measured and testable.</span></h1>
+        <p class="lede">A design specification, Agent Skill and CSS component kit built from authenticated DOM measurements, source rules and Windows package static analysis — with evidence grades on every claim.</p>
+        <div class="hero__actions">
+          <a class="site-btn site-btn--primary" href="assets/demo.html">
+            Open desktop demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="site-btn site-btn--ghost" href="https://github.com/saul-dsh/muse-ai-ui/blob/main/SKILL.md">Read the Skill</a>
+          <a class="site-btn site-btn--ghost" href="https://github.com/saul-dsh/muse-ai-ui/blob/main/README.zh-CN.md" lang="zh-CN">简体中文</a>
+        </div>
+        <ul class="hero__facts" aria-label="Highlights">
+          <li>Light + dark tokens</li>
+          <li>Desktop · Mobile · Windows</li>
+          <li>Accessibility &amp; state matrices</li>
+          <li>Single-file dist bundle</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <div class="browser">
+          <div class="browser__bar">
+            <div class="browser__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="browser__url">muse-ai-ui / demo.html</span>
+          </div>
+          <img src="assets/preview/desktop-light.png" width="1440" height="900" alt="Muse-style desktop light demo with Dock, sidebar, chat stream and right panel">
+        </div>
+        <div class="float-card float-card--a">
+          <span class="swatch-dot" style="background: var(--hatch-primary-action-background)" aria-hidden="true"></span>
+          <span>Primary action<small>--hatch-primary-action-background</small></span>
+        </div>
+        <div class="float-card float-card--b">
+          <span class="swatch-dot" style="background: var(--chat-user-bubble)" aria-hidden="true"></span>
+          <span>User bubble<small>--chat-user-bubble</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-shell" aria-label="Project stats">
+      <div class="stats">
+        <div class="stat"><strong>50+</strong><span>DOM / style snapshots</span></div>
+        <div class="stat"><strong>3</strong><span>Static demo pages</span></div>
+        <div class="stat"><strong>14</strong><span>Reference documents</span></div>
+        <div class="stat"><strong>5</strong><span>Evidence grades A–P</span></div>
+      </div>
+    </section>
+
+    <section class="site-shell section" id="demos" aria-labelledby="demos-title">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker">Static demos</p>
+          <h2 id="demos-title">Pick a surface to inspect</h2>
+          <p>Each demo is a standalone HTML page using the same tokens and <code>.muse-*</code> classes that ship in this repository. Preview images are rendered from these demos, not captured from the production product.</p>
+        </div>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card">
+          <div class="demo-card__media">
+            <img src="assets/preview/desktop-light.png" width="1440" height="900" loading="lazy" alt="Desktop three-column demo preview">
+          </div>
+          <div class="demo-card__body">
+            <span class="demo-card__tag">Web desktop · 1440×900</span>
+            <h3>Desktop shell</h3>
+            <p>72px Dock, 280px conversation sidebar, chat stream, composer and right persona/task panel, plus representative menus and sheets.</p>
+            <a class="card__link" href="assets/demo.html">Open demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="demo-card__media demo-card__media--mobile">
+            <img src="assets/preview/mobile-light.png" width="390" height="844" loading="lazy" alt="Mobile main chat demo preview">
+          </div>
+          <div class="demo-card__body">
+            <span class="demo-card__tag">Mobile · 390×844</span>
+            <h3>Main chat</h3>
+            <p>60px top bar, chat stream, 58px composer pill, bottom tab bar, drawer and sheets.</p>
+            <a class="card__link" href="assets/demo-mobile.html">Open demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="demo-card__media demo-card__media--mobile">
+            <img src="assets/preview/mobile-routes.png" width="390" height="844" loading="lazy" alt="Mobile routes demo preview">
+          </div>
+          <div class="demo-card__body">
+            <span class="demo-card__tag">Mobile routes</span>
+            <h3>Feed, ideas, goals</h3>
+            <p>Sticky 60px route header, 32px title scroll shrink, cards, lists and secondary sheets.</p>
+            <a class="card__link" href="assets/demo-mobile-routes.html">Open demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-shell section" id="inside" aria-labelledby="inside-title">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker">What is inside</p>
+          <h2 id="inside-title">Built to be checked, not just copied</h2>
+          <p>Specs, tokens, components and automated checks live together so an agent or a team can verify the result instead of guessing.</p>
+        </div>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4.5 7.5 12 3l7.5 4.5"/><path d="M4.5 16.5 12 21l7.5-4.5"/></svg></div>
+          <h3>Agent Skill entry</h3>
+          <p><code>SKILL.md</code> maps tasks to reference docs, then walks through design lines, implementation steps and a delivery checklist.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3 12h18"/></svg></div>
+          <h3>Single-source tokens</h3>
+          <p>Edit <code>tokens/tokens.json</code>; <code>sync_tokens.py</code> regenerates CSS and both README token tables, and CI rejects drift.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></div>
+          <h3>CSS kit and dist bundle</h3>
+          <p><code>.muse-*</code> classes cover buttons, inputs, bubbles, Dock, mobile shells and Windows overrides; use layers or <code>dist/muse-ai-ui.min.css</code>.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Accessibility and states</h3>
+          <p>Focus traps, Esc close, focus return, <code>aria-live</code>, ARIA states, contrast audit and a component state matrix for loading, error and empty states.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+          <h3>Evidence and coverage</h3>
+          <p>Every claim is graded A/B/C/D/P, with a per-screen coverage matrix and an explicit gap list instead of vague “50+ pages” claims.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div>
+          <h3>Windows desktop layer</h3>
+          <p>78px Dock, <code>windowControlsTopInset</code> titlebar inset, local font fallbacks, theme bridge notes and the 6.33 key-diff review.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-shell section" id="tokens" aria-labelledby="tokens-title">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker">Light tokens</p>
+          <h2 id="tokens-title">A neutral grey base with one blue</h2>
+          <p>Swatches below use live CSS variables from <code>assets/muse-tokens.css</code>; dark overrides live under <code>.dark</code> and <code>[data-theme="dark"]</code>.</p>
+        </div>
+      </div>
+      <div class="tokens-grid">
+        <div class="token-card"><span class="token-card__chip" style="background: var(--bg-primary)" aria-hidden="true"></span><span class="token-card__meta"><strong>Page background</strong><code>--bg-primary</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--fill-secondary)" aria-hidden="true"></span><span class="token-card__meta"><strong>Secondary fill</strong><code>--fill-secondary</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--text-primary)" aria-hidden="true"></span><span class="token-card__meta"><strong>Primary text</strong><code>--text-primary</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--hatch-primary-action-background)" aria-hidden="true"></span><span class="token-card__meta"><strong>Primary action</strong><code>--hatch-primary-action-background</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--hatch-agent-bubble-bg)" aria-hidden="true"></span><span class="token-card__meta"><strong>Assistant bubble</strong><code>--hatch-agent-bubble-bg</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--chat-user-bubble)" aria-hidden="true"></span><span class="token-card__meta"><strong>User bubble</strong><code>--chat-user-bubble</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--text-destructive)" aria-hidden="true"></span><span class="token-card__meta"><strong>Destructive red</strong><code>--text-destructive</code></span></div>
+        <div class="token-card"><span class="token-card__chip" style="background: var(--fill-outline)" aria-hidden="true"></span><span class="token-card__meta"><strong>Focus outline</strong><code>--fill-outline</code></span></div>
+      </div>
+    </section>
+
+    <section class="site-shell section" id="quick-start" aria-labelledby="quick-title">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker">Quick start</p>
+          <h2 id="quick-title">Drop it into a page or an agent</h2>
+          <p>Use the pinned CDN bundle for a generated page, or clone the repository as a user-level Agent Skill. Production references should pin a release tag rather than <code>@main</code>.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="code-card">
+          <div class="code-card__head"><span>index.html · pinned bundle</span><span>v0.1.0</span></div>
+<pre><code><span class="tok-com">&lt;!-- Single-file CSS bundle, pinned to a release tag --&gt;</span>
+<span class="tok-tag">&lt;link</span> <span class="tok-attr">rel</span>=<span class="tok-str">"stylesheet"</span>
+      <span class="tok-attr">href</span>=<span class="tok-str">"https://cdn.jsdelivr.net/gh/saul-dsh/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css"</span><span class="tok-tag">&gt;</span>
+
+<span class="tok-com">&lt;!-- Light is default; add .dark on &lt;html&gt; to switch --&gt;</span>
+<span class="tok-tag">&lt;body</span> <span class="tok-attr">class</span>=<span class="tok-str">"muse"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span>=<span class="tok-str">"muse-btn muse-btn--primary"</span><span class="tok-tag">&gt;</span>New chat<span class="tok-tag">&lt;/button&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-str">"muse-bubble muse-bubble--agent"</span><span class="tok-tag">&gt;</span>Tasks organized.<span class="tok-tag">&lt;/div&gt;</span>
+<span class="tok-tag">&lt;/body&gt;</span></code></pre>
+        </div>
+        <ul class="check-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Install as a Skill: <code>git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui</code></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Run <code>python scripts/sync_tokens.py --check</code> and <code>python scripts/build_dist.py --check</code> before shipping.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Check copy and accessible names with <code>python scripts/check_content_rules.py assets/ path/to/page.html</code>.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span>Read <code>references/accessibility.md</code> and <code>references/states.md</code> before calling a generated UI done.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="site-shell section" id="boundaries" aria-labelledby="boundaries-title">
+      <div class="section__head">
+        <div>
+          <p class="section__kicker">Honest boundaries</p>
+          <h2 id="boundaries-title">What is measured, derived or untested</h2>
+          <p>Evidence grades are part of the deliverable. Static source analysis, Chromium emulation and measured values are kept separate — and gaps are listed instead of hidden.</p>
+        </div>
+      </div>
+      <div class="boundary-grid">
+        <article class="boundary boundary--measured">
+          <span class="boundary__badge">A / B · measured</span>
+          <h3>Web desktop, key dark screens, source rules</h3>
+          <p>Authenticated DOM snapshots and computed styles at 1440×900, key dark screens re-measured with forced <code>.dark</code>, plus source-visible tokens, motion curves and ARIA/Radix usage.</p>
+        </article>
+        <article class="boundary boundary--derived">
+          <span class="boundary__badge">C / D · derived</span>
+          <h3>Windows static analysis and token-derived dark</h3>
+          <p>Windows 6.22 baseline and 6.33 key-diff review come from MSIX static analysis; unmeasured dark secondary screens, safe-area math and similar extrapolations are D-grade inference.</p>
+        </article>
+        <article class="boundary boundary--untested">
+          <span class="boundary__badge">Untested · next</span>
+          <h3>Real devices and runtime interaction</h3>
+          <p>iOS Safari / Android Chrome real-device columns are still blank, and focus traps, Esc, focus return, live-region announcements and multi-width rendering await browser automation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-shell section" aria-labelledby="cta-title">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">Start from measured tokens, not guesses</h2>
+          <p>Open the repository for the Skill, reference docs, evidence grades and contribution rules. Unofficial project — not affiliated with Meta or muse.ai.</p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="site-btn site-btn--primary" href="https://github.com/saul-dsh/muse-ai-ui">Browse the repository</a>
+          <a class="site-btn site-btn--ghost" href="https://github.com/saul-dsh/muse-ai-ui/blob/main/references/coverage.md">View coverage</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-shell site-footer__row">
+      <p><strong>muse-ai-ui</strong> is an unofficial reference project. Not affiliated with, sponsored by or endorsed by Meta or muse.ai. No brand fonts, icons, Lottie sources or logos are redistributed. Code and docs are MIT licensed; see the repository <a href="https://github.com/saul-dsh/muse-ai-ui/blob/main/NOTICE.md">NOTICE</a>.</p>
+      <nav aria-label="Footer links">
+        <a href="https://github.com/saul-dsh/muse-ai-ui">GitHub</a>
+        <a href="https://github.com/saul-dsh/muse-ai-ui/blob/main/README.zh-CN.md" lang="zh-CN">简体中文</a>
+        <a href="https://github.com/saul-dsh/muse-ai-ui/blob/main/references/evidence.md">Evidence</a>
+        <a href="https://github.com/saul-dsh/muse-ai-ui/blob/main/CONTRIBUTING.md">Contributing</a>
+        <a href="https://github.com/saul-dsh/muse-ai-ui/blob/main/LICENSE">MIT</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

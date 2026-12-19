@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live gallery and demos
+    url: https://saul-dsh.github.io/muse-ai-ui/
+    about: Preview the gallery, desktop/mobile demos and token swatches before opening an issue.
+  - name: Read the contributing guide first
+    url: https://github.com/saul-dsh/muse-ai-ui/blob/main/CONTRIBUTING.md
+    about: Evidence grades, redaction rules, local checks and PR expectations.

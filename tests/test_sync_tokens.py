@@ -11,7 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "sync_tokens.py"
-FILES = ["tokens/tokens.json", "README.md", "references/tokens.md", "assets/muse-tokens.css"]
+FILES = [
+    "tokens/tokens.json",
+    "README.md",
+    "README.zh-CN.md",
+    "references/tokens.md",
+    "assets/muse-tokens.css",
+]
 
 
 def load_module():
@@ -75,6 +81,36 @@ class SyncTokensTests(unittest.TestCase):
         self.assertIn("README.md", stderr)
         self.assertEqual(self.run_cli("--root", str(root))[0], 0)
         self.assertEqual(readme.read_text(encoding="utf-8"), original)
+
+    def test_check_detects_zh_readme_table_drift(self):
+        root = self.copy_repo_files()
+        readme = root / "README.zh-CN.md"
+        original = readme.read_text(encoding="utf-8")
+        readme.write_text(original.replace("`#cbe5ff`", "`#ffffff`", 1), encoding="utf-8")
+        code, _, stderr = self.run_cli("--root", str(root), "--check")
+        self.assertEqual(code, 1, stderr)
+        self.assertIn("README.zh-CN.md", stderr)
+        self.assertEqual(self.run_cli("--root", str(root))[0], 0)
+        self.assertEqual(readme.read_text(encoding="utf-8"), original)
+
+    def test_english_and_chinese_tables_use_their_own_labels(self):
+        data = self.mod.load_tokens(ROOT / "tokens/tokens.json")
+        en = self.mod.render_core_table(data, "en")
+        zh = self.mod.render_core_table(data, "zh")
+        self.assertIn("| Token | Light | Dark |", en)
+        self.assertIn("Page background · `--bg-primary`", en)
+        self.assertIn("| 令牌 | 浅色 | 深色 |", zh)
+        self.assertIn("页面底色 · `--bg-primary`", zh)
+
+    def test_missing_english_label_returns_exit_2(self):
+        root = self.copy_repo_files()
+        path = root / "tokens/tokens.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        del data["doc_tables"]["core_readme"][0]["label_en"]
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        code, _, stderr = self.run_cli("--root", str(root), "--check")
+        self.assertEqual(code, 2)
+        self.assertIn("English label", stderr)
 
     def test_check_detects_tokens_doc_drift(self):
         root = self.copy_repo_files()

@@ -24,7 +24,16 @@ REFERENCE_DOCS = [
 
 class DocsConsistencyTests(unittest.TestCase):
     def test_relative_markdown_and_html_links_resolve(self):
-        files = [ROOT / "README.md", ROOT / "SKILL.md"] + sorted((ROOT / "references").glob("*.md"))
+        files = [
+            ROOT / "README.md",
+            ROOT / "README.zh-CN.md",
+            ROOT / "SKILL.md",
+            ROOT / "CONTRIBUTING.md",
+            ROOT / "NOTICE.md",
+            ROOT / "CHANGELOG.md",
+            ROOT / "assets" / "NOTICE.md",
+            ROOT / "index.html",
+        ] + sorted((ROOT / "references").glob("*.md"))
         link_re = re.compile(r"\[[^\]]+\]\(([^)\s]+)\)")
         attr_re = re.compile(r'(?:href|src)="([^"]+)"')
         missing = []
@@ -69,12 +78,88 @@ class DocsConsistencyTests(unittest.TestCase):
         self.assertIn("未覆盖与已知缺口", text)
 
     def test_readme_badge_points_to_windows_633_recheck_anchor(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
         windows = (ROOT / "references" / "windows-app.md").read_text(encoding="utf-8")
-        self.assertIn('href="references/windows-app.md#6-33-recheck"', readme)
+        for name in ("README.md", "README.zh-CN.md"):
+            readme = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn('href="references/windows-app.md#6-33-recheck"', readme, name)
         self.assertIn('<a id="6-33-recheck"></a>', windows)
         self.assertIn("## 13. 6.33 关键差异复核", windows)
         self.assertIn("不是登录态逐屏截图", windows)
+
+    def test_bilingual_readmes_share_structure_and_pinned_references(self):
+        en = (ROOT / "README.md").read_text(encoding="utf-8")
+        zh = (ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        self.assertIn("README.zh-CN.md", en)
+        self.assertIn("README.md", zh)
+        for text, label in ((en, "en"), (zh, "zh")):
+            self.assertIn("<!-- TOKENS:core:start", text, label)
+            self.assertIn("<!-- TOKENS:core:end", text, label)
+            self.assertIn("https://saul-dsh.github.io/muse-ai-ui/", text, label)
+            self.assertIn("@v0.1.0", text, label)
+            self.assertIn("NOTICE.md", text, label)
+            self.assertIn("CONTRIBUTING.md", text, label)
+            self.assertIn("CHANGELOG.md", text, label)
+            self.assertIn("dist/muse-ai-ui.min.css", text, label)
+            self.assertIn("muse-btn", text, label)
+        self.assertIn("Unofficial project", en)
+        self.assertIn("非官方项目", zh)
+        self.assertIn("Stability and versioning promise", en)
+        self.assertIn("版本与稳定性承诺", zh)
+        self.assertNotIn("@main/dist", en)
+        self.assertNotIn("@main/dist", zh)
+
+    def test_legal_and_contributing_docs_cover_boundaries(self):
+        notice = (ROOT / "NOTICE.md").read_text(encoding="utf-8")
+        assets_notice = (ROOT / "assets" / "NOTICE.md").read_text(encoding="utf-8")
+        contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        for token in ("not affiliated", "font", "Lottie", "brand", "static", "MIT"):
+            self.assertIn(token, notice)
+        for token in ("No brand assets", "No personal data", "Unofficial", "preview"):
+            self.assertIn(token, assets_notice)
+        for token in ("Evidence and collection rules", "Redaction and privacy", "sync_tokens.py --check", "build_dist.py --check", "pull_request_template", "mobile-device-checklist"):
+            self.assertIn(token, contributing)
+        self.assertIn("## [0.1.0]", changelog)
+        self.assertIn("v0.1.0", changelog)
+
+    def test_github_templates_and_pages_workflow_exist(self):
+        templates = ROOT / ".github" / "ISSUE_TEMPLATE"
+        for name in ("config.yml", "new-version-diff.yml", "missed-rule.yml", "doc-error.yml", "new-component.yml"):
+            path = templates / name
+            self.assertTrue(path.exists(), f"missing issue template: {name}")
+            self.assertGreater(path.stat().st_size, 100)
+        template_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(templates.glob("*.yml")))
+        for token in ("证据等级", "脱敏", "字体", "Lottie"):
+            self.assertIn(token, template_text)
+        pr = (ROOT / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
+        for token in ("Muse 版本", "证据等级", "sync_tokens.py --check", "build_dist.py --check", "check_content_rules.py", "unittest"):
+            self.assertIn(token, pr)
+        pages = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+        for token in ("actions/configure-pages@v5", "actions/upload-pages-artifact@v3", "actions/deploy-pages@v4", "cp index.html", "cp -r assets"):
+            self.assertIn(token, pages)
+        ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/build_dist.py --check", ci)
+        self.assertIn("assets/ index.html", ci)
+
+    def test_pages_gallery_uses_only_local_assets_and_short_labels(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for token in (
+            'href="assets/demo.html"',
+            'href="assets/demo-mobile.html"',
+            'href="assets/demo-mobile-routes.html"',
+            'src="assets/preview/desktop-light.png"',
+            "assets/muse-tokens.css",
+            "assets/muse-kit.css",
+            "Unofficial",
+            "prefers-reduced-motion",
+        ):
+            self.assertIn(token, html)
+        self.assertNotIn("<script", html)
+        self.assertNotIn("fonts.googleapis.com", html)
+        local_srcs = re.findall(r'src="(assets/[^"]+)"', html)
+        self.assertGreaterEqual(len(local_srcs), 4)
+        for src in local_srcs:
+            self.assertTrue((ROOT / src).exists(), src)
 
     def test_accessibility_doc_covers_focus_live_regions_and_contrast(self):
         text = (ROOT / "references" / "accessibility.md").read_text(encoding="utf-8")

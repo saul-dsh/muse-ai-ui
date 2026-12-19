@@ -1,312 +1,351 @@
 <p align="center">
-  <img src="assets/preview/hero.png" alt="muse-ai-ui — Muse UI design system, Agent Skill and CSS kit" width="100%">
+  <img src="assets/preview/hero.png" alt="muse-ai-ui — Muse-style UI design system, Agent Skill and CSS kit" width="100%">
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2f7cf6?style=flat-square"></a>
+  <a href="https://saul-dsh.github.io/muse-ai-ui/"><img alt="Live demo" src="https://img.shields.io/badge/demo-GitHub%20Pages-22c55e?style=flat-square"></a>
   <a href="SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-111827?style=flat-square"></a>
-  <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 关键差异复核" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-22c55e?style=flat-square"></a>
-  <a href="#覆盖范围"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
-  <a href="#核心令牌速览"><img alt="Themes" src="https://img.shields.io/badge/theme-Light%20%2F%20Dark-f59e0b?style=flat-square"></a>
+  <a href="references/windows-app.md#6-33-recheck"><img alt="Muse 6.33 key-diff review" src="https://img.shields.io/badge/Muse-6.33%20key--diff%20review-16a34a?style=flat-square"></a>
+  <a href="https://github.com/saul-dsh/muse-ai-ui/releases/tag/v0.1.0"><img alt="Release v0.1.0" src="https://img.shields.io/badge/release-v0.1.0-f59e0b?style=flat-square"></a>
+  <a href="#support-scope"><img alt="Platforms" src="https://img.shields.io/badge/platform-Desktop%20%2B%20Mobile-0ea5e9?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <b>把 muse.ai 的界面拆成可复用的设计规范、Agent Skill 与 CSS 组件库。</b><br>
-  <a href="#快速开始">快速开始</a> ·
-  <a href="#预览">预览</a> ·
-  <a href="#覆盖范围">覆盖范围</a> ·
+  <b>An unofficial, Muse-style UI specification, Agent Skill and CSS component kit.</b><br>
+  <a href="https://saul-dsh.github.io/muse-ai-ui/">Live preview</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#support-scope">Support scope</a> ·
   <a href="SKILL.md">SKILL.md</a> ·
-  <a href="assets/demo.html">桌面端样板</a> ·
-  <a href="assets/demo-mobile.html">移动端样板</a>
+  <a href="references/evidence.md">Evidence grades</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
-
-把 [muse.ai](https://muse.ai)（Meta 的个人 AI 助理 Muse）的 Web端、Windows桌面版与移动端界面，拆成可复用的 **Agent Skill**、设计规范与 CSS 组件库：数据来自登录态真实 DOM、计算样式与安装包静态分析，覆盖桌面三栏、移动端路由页、浅色/深色主题与多组二级页面/弹层（累计 50+ 份 DOM/样式快照，非独立页面数）。逐项覆盖、证据等级与未测缺口见 [`references/coverage.md`](references/coverage.md) 与 [`references/evidence.md`](references/evidence.md)。
 
 > [!WARNING]
-> 非 Meta 官方项目，与 muse.ai / Meta 无关联、未获背书。仓库内容仅用于学习、兼容实现和设计参考；muse.ai 的界面、名称与标识归其权利人所有，请勿直接搬运品牌素材或用于冒充官方产品。
+> **Unofficial project.** This repository is not affiliated with, sponsored by, or endorsed by Meta or muse.ai. It is a compatibility-style reference for learning and implementation. No brand fonts, icon files, Lottie source files, or brand assets are redistributed here; preview images are rendered from this repository's own static demos. Do not present derived work as the official product. See [`NOTICE.md`](NOTICE.md) and [`assets/NOTICE.md`](assets/NOTICE.md).
 
-## 目录
+This repository breaks down the **muse.ai** (Meta's personal AI assistant Muse) Web, Windows desktop and mobile UI into a reusable **Agent Skill**, design specification and CSS kit. Measurements come from authenticated DOM snapshots, computed styles and static analysis of the Windows MSIX package: desktop three-column shell, mobile route pages, light/dark themes, and secondary pages and sheets (50+ DOM/style snapshots in total, not 50+ unique pages). See [`references/coverage.md`](references/coverage.md) and [`references/evidence.md`](references/evidence.md) for per-screen coverage, evidence grades and gaps.
 
-- [为什么值得用](#为什么值得用)
-- [预览](#预览)
-- [覆盖范围](#覆盖范围)
-- [快速开始](#快速开始)
-- [核心令牌速览](#核心令牌速览)
-- [仓库里有什么](#仓库里有什么)
-- [参考文档怎么读](#参考文档怎么读)
-- [文案与按钮硬规则](#文案与按钮硬规则)
-- [Windows桌面版专项](#windows桌面版专项)
-- [已知边界](#已知边界)
-- [贡献](#贡献)
-- [许可](#许可)
+## Why this exists
 
-## 为什么值得用
+- **An Agent Skill, not a loose pile of notes**: `SKILL.md` maps tasks to the exact reference files, followed by design principles, implementation steps and a delivery checklist. `references/content-rules.md` turns button wrapping, truncation and copy rules into executable constraints.
+- **Specs that become code**: `assets/muse-tokens.css` keeps the original token names; `assets/muse-kit.css` provides `.muse-*` component classes; `assets/muse-windows.css` covers the Windows desktop shell. A single-file bundle lives in `dist/`.
+- **Detail down to the pixel and motion curve**: from the 78px Dock, 60px sticky route header, segmented slider, search pill and custom scrollbar to 22px-corner chat bubbles, 36/44px buttons, 500/300ms bottom sheets and semantic linear Lottie micro-interactions.
+- **Evidence is graded**: A (authenticated rendered measurements), B (source rules), C (MSIX static analysis), D (inference) and P (project rules) are kept separate. 2026-12-19 added a static key-diff review of `Facebook.Muse_6.33.100.0` ([`review notes`](references/windows-app.md#6-33-recheck)); this is not a full re-capture or a logged-in screenshot pass.
 
-- **给 Agent 的 Skill，不是一份散装文档**：`SKILL.md` 按任务告诉 Agent 该读哪份参考文件，并附四条设计主线、代码落地步骤与交付前自检清单；`references/content-rules.md` 把容易翻车的文案/按钮折行/截断规则写成可直接执行的约束。
-- **规范能落地成代码**：`assets/muse-tokens.css` 保留原站令牌命名，`assets/muse-kit.css` 提供 `.muse-*` 组件类，`assets/muse-windows.css` 补齐 Windows桌面壳；三个静态 HTML 样板可直接在浏览器打开对照。
-- **覆盖到细节**：从78px Dock、60px 吸顶页头、分段滑块、搜索胶囊、自绘滚动条，到气泡22px角帽、按钮36/44px高度、500/300ms 底部弹层、语义线性 Lottie 微动效，都有对应数值与实现参考。
-- **6.33 关键差异已静态复核**：2026-12-19重读本机 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 安装包，复核 Dock 与图标 Lottie、滚动条、分段控件、搜索胶囊、路由页页头与 Windows 主题桥接差异（[`复核项清单`](references/windows-app.md#6-33-recheck)）。这是静态源码复核，不是登录态逐屏截图，也不是 6.33 全量重测。
+## Who it is for
 
-## 预览
+**Good fit**
 
-> 预览图全部由本仓库 `assets/demo*.html` 静态样板渲染生成，不是 muse.ai 原站截图，不含真实账号、头像、邮箱或品牌素材。
+- Developers or agents building a Muse-style AI chat shell on desktop Web, Windows (WebView2/WinUI/Electron/Tauri) or mobile Web who need measured tokens, component sizes, motion parameters and copy constraints.
+- Teams using an Agent Skill (for example Claude Code or other skill-aware agents) to generate UI that must stay visually consistent with a reference product.
+- People who need a documented, testable baseline for content rules, accessibility, state coverage and evidence boundaries.
 
-**桌面端 · 浅色 / 深色**
+**Not a fit**
+
+- Anyone looking for official Meta assets, fonts, logos, Lottie files or production-ready Meta source code. None of those are included.
+- Native iOS/Android app implementation guidance: mobile data here is mobile Web measured under Chromium device emulation, not native app internals or real-device results.
+- A drop-in component framework with JavaScript behavior. This project ships CSS, docs, demo HTML and Python checkers; focus trapping, sheet behavior and live-region wiring must be implemented by the host app following [`references/accessibility.md`](references/accessibility.md).
+
+## Live preview and gallery
+
+**GitHub Pages gallery**: [https://saul-dsh.github.io/muse-ai-ui/](https://saul-dsh.github.io/muse-ai-ui/) — links to all three demos, token swatches and quick-start snippets. The demo files are also directly browsable:
+
+- [`assets/demo.html`](assets/demo.html) — desktop three-column shell + Dock + bubbles + right panel
+- [`assets/demo-mobile.html`](assets/demo-mobile.html) — mobile main chat, 390×844
+- [`assets/demo-mobile-routes.html`](assets/demo-mobile-routes.html) — mobile `/feed`, `/ideas`, `/goals`, `/library` and menus
+
+> Preview images below are rendered from the repository's own `assets/demo*.html` static demos, not muse.ai production screenshots. They contain no real accounts, avatars, emails or brand assets.
+
+**Desktop · light / dark**
 
 <p align="center">
-  <img src="assets/preview/desktop-light.png" width="49%" alt="Muse 风格桌面端浅色样板：72px Dock、会话侧栏、聊天流与右侧面板">
-  <img src="assets/preview/desktop-dark.png" width="49%" alt="Muse 风格桌面端深色样板">
+  <img src="assets/preview/desktop-light.png" width="49%" alt="Muse-style desktop light demo: 72px Dock, conversation sidebar, chat stream and right panel">
+  <img src="assets/preview/desktop-dark.png" width="49%" alt="Muse-style desktop dark demo">
 </p>
 
-<p align="center"><sub>桌面端三栏 + Dock + 聊天气泡 + 右面板 · 样板文件 <code>assets/demo.html</code></sub></p>
+<p align="center"><sub>Desktop three-column shell + Dock + bubbles + right panel · <code>assets/demo.html</code></sub></p>
 
-**移动端 · 390×844**
+**Mobile · 390×844**
 
 <p align="center">
-  <img src="assets/preview/mobile-light.png" width="29%" alt="移动端主聊天浅色样板">
+  <img src="assets/preview/mobile-light.png" width="29%" alt="Mobile main chat light demo">
   &nbsp;
-  <img src="assets/preview/mobile-dark.png" width="29%" alt="移动端主聊天深色样板">
+  <img src="assets/preview/mobile-dark.png" width="29%" alt="Mobile main chat dark demo">
 </p>
 
-<p align="center"><sub>移动端主聊天 · 浅色 / 深色 · 样板文件 <code>assets/demo-mobile.html</code></sub></p>
+<p align="center"><sub>Mobile main chat · light / dark · <code>assets/demo-mobile.html</code></sub></p>
 
 <p align="center">
-  <img src="assets/preview/mobile-routes.png" width="84%" alt="移动端路由页样板：动态、点子、目标等页面">
+  <img src="assets/preview/mobile-routes.png" width="84%" alt="Mobile route demo: feed, ideas and goals pages">
 </p>
 
-<p align="center"><sub>移动端路由页：<code>/feed</code> 动态、<code>/ideas</code> 点子、<code>/goals</code> 目标 · 样板文件 <code>assets/demo-mobile-routes.html</code></sub></p>
+<p align="center"><sub>Mobile routes: <code>/feed</code>, <code>/ideas</code>, <code>/goals</code> · <code>assets/demo-mobile-routes.html</code></sub></p>
 
-## 覆盖范围
+## Support scope
 
-| 范围 | 内容 |
+| Area | What is covered |
 | --- | --- |
-| Web桌面端 | 左侧72px Dock、280px 会话侧栏、聊天流、输入框、右侧形象与任务面板、旁聊/消息菜单/邀请等弹层 |
-| Windows桌面版（6.22基线，6.33复核） | WinUI 3 + WebView2壳层：78px Dock、`windowControlsTopInset` 标题栏顶部留白（原生注入，兜底全应用28px/独立会话56px）、本地 Optimistic AI VF/Optimistic Mono VF 字体、首帧跟随系统深浅色、绑定 `data-hatch-windows-app` 后禁用全部移动端断点、全屏遮罩/scrim 150ms、设置主面板 `min-w-0`；6.33复核补充 Dock 语义线性 Lottie、主题三态与原生标题栏/窗口背景桥接 |
-| 移动端主界面 | 60px 顶栏、聊天流、58px 输入胶囊、52px 底部标签栏、左抽屉、底部弹层与状态弹层 |
-| 移动端路由页 | `/feed` 动态、`/ideas` 点子、`/goals` 目标、`/library/artifacts` 文件库 |
-| 二级页面与弹层 | 设置根页 + 11个子页；文件库空间/文档/图片/视频/播客/系统文件与空间详情；空间菜单、目标选项、动态编辑、动态单元选项、点子更多菜单与详情；旁聊选项、消息菜单、对话操作菜单等 |
-| 主题 | 浅色全量实测；深色覆盖主聊天、四个路由页、首批弹层，并复测设置子页、文件库、目标/动态/点子等关键二级界面 |
-| 动效 | 标准/进场/强曲线、菜单弹簧曲线、路由页标题滚动缩放、底部弹层开500ms/关300ms、抽屉500/300ms、脉动点3.1s、Dock 语义线性 Lottie、减弱动效兜底 |
-| 文案与溢出 | 按钮默认单行、中文2–6字/英文1–3词（硬上限8字/4词）、`.muse-btn--wrap` 两行例外、主 CTA 不截断、标题/报错/空状态写法、触屏命中区与 i18n 兜底；附 `scripts/check_content_rules.py` |
+| Web desktop | 72px Dock, 280px conversation sidebar, chat stream, composer, right persona/task panel, side-chat/message menus/invite sheets |
+| Windows desktop (6.22 baseline, 6.33 key-diff) | WinUI 3 + WebView2 shell: 78px Dock, `windowControlsTopInset` top inset (native injection, fallbacks 28px full-app / 56px thread), local Optimistic AI VF / Optimistic Mono VF font variables, first-frame system theme, mobile breakpoints disabled under `data-hatch-windows-app`, 150ms full-screen scrim / quick-search scrim, `min-w-0` settings pane; 6.33 review adds Dock semantic linear Lottie, three-state theme and native titlebar/window background bridge |
+| Mobile main UI | 60px top bar, chat stream, 58px composer pill, 52px bottom tab bar, left drawer, bottom sheets and status sheet |
+| Mobile routes | `/feed`, `/ideas`, `/goals`, `/library/artifacts` |
+| Secondary pages and sheets | Settings root + 11 subpages; library spaces/files/images/videos/podcasts/system files and space details; space menu, goal options, feed editor, feed item options, idea menu/details; side-chat options, message menu, conversation actions menu, etc. |
+| Theming | Light theme fully measured; dark theme covers main chat, four route pages, first-batch sheets and key secondary screens (settings subpages, library, goals/feed/ideas). Unmeasured screens are derived from the same semantic tokens and marked D |
+| Motion | Standard/enter/strong curves, menu spring curve, route header scroll shrink, bottom sheet 500ms open / 300ms close, drawer 500/300ms, 3.1s goal pulse, Dock semantic linear Lottie, reduced-motion fallbacks |
+| Copy and overflow | Single-line buttons, Chinese 2–6 chars / English 1–3 words (hard limits 8 chars / 4 words), `.muse-btn--wrap` explicit two-line exception, no primary CTA truncation, title/error/empty-state rules, touch targets and i18n fallbacks; `scripts/check_content_rules.py` enforces them |
+| Accessibility and states | Focus traps, Esc close, focus return, menu keyboard paths, chat `aria-live` strategy, ARIA states, contrast audit, reduced motion, and state matrices for loading/error/empty/long copy/RTL — see [`references/accessibility.md`](references/accessibility.md) and [`references/states.md`](references/states.md) |
 
-逐项覆盖率、证据等级与未测缺口见 [`references/coverage.md`](references/coverage.md)；证据分级定义、版本矩阵与采集方法见 [`references/evidence.md`](references/evidence.md)。
+Per-screen coverage, evidence grades and gaps: [`references/coverage.md`](references/coverage.md). Grade definitions, version matrix and collection method: [`references/evidence.md`](references/evidence.md).
 
-实测环境：2026-12-15/16 在 Windows Chrome 登录态 + DevTools 设备模拟 `390×844`、DPR 2、触屏 iPhone UA 采集（移动端不是 iOS/Android 真机）；深色是在真实页面强制给 `<html>` 加 `.dark` 后量测，只覆盖关键界面，未逐页复测的深色界面按语义令牌推导。Web桌面浅色数据取自真实渲染 DOM 与样式表；Windows桌面壳基线取自本机 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` MSIX 包内 `Embed\hatch\index.html`、字体目录、i18n 与原生 `Muse.Root/Core/Auth` 程序集（静态分析）；2026-12-19在 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt` 上做关键差异静态复核，不是全量实测。原始采集快照未入库，预览图均为仓库静态样板渲染。
+Measurement environment: 2026-12-15/16 Windows Chrome authenticated session + DevTools device emulation `390×844`, DPR 2, touch, iPhone UA (mobile is **not** real iOS/Android hardware). Dark data was measured by forcing `.dark` on the live page, covering key screens only; unmeasured dark secondary screens are token-derived. Web desktop light data comes from rendered DOM and stylesheets; Windows baseline comes from static analysis of `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt` (`Embed\hatch\index.html`, font directory, i18n, `Muse.Root/Core/Auth` assemblies), with a 2026-12-19 key-diff check of `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`. Raw snapshots are not committed; preview images are static demo renders.
 
-## 快速开始
+## Quick start
 
-### 1. 作为 Agent Skill 安装
+### 1. Install as an Agent Skill
 
-把仓库放进 Agent 的用户级 skills 目录，例如 Claude Code：
+Place the repository in your agent's user-level skills directory. Example for Claude Code:
 
 ```bash
 git clone https://github.com/saul-dsh/muse-ai-ui.git ~/.claude/skills/muse-ai-ui
 ```
 
-然后直接描述任务，例如：
+Other skill-aware agents may use a different directory or trigger format; only Claude Code's path is documented here as an example. Once installed, describe the task directly:
 
-- “用 `muse-ai-ui` 这个 skill 帮我复刻一个 Muse 风格的桌面聊天界面。”
-- “按 `windows-app.md` 和 `muse-windows.css` 做一个 Muse for Windows 风格的78px Dock和自绘标题栏壳层。”
-- “按 `muse-ai-ui` 的移动端规范写一个 390×844 的设置底部弹层，要深色兼容。”
-- “参考 `muse-ai-ui` 的 tokens 和组件尺寸，把这页改成 Muse 风格。”
+- "Use the `muse-ai-ui` skill to recreate a Muse-style desktop chat shell."
+- "Build a Muse for Windows style 78px Dock and custom titlebar shell using `windows-app.md` and `muse-windows.css`."
+- "Build a 390×844 settings bottom sheet using the `muse-ai-ui` mobile spec, dark-mode compatible."
+- "Restyle this page into a Muse-style UI using the `muse-ai-ui` tokens and component dimensions."
 
-### 2. 直接引用 CSS
+### 2. Use the CSS
+
+**Single-file bundle (recommended for generated pages)**:
+
+```html
+<link rel="stylesheet" href="dist/muse-ai-ui.min.css">
+```
+
+**Pinned CDN URL (do not use `@main` in production)**:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/saul-dsh/muse-ai-ui@v0.1.0/dist/muse-ai-ui.min.css">
+```
+
+Replace `v0.1.0` with a released tag when upgrading; see [`CHANGELOG.md`](CHANGELOG.md). The readable combined bundle is `dist/muse-ai-ui.css`.
+
+**Or load the source layers separately**:
 
 ```html
 <link rel="stylesheet" href="assets/muse-tokens.css">
 <link rel="stylesheet" href="assets/muse-kit.css">
+<link rel="stylesheet" href="assets/muse-windows.css"> <!-- Windows desktop shell only -->
 ```
 
-默认浅色；在 `<html>` 或任意祖先加 `.dark`（也支持 `data-theme="dark"`）切深色。Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。
+Light is the default; add `.dark` (or `data-theme="dark"`) on `<html>` or any ancestor to switch themes. For the Windows desktop shell, add `data-hatch-windows-app` and `data-hatch-windows-host` on `<html>` before first paint.
 
-最小示例：
+Minimal example:
 
 ```html
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="assets/muse-tokens.css">
-  <link rel="stylesheet" href="assets/muse-kit.css">
+  <link rel="stylesheet" href="dist/muse-ai-ui.min.css">
 </head>
 <body class="muse">
-  <button class="muse-btn muse-btn--primary">新建对话</button>
-  <div class="muse-bubble muse-bubble--agent">已整理好今天的待办。</div>
+  <button class="muse-btn muse-btn--primary">New chat</button>
+  <div class="muse-bubble muse-bubble--agent">Your tasks for today are organized.</div>
 </body>
 </html>
 ```
 
-直接打开以下样板查看效果：
-
-| 样板 | 内容 |
-| --- | --- |
-| [`assets/demo.html`](assets/demo.html) | 桌面端三栏 + Dock + 聊天气泡 + 右面板 |
-| [`assets/demo-mobile.html`](assets/demo-mobile.html) | 移动端主聊天 390×844 |
-| [`assets/demo-mobile-routes.html`](assets/demo-mobile-routes.html) | 移动端 `/feed`、`/ideas`、`/goals`、`/library` 与消息菜单 |
-
-### 3. 生成后检查文案与按钮溢出
+### 3. Check copy, accessibility names and generated files
 
 ```bash
 python scripts/sync_tokens.py --check
+python scripts/build_dist.py --check
 python scripts/check_content_rules.py assets/ path/to/page.html
 python scripts/check_content_rules.py assets/ --json
 python -m unittest discover -s tests -v
 ```
 
-两个脚本只依赖 Python 标准库，要求 Python 3.9+（CI 跑 3.9/3.11/3.13）。`sync_tokens.py --check` 校验 `tokens/tokens.json` 生成的 CSS/README/文档表格没有漂移；`check_content_rules.py` 检查：
+All scripts require Python 3.9+ and use only the standard library (CI runs 3.9/3.11/3.13).
 
-- `<button>`、`role="button"` 与 `input[type="button|submit|reset"]` 的 `<br>`、可见文案字数（`.sr-only`/`hidden` 等隐藏文本不计入）与句末标点；
-- 可访问名称：仅图标按钮必须提供 `aria-label` 或能解析到非空文本的 `aria-labelledby`（不再用 `title` 兜底）；组件白名单类先查名称再豁免文案规则；
-- 主 CTA（`.muse-btn--primary`、`.muse-invite__cta`）自身或内部子元素的截断类（含 `.muse-clamp-2/4`）；`.muse-btn--lg` 与 `.muse-btn--block` 不再单独视为主 CTA；
-- `<img>` / `<input type="image">` 的 `alt`；内联 `white-space: normal` 是否配 `.muse-btn--wrap`；
-- CSS 中 `.muse-btn` 基础选择器按源码顺序与 `!important` 计算后的最终 `white-space` 是否为 `nowrap`。
-
-退出码：`0` 无生效 error，`1` 有 error，`2` 输入无效（路径不存在、扩展名不支持或没有可检查文件）。JSON 输出带 `schema_version: "2.0"`、`tool`、`ok`、`invalid_inputs`、`exempted` 与逐条 `results`。合理例外用同行注释豁免并写明理由，报告仍会列出被豁免项：
+- `scripts/sync_tokens.py` — generates `assets/muse-tokens.css`, the core token tables in `README.md` and `README.zh-CN.md`, and tables in `references/tokens.md` from `tokens/tokens.json`; `--check` exits 1 on drift, 2 on invalid input.
+- `scripts/build_dist.py` — bundles `assets/muse-tokens.css`, `assets/muse-kit.css` and `assets/muse-windows.css` into `dist/muse-ai-ui.css` and `dist/muse-ai-ui.min.css`; `--check` exits 1 on drift.
+- `scripts/check_content_rules.py` — checks `<button>`, `role="button"`, `input[type=button|submit|reset]` for `<br>`, visible copy length (hidden/.sr-only text excluded) and trailing punctuation; checks accessible names (icon-only buttons need `aria-label` or non-empty resolvable `aria-labelledby`, `title` no longer accepted), dangling `aria-labelledby` references, image/`input[type=image]` `alt`, primary CTA truncation (`.muse-btn--primary`, `.muse-invite__cta` and descendants, including `.muse-clamp-2/4`), inline `white-space: normal` without `.muse-btn--wrap`, and `.muse-btn` final CSS `white-space` after cascade/`!important`.
+- Exit codes: `0` no effective error, `1` errors found, `2` invalid input (missing path, unsupported extension or no checkable files). JSON output includes `schema_version: "2.0"`, `tool`, `ok`, `invalid_inputs`, `exempted` and per-item `results`. Reasonable exceptions use same-line comments with a reason and remain listed in the report:
 
 ```html
-<button class="muse-btn">这是固定品牌的长按钮 <!-- muse-check-ignore: BUTTON_LABEL_LONG | 品牌固定文案 --></button>
+<button class="muse-btn">Fixed brand label <!-- muse-check-ignore: BUTTON_LABEL_LONG | brand-fixed copy --></button>
 ```
 
 ```css
-.muse-btn { white-space: normal; } /* muse-check-ignore: CSS_NOWRAP | 反例演示 */
+.muse-btn { white-space: normal; } /* muse-check-ignore: CSS_NOWRAP | counter-example demo */
 ```
 
-更完整的规则说明见 [`references/content-rules.md`](references/content-rules.md) §6。
+Full rule documentation: [`references/content-rules.md`](references/content-rules.md) §6.
 
-## 核心令牌速览
+## Core tokens
 
 <!-- TOKENS:core:start — generated from tokens/tokens.json -->
 
-| 令牌 | 浅色 | 深色 |
+| Token | Light | Dark |
 | --- | --- | --- |
-| 页面底色 · `--bg-primary` | `#fcfcfc` | `#181819` |
-| 次级底 · `--bg-secondary` | `#f3f4f5` | `#181819` |
-| 次级面 · `--fill-secondary` | `#f3f4f5` | `#28292b` |
-| 主文字 · `--text-primary` | `#111112` | `#fff` |
-| 次文字 · `--text-secondary` | `#00040996` | `#f2f7ff87` |
-| 主操作蓝 · `--hatch-primary-action-background` | `#0064d4` | `#1793ff` |
-| 危险红 · `--text-destructive` | `#c01f37` | `#fa4758` |
-| 助手气泡 · `--hatch-agent-bubble-bg` | `#e9eaeb` | `#1f1f20` |
-| 用户气泡 · `--chat-user-bubble` | `#cbe5ff` | `#0074e8` |
+| Page background · `--bg-primary` | `#fcfcfc` | `#181819` |
+| Secondary background · `--bg-secondary` | `#f3f4f5` | `#181819` |
+| Secondary fill · `--fill-secondary` | `#f3f4f5` | `#28292b` |
+| Primary text · `--text-primary` | `#111112` | `#fff` |
+| Secondary text · `--text-secondary` | `#00040996` | `#f2f7ff87` |
+| Primary action blue · `--hatch-primary-action-background` | `#0064d4` | `#1793ff` |
+| Destructive red · `--text-destructive` | `#c01f37` | `#fa4758` |
+| Assistant bubble · `--hatch-agent-bubble-bg` | `#e9eaeb` | `#1f1f20` |
+| User bubble · `--chat-user-bubble` | `#cbe5ff` | `#0074e8` |
 
 <!-- TOKENS:core:end -->
 
-更多令牌、组件尺寸与动效参数见 [`references/tokens.md`](references/tokens.md)、[`references/components.md`](references/components.md) 与 [`references/motion.md`](references/motion.md)。令牌以 [`tokens/tokens.json`](tokens/tokens.json) 为单一数据源，修改后运行 `python scripts/sync_tokens.py` 重新生成 CSS 与文档表格；CI 会校验是否漂移。
+More tokens, component sizes and motion parameters live in [`references/tokens.md`](references/tokens.md), [`references/components.md`](references/components.md) and [`references/motion.md`](references/motion.md). Edit only `tokens/tokens.json`, then run `python scripts/sync_tokens.py` and `python scripts/build_dist.py`; CI checks both for drift.
 
-## 仓库里有什么
+## Repository layout
 
 ```text
 muse-ai-ui/
-├── SKILL.md                    # Agent 入口：读文件表、30秒速查、设计主线、落地步骤、自检清单
+├── SKILL.md                    # Agent entry: file map, 30s cheatsheet, design lines, steps, checklist
+├── README.md                   # English README (this file)
+├── README.zh-CN.md             # 简体中文 README
+├── index.html                  # GitHub Pages gallery (links to demos, tokens, quick start)
+├── NOTICE.md                   # Unofficial status, trademark and asset boundaries
+├── CONTRIBUTING.md             # Collection, redaction, review and PR workflow
+├── CHANGELOG.md                # Version history
 ├── tokens/
-│   └── tokens.json             # 设计令牌单一数据源：基础色板、语义色、深色覆盖、字级与文档表定义
+│   └── tokens.json             # Single source of truth: palettes, semantic tokens, dark overrides, type scale
 ├── references/
-│   ├── tokens.md               # 颜色、字体与字级、圆角、间距、阴影、深色主题、Windows令牌差异
-│   ├── evidence.md             # 证据分级（A/B/C/D/P）、采集方法、版本矩阵与方法论边界
-│   ├── coverage.md             # 覆盖率矩阵：逐界面/弹层的主题、状态、证据等级与未覆盖清单
-│   ├── accessibility.md        # 可访问性：焦点管理、live region、ARIA、对比度缺口、减弱动效、验收清单
-│   ├── states.md               # 组件状态矩阵：默认/交互/禁用/加载/错误/空态/长文案/RTL/减弱动效
-│   ├── mobile-device-checklist.md # 移动端真机验证清单（iOS Safari / Android Chrome 当前待测）
-│   ├── app-layout.md           # 桌面端应用外壳与右侧任务面板布局
-│   ├── windows-app.md          # Windows桌面壳：Dock、标题栏留白、字体、桥接、6.33复核
-│   ├── components.md           # 按钮、输入框、气泡、分段控件、任务行、Dock图标
-│   ├── content-rules.md        # 文案、按钮折行、长文本截断、触屏命中区、i18n
-│   ├── motion.md               # 时长、缓动、关键帧、滚动动效、Dock Lottie、减弱动效
-│   ├── mobile.md               # 移动端外壳、聊天流、输入胶囊、底栏、抽屉、弹层
-│   ├── mobile-routes.md        # 四个路由页、设置11子页、文件库全视图与二级弹层
-│   └── landing.md              # 营销落地页与登录面板
+│   ├── tokens.md               # Colors, type, radius, spacing, shadows, dark theme, Windows token diffs
+│   ├── evidence.md             # Evidence grades A/B/C/D/P, collection method, version matrix, limits
+│   ├── coverage.md             # Per-screen coverage matrix, gaps and evidence grades
+│   ├── accessibility.md        # Focus management, live regions, ARIA, contrast gaps, reduced motion
+│   ├── states.md               # Component state matrix: interaction/disabled/loading/error/empty/RTL
+│   ├── mobile-device-checklist.md # Real-device checklist (iOS Safari / Android Chrome: untested)
+│   ├── app-layout.md           # Desktop shell and right task panel layout
+│   ├── windows-app.md          # Windows shell: Dock, titlebar inset, fonts, bridges, 6.33 review
+│   ├── components.md           # Buttons, inputs, bubbles, segmented control, task rows, Dock icons
+│   ├── content-rules.md        # Copy, button wrapping, truncation, touch targets, i18n
+│   ├── motion.md               # Durations, easing, keyframes, scroll motion, Dock Lottie, reduced motion
+│   ├── mobile.md               # Mobile shell, chat stream, composer, tab bar, drawer, sheets
+│   ├── mobile-routes.md        # Four route pages, 11 settings subpages, library views and sheets
+│   └── landing.md              # Marketing landing page and login panel
 ├── assets/
-│   ├── muse-tokens.css         # 由 tokens.json 生成的浅色/深色设计令牌（勿手改）
-│   ├── muse-kit.css            # 可直接用的 .muse-* 组件类与文案溢出辅助类
-│   ├── muse-windows.css        # Windows桌面版补充层：78px Dock、标题栏留白、自绘标题栏
-│   ├── demo.html               # 桌面端静态样板
-│   ├── demo-mobile.html        # 移动端主聊天静态样板
-│   ├── demo-mobile-routes.html # 移动端路由页与弹层静态样板
-│   └── preview/                # README 预览图与社交预览图
+│   ├── muse-tokens.css         # Generated light/dark tokens (do not edit by hand)
+│   ├── muse-kit.css            # .muse-* component classes and copy/overflow helpers
+│   ├── muse-windows.css        # Windows desktop layer: 78px Dock, titlebar inset, custom titlebar
+│   ├── demo.html               # Desktop static demo
+│   ├── demo-mobile.html        # Mobile main chat static demo
+│   ├── demo-mobile-routes.html # Mobile routes and sheets static demo
+│   ├── NOTICE.md               # Asset usage boundaries for assets/ and previews
+│   └── preview/                # README preview images and social preview card
+├── dist/
+│   ├── muse-ai-ui.css          # Combined readable bundle (generated)
+│   └── muse-ai-ui.min.css      # Combined minified bundle (generated)
 ├── scripts/
-│   ├── sync_tokens.py          # 从 tokens.json 生成 CSS/文档表格并校验漂移
-│   └── check_content_rules.py  # 标准库检查脚本：按钮/可访问名/截断/图片alt/CSS级联检查
+│   ├── sync_tokens.py          # Generate CSS/README/doc tables from tokens.json and check drift
+│   ├── build_dist.py           # Bundle assets/*.css into dist and check drift
+│   └── check_content_rules.py  # Content/accessible-name/truncation/image alt/CSS cascade checker
 ├── tests/
-│   ├── fixtures/               # 合法、违规、CSS 覆盖与豁免样例
+│   ├── fixtures/               # Valid, violating, CSS override and exemption fixtures
 │   ├── test_check_content_rules.py
-│   ├── test_sync_tokens.py     # 令牌生成、解析链、漂移检测与退出码测试
-│   └── test_docs_links.py      # 文档链接、证据等级块、覆盖率/状态矩阵、可访问性与真机清单结构测试
+│   ├── test_sync_tokens.py
+│   ├── test_build_dist.py      # Bundle generation, minifier and drift tests
+│   └── test_docs_links.py      # Links, evidence banners, coverage/states/accessibility structures
 ├── .github/
-│   └── workflows/ci.yml        # Python 3.9/3.11/3.13 矩阵：令牌漂移 + 样板检查 + 单元测试
+│   ├── workflows/ci.yml        # Python 3.9/3.11/3.13: token drift + dist drift + demo check + tests
+│   ├── workflows/pages.yml     # Deploy the gallery and demos to GitHub Pages
+│   ├── ISSUE_TEMPLATE/         # Version diff / missed rule / doc error / new component forms
+│   └── pull_request_template.md
 ├── LICENSE
-└── README.md
 ```
 
-## 参考文档怎么读
+## Which reference to read
 
-| 你正在做 | 先读 |
+| You are… | Read first |
 | --- | --- |
-| 核对某条结论的来源、证据等级、采集方法或没覆盖哪些界面 | [`references/evidence.md`](references/evidence.md) + [`references/coverage.md`](references/coverage.md) |
-| 写键盘焦点、弹层焦点陷阱、Esc、aria-live、ARIA、对比度与减弱动效 | [`references/accessibility.md`](references/accessibility.md) |
-| 补齐 loading / error / empty / 长文案 / 中英混排 / RTL 等状态 | [`references/states.md`](references/states.md) |
-| 做移动端 iOS Safari / Android Chrome 真机验收与回填 | [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md) |
-| 接一个 Agent 任务、不确定从哪份文件开始 | [`SKILL.md`](SKILL.md) |
-| 取颜色、字号、圆角、阴影、间距 | [`references/tokens.md`](references/tokens.md) |
-| 搭桌面应用外壳（Dock、侧栏、聊天列、右面板、输入框定位） | [`references/app-layout.md`](references/app-layout.md) |
-| 搭 Windows桌面版壳层（WinUI/Electron/Tauri 自绘标题栏、78px Dock、标题栏留白、本地 Optimistic 字体） | [`references/windows-app.md`](references/windows-app.md) + [`assets/muse-windows.css`](assets/muse-windows.css) |
-| 写按钮、输入框、气泡、分段控件、任务行、Dock 图标 | [`references/components.md`](references/components.md) |
-| 写按钮/标题/提示/报错/确认弹窗文案，或处理折行/截断 | [`references/content-rules.md`](references/content-rules.md) |
-| 查过渡时长、缓动、关键帧、Dock Lottie | [`references/motion.md`](references/motion.md) |
-| 搭移动端外壳、聊天流、输入胶囊、底栏、抽屉、弹层 | [`references/mobile.md`](references/mobile.md) |
-| 写移动端路由页、设置子页、文件库与二级弹层 | [`references/mobile-routes.md`](references/mobile-routes.md) |
-| 写营销落地页或登录面板 | [`references/landing.md`](references/landing.md) |
+| Checking where a claim comes from, evidence grade, method or gaps | [`references/evidence.md`](references/evidence.md) + [`references/coverage.md`](references/coverage.md) |
+| Handling keyboard focus, dialog focus traps, Esc, focus return, `aria-live`, ARIA, contrast, reduced motion | [`references/accessibility.md`](references/accessibility.md) |
+| Filling in loading / error / empty / long copy / mixed-language / RTL states | [`references/states.md`](references/states.md) |
+| Running real-device checks on iOS Safari / Android Chrome | [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md) |
+| Starting any Agent task | [`SKILL.md`](SKILL.md) |
+| Getting colors, type, radius, shadows, spacing | [`references/tokens.md`](references/tokens.md) |
+| Building the desktop shell (Dock, sidebar, chat column, right panel, composer) | [`references/app-layout.md`](references/app-layout.md) |
+| Building the Windows desktop shell (WinUI/Electron/Tauri titlebar, 78px Dock, inset, fonts) | [`references/windows-app.md`](references/windows-app.md) + [`assets/muse-windows.css`](assets/muse-windows.css) |
+| Styling buttons, inputs, bubbles, segmented controls, task rows, Dock icons | [`references/components.md`](references/components.md) |
+| Writing button/title/toast/error/dialog copy or handling wrapping/truncation | [`references/content-rules.md`](references/content-rules.md) |
+| Looking up durations, easing, keyframes, Dock Lottie | [`references/motion.md`](references/motion.md) |
+| Building mobile shell, chat stream, composer pill, tab bar, drawer, sheets | [`references/mobile.md`](references/mobile.md) |
+| Building mobile routes, settings subpages, library views and secondary sheets | [`references/mobile-routes.md`](references/mobile-routes.md) |
+| Building a marketing landing page or login panel | [`references/landing.md`](references/landing.md) |
 
-## 文案与按钮硬规则
+## Copy and button hard rules
 
-- **按钮只写动作**：默认单行，中文目标2–6字、英文目标1–3词；硬上限8字/4词。放不下先缩文案，或把说明移到标题/辅助文字。
-- **两行只走显式例外**：禁止在按钮里写 `<br>` 或依赖自然折行；确需两行时只用 `.muse-btn--wrap`，并用 `min-height` + 上下内边距，不固定高度硬裁。
-- **主 CTA 不截断**：主按钮禁止省略号截断；长文本改用 `.muse-truncate`、`.muse-clamp-2/4` 或辅助说明。
-- **可访问性硬约束**：仅图标按钮必须有可访问名（`aria-label` 或能解析到非空文本的 `aria-labelledby`）；触屏命中区≥44×44px（视觉尺寸可保持24/28/32/36px）；弹层焦点陷阱、Esc 关闭、关闭后焦点归还、聊天 `aria-live` 策略与对比度边界见 [`references/accessibility.md`](references/accessibility.md)。
+- **Buttons state the action**: single line by default; Chinese target 2–6 characters, English target 1–3 words; hard limits 8 characters / 4 words. Shorten the label or move explanation to supporting text first.
+- **Two lines only by explicit exception**: never use `<br>` or natural wrapping inside buttons; when two lines are truly needed, add `.muse-btn--wrap` with `min-height` and vertical padding instead of a fixed height clip.
+- **Never truncate the primary CTA**: use `.muse-truncate` or `.muse-clamp-2/4` for secondary text only.
+- **Accessibility constraints**: icon-only buttons need accessible names (`aria-label` or resolvable non-empty `aria-labelledby`); touch targets must be at least 44×44px (visual size may stay 24/28/32/36px); dialog focus traps, Esc close, focus return, chat `aria-live` strategy and contrast limits are documented in [`references/accessibility.md`](references/accessibility.md).
 
-| 不建议 | 推荐 |
+| Avoid | Prefer |
 | --- | --- |
-| 按钮写“确认并继续下一步操作” | 按钮写“继续”，把说明放到正文或辅助文字 |
-| 按钮内用 `<br>` 强制换两行 | 缩到单行；确需两行只用 `.muse-btn--wrap` |
-| 主 CTA 用省略号截断 | 主 CTA 完整显示；辅助信息截断 |
-| 仅图标按钮没有可访问名 | 加 `aria-label="关闭"`，并按需扩大命中区 |
+| "Confirm and continue to the next step" | "Continue", with context in body/supporting text |
+| Forcing two lines with `<br>` | Shorten to one line; only use `.muse-btn--wrap` when truly needed |
+| Truncating the primary CTA with an ellipsis | Keep the primary CTA complete; truncate supporting info |
+| Icon-only button without an accessible name | Add `aria-label="Close"` and enlarge the hit area as needed |
 
-## Windows桌面版专项
+## Windows desktop specifics
 
-- **布局**：78px Dock、顶部72px槽位留白、中段垂直居中、底部工具区贴底；`data-hatch-windows-app` 禁用移动端断点，窗口缩到768px以下仍保持桌面三栏。
-- **标题栏**：WinUI 3 `AppWindowTitleBar` 自绘；顶部留白读取 `windowControlsTopInset`（原生注入，兜底全应用28px/独立会话56px），用于 Dock 轨道、独立线程/全屏页高度与浮层避让。
-- **字体**：Windows宿主专属 `Optimistic AI VF` 与 `Optimistic Mono VF`；仓库不包含字体文件，缺少字体时用相同 CSS 变量回退到 `system-ui` / `ui-monospace`。
-- **主题**：首帧跟随系统 `prefers-color-scheme`，支持 `system` / `light` / `dark` 三态并监听系统变化；应用内切换与系统变化都通过原生桥接同步标题栏和窗口背景，固定明暗偏好不被系统主题回调刷回。
-- **动效**：全屏遮罩/quick-search scrim 固定150ms；6.33 Dock 系统导航图标为语义化线性 Lottie 微动效（60fps 约0.85–1.08s，进入整行/聚焦触发，播放中不打断）。
+- **Layout**: 78px Dock, 72px top slot inset (blank, no logo), vertically centered middle group, bottom utility group pinned to bottom; `data-hatch-windows-app` disables mobile breakpoints and keeps the desktop three-column layout even below 768px.
+- **Titlebar**: WinUI 3 `AppWindowTitleBar` custom-drawn; the top inset reads `windowControlsTopInset` (native injection, fallback 28px full-app / 56px thread) and feeds the Dock track, standalone/full-screen heights and overlay offsets.
+- **Fonts**: Windows host-only `Optimistic AI VF` and `Optimistic Mono VF`; font files are **not** in this repository — missing fonts fall back through the same CSS variables to `system-ui` / `ui-monospace`.
+- **Theme**: first frame follows system `prefers-color-scheme`, supports `system` / `light` / `dark` and listens for system changes; in-app and system changes sync the titlebar and window background through the native bridge; fixed light/dark preferences are not overwritten by system callbacks.
+- **Motion**: full-screen scrim / quick-search scrim fixed at 150ms; 6.33 Dock system icons use semantic linear Lottie micro-animations (60fps, ~0.85–1.08s, triggered by entering the row/focus, not interrupted mid-play).
 
-复刻步骤、原生桥接字段与自检清单见 [`references/windows-app.md`](references/windows-app.md)。
+Implementation steps, native bridge fields and checklist: [`references/windows-app.md`](references/windows-app.md).
 
-## 已知边界
+## Stability and versioning promise
 
-- 逐项覆盖率、证据等级与完整未覆盖清单见 [`references/coverage.md`](references/coverage.md) 与 [`references/evidence.md`](references/evidence.md)；本段只是摘要。
-- 移动端数值来自 Chromium 390×844 设备模拟，不是 iOS Safari/Android Chrome 真机；手机原生 App 不在范围，安全区/软键盘为换算与模拟结论。真机验证分栏、执行步骤与待填记录见 [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md)，当前 iOS Safari / Android Chrome 两栏均为“未测”。
-- Windows桌面版数值来自 `Facebook.Muse 6.22.0.0` MSIX 静态基线 + `6.33.100.0` 关键差异复核（静态源码，复核项见 [`windows-app.md` §13](references/windows-app.md#6-33-recheck)），不是登录态逐屏截图，也不是 6.33 全量重测；原生 WinUI 登录/引导/错误恢复页不在 Web Hatch 令牌体系内；包内 Optimistic 字体文件与 Meta 图标资源不随仓库分发，复刻时需自备或使用系统字体回退。详见 [`references/windows-app.md`](references/windows-app.md) §12。
-- 深色数据主要通过真实页面强制加 `.dark` 量测，只覆盖关键界面；未逐页复测的二级界面为令牌推导，不等同于设置菜单切换、持久化与系统主题监听路径。
-- 未覆盖：设置「退出」确认弹层（刻意未点，避免退出登录态）；浏览器权限选择弹层、连接器授权流程；除「创建空间」外其他创建按钮的完整创建流程；图片 tile 的 context menu、空间「移到资源库」执行后的页面；目标类别点击后的聊天预填；动态卡片内链接/图片全屏页；hover/active/pressed 过渡帧；键盘焦点管理/减弱动效运行时验证；非中文界面文案差异。各组件的状态补齐规则已写入 [`references/states.md`](references/states.md)，焦点/live region/对比度规则已写入 [`references/accessibility.md`](references/accessibility.md)，但它们属于 P 级规范要求或对标核验，运行时焦点陷阱、Esc、焦点归还、读屏播报与多宽度渲染仍待浏览器自动化补测。
-- 可访问性对比度按 sRGB 相对亮度手算：浅色三级/四级文字、深色三级文字与深色主按钮白字（`#fff` on `#1793ff`，约3.16:1）不达 WCAG 2.2 AA 普通文字4.5:1；三级/四级只用于占位/非关键辅助，深色主按钮处理方案见 [`references/accessibility.md`](references/accessibility.md) §6。
-- 这是 2026-12-15/16 的页面快照，Windows桌面版补充至 2026-12-19 的 6.33 关键差异复核。muse.ai 后续改版后，以实际页面为准更新本仓库。
-- `references/content-rules.md` 的证据等级为 P（项目自定规范），不是 muse.ai 原站文案实测；默认采用按钮单行路线，两行只走 `.muse-btn--wrap` 显式例外。
-- 文档中花括号 `{...}` 的日期、百分比、设备名、助手名、服务域名等均为脱敏占位；原始采集快照未入库，不含任何账号凭证、Cookie 或真实个人数据；预览图均为仓库静态样板渲染，不是原站截图。
+- **Stable public surface**: `.muse-*` classes present in `assets/muse-kit.css` and `assets/muse-windows.css` (for example `.muse`, `.muse-btn`, `.muse-btn--primary`, `.muse-btn--ghost`, `.muse-iconbtn`, `.muse-input`, `.muse-composer`, `.muse-bubble`, `.muse-row`, `.muse-seg`, `.muse-dock`, `.muse-topbar`, `.muse-tabbar`, `.muse-sheet`, `.muse-listcell`, `.muse-route__*`, `.muse-lib-*`, `.muse-dock--windows`) and CSS custom properties defined in `tokens/tokens.json` are the supported API. Breaking renames happen only in a major release after 1.0, or in a `0.x` minor release before 1.0, and are listed in [`CHANGELOG.md`](CHANGELOG.md).
+- **Additive by default**: new variants and new tokens are added in minor versions. Token values may be corrected when evidence changes (A/B-grade re-measurement or documented contradiction); value changes are noted in the changelog and reflected in evidence docs.
+- **Internal / unstable**: helper classes without the `.muse-` prefix, demo-only markup, `data-*` hooks used by demos, and exact HTML structure inside `assets/demo*.html` are not API and may change without notice.
+- **Generated files**: `assets/muse-tokens.css`, `dist/muse-ai-ui.css`, `dist/muse-ai-ui.min.css` and the marked token tables in the READMEs and `references/tokens.md` are generated. Do not edit them by hand; edit `tokens/tokens.json` or `assets/muse-kit.css` / `assets/muse-windows.css` and regenerate.
+- **Pin a tag**: use a release tag (`@v0.1.0`) for CDN or cloned production references, not `@main`.
 
-## 贡献
+## Known boundaries
 
-欢迎 Issue 和 PR：补充新页面/新弹层的实测、同步 Muse 新版本差异、扩充静态样板或改进检查脚本。改令牌只改 `tokens/tokens.json` 并运行 `python scripts/sync_tokens.py`，不要手改生成文件。提交前请运行：
+- Per-screen coverage, evidence grades and the full gap list: [`references/coverage.md`](references/coverage.md) and [`references/evidence.md`](references/evidence.md). This section is only a summary.
+- Mobile numbers come from Chromium 390×844 device emulation, not iOS Safari / Android Chrome real devices; native mobile apps are out of scope. Safe-area and soft-keyboard notes are `env()` math and simulated conclusions. Real-device columns, steps and blank records live in [`references/mobile-device-checklist.md`](references/mobile-device-checklist.md) and currently read "untested" for both platforms.
+- Windows numbers come from a `Facebook.Muse_6.22.0.0` MSIX static baseline plus a `6.33.100.0` key-diff review (static source, see [`windows-app.md` §13](references/windows-app.md#6-33-recheck)), not logged-in screenshots or a full 6.33 re-capture. Native WinUI login/onboarding/error-recovery pages are outside the Web Hatch token system. Optimistic font files and Meta icon assets are not distributed; bring your own or rely on system fallbacks. Details: [`references/windows-app.md`](references/windows-app.md) §12.
+- Dark data was mainly measured by forcing `.dark` on live pages and covers key screens only; unmeasured dark secondary screens are token-derived and do not represent the full settings-menu persistence and system-theme-listener path.
+- Not covered: settings "Sign out" confirmation sheet (intentionally not clicked to preserve login state); browser permission pickers; connector authorization flows; creation flows other than "Create space"; image-tile context menu; post-execution state of "Move to library"; goal category chat prefill; feed card link/image full-screen pages; hover/active/pressed transition frames; runtime keyboard-focus management and reduced-motion behavior; non-Chinese UI copy differences. State rules were added in [`references/states.md`](references/states.md) and focus/live-region/contrast rules in [`references/accessibility.md`](references/accessibility.md), but runtime focus traps, Esc, focus return, screen-reader announcements and multi-width rendering still await browser automation.
+- Contrast values are hand-calculated from sRGB relative luminance: light tertiary/quaternary text, dark tertiary text and dark primary-button white text (`#fff` on `#1793ff`, about 3.16:1) do not meet WCAG 2.2 AA normal-text 4.5:1; tertiary/quaternary text is restricted to placeholders/non-critical hints, and the dark primary-button fix is documented in [`references/accessibility.md`](references/accessibility.md) §6.
+- This is a snapshot from 2026-12-15/16 with a Windows 6.33 key-diff check on 2026-12-19. If muse.ai changes later, update against the live product.
+- `references/content-rules.md` is evidence grade P (project rules), not a transcript of original product copy; the default single-line button route and `.muse-btn--wrap` exception are project constraints.
+- Dates, percentages, device names, assistant names and service domains in `{...}` are redacted placeholders. Raw collection snapshots are not in the repo and contain no account credentials, cookies or personal data; preview images are static demo renders, not production screenshots.
+
+## Contributing
+
+Issues and PRs are welcome: new page/sheet measurements, Muse version diffs, more static demos and checker improvements. Use the issue forms under `.github/ISSUE_TEMPLATE/` and read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a PR (collection environment, redaction and evidence review are described there). Example:
 
 ```bash
 python scripts/sync_tokens.py --check
+python scripts/build_dist.py --check
 python scripts/check_content_rules.py assets/
 python -m unittest discover -s tests -v
 ```
 
-并在 PR 里写清采集版本、环境与复现路径；脚本规则变更需同步更新 `tests/` 与 `references/content-rules.md` §6，令牌变更需同步更新 `tokens/tokens.json`，新增或复测界面需按 `references/evidence.md` 标注证据等级并更新 `references/coverage.md`。
+For token changes, edit `tokens/tokens.json` and run `python scripts/sync_tokens.py`; for CSS component changes, run `python scripts/build_dist.py`; do not hand-edit generated files. In the PR, include collection version, environment, reproduction path and checker output. Script rule changes require updating `tests/` and `references/content-rules.md` §6; new or re-measured screens require evidence grades in `references/evidence.md` and an update to `references/coverage.md`.
 
-## 许可
+## License and legal
 
-本仓库的文档、CSS 与示例代码采用 [MIT License](LICENSE)。第三方名称与界面设计相关权利归其各自权利人所有。
+- Documentation, CSS and demo code: MIT License (see [`LICENSE`](LICENSE)).
+- **Not official**: this project is not affiliated with, sponsored by or endorsed by Meta or muse.ai. The names "muse.ai", "Muse" and any associated marks belong to their respective owners; the MIT license does not grant rights to brand assets.
+- **No brand assets redistributed**: fonts, icons, Lottie source files, logos, production screenshots and raw account data are not included. See [`NOTICE.md`](NOTICE.md) and [`assets/NOTICE.md`](assets/NOTICE.md). The 2026-12-19 Windows review is static analysis for compatibility reference only.
+- If you are a rights holder and believe something in this repository exceeds fair reference, open an issue or contact the maintainer so it can be removed promptly.
 
-README 版面参考了社区流行的 [Best-README-Template](https://github.com/othneildrew/Best-README-Template)、[Standard Readme](https://github.com/richardlitt/standard-readme) 与 [VitePress](https://vitepress.dev/) / [Starlight](https://starlight.astro.build/) 的首页结构。
+README layout is inspired by the community [Best-README-Template](https://github.com/othneildrew/Best-README-Template), [Standard Readme](https://github.com/richardlitt/standard-readme), [VitePress](https://vitepress.dev/) and [Starlight](https://starlight.astro.build/).

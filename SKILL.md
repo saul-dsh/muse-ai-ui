@@ -25,7 +25,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 | 搭移动端应用外壳（顶栏、聊天流、输入胶囊、底栏、左抽屉、底部弹层） | `references/mobile.md` |
 | 移动端路由页（动态流、点子列表、目标、资源库）与二级页/弹层（设置根页+11 子页、文件库全视图与空间详情、空间/目标/动态/点子菜单与详情） | `references/mobile-routes.md` §1–§14 |
 | 落地页（营销页、登录面板）结构、字号断点、按钮 | `references/landing.md` |
-| 直接拿现成 CSS | `assets/muse-tokens.css`、`assets/muse-kit.css`（含 `.muse-mobile` 相关类，以及路由页/二级弹层的 `.muse-route*`、`.muse-feed*`、`.muse-idea*`、`.muse-goal*`、`.muse-lib*`、`.muse-invite*`、`.muse-reactions*`、`.muse-menupop*`）；Windows桌面版补充层 `assets/muse-windows.css`；样板：`assets/demo.html`（桌面）、`assets/demo-mobile.html`（手机390×844主聊天）、`assets/demo-mobile-routes.html`（手机路由页+弹层） |
+| 直接拿现成 CSS | 单文件合并版 `dist/muse-ai-ui.min.css`（或可读版 `dist/muse-ai-ui.css`）；分层源文件 `assets/muse-tokens.css`、`assets/muse-kit.css`（含 `.muse-mobile` 相关类，以及路由页/二级弹层的 `.muse-route*`、`.muse-feed*`、`.muse-idea*`、`.muse-goal*`、`.muse-lib*`、`.muse-invite*`、`.muse-reactions*`、`.muse-menupop*`）；Windows桌面版补充层 `assets/muse-windows.css`；样板：`assets/demo.html`（桌面）、`assets/demo-mobile.html`（手机390×844主聊天）、`assets/demo-mobile-routes.html`（手机路由页+弹层）；在线画廊 `index.html` |
 
 ## 30 秒速查（最常被问的硬数字）
 
@@ -58,13 +58,13 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 ## 落地到代码的步骤
 
-1. 引入 `assets/muse-tokens.css`（浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再引入 `assets/muse-windows.css`，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。需要改令牌数值时只改 `tokens/tokens.json`，运行 `python scripts/sync_tokens.py` 重新生成 CSS、README 核心表和 `references/tokens.md` 的生成表，再用 `python scripts/sync_tokens.py --check` 确认无漂移。
+1. 引入 `dist/muse-ai-ui.min.css`（单文件，含 tokens + kit + Windows 层；或按需分别引入 `assets/muse-tokens.css`、`assets/muse-kit.css`、`assets/muse-windows.css`；生产引用固定 tag，不用 `@main`；浅色默认，`class="dark"` 切深色；所有变量名与原站一一对应）；做Windows桌面壳再确保已引入 Windows 层，并在首帧渲染前给 `<html>` 加 `data-hatch-windows-app`、`data-hatch-windows-host`。需要改令牌数值时只改 `tokens/tokens.json`，运行 `python scripts/sync_tokens.py` 重新生成 CSS、中英文 README 核心表和 `references/tokens.md` 的生成表，再运行 `python scripts/build_dist.py` 刷新 `dist/`，最后用 `python scripts/sync_tokens.py --check`、`python scripts/build_dist.py --check` 确认无漂移。
 2. 选布局：桌面应用 → `references/app-layout.md`；Windows桌面应用 → `references/app-layout.md` + `references/windows-app.md`；移动端应用 → `references/mobile.md`；单页/落地页 → `references/landing.md`。
 3. 取组件规格：按 `references/components.md`（桌面）与 `references/mobile.md`（手机）的「类 → 数值」对照写成 CSS，或用 `assets/muse-kit.css` 现成类（`.muse-btn`、`.muse-bubble`、`.muse-composer`、`.muse-row`、`.muse-seg`、`.muse-dock`、`.muse-topbar`、`.muse-tabbar`、`.muse-composer-layer`、`.muse-sheet--left`、`.muse-sheet--bottom`、`.muse-listcell`…）；按钮默认单行，两行例外只用 `.muse-btn--wrap`，长文本/触屏命中区/屏幕阅读器文本可用 `.muse-truncate`、`.muse-clamp-2/4`、`.muse-hit-44`、`.muse-sr-only`。Web端用 `md`（≥768px）断点切换：宽处显示 Dock/侧栏/右面板，窄处显示顶栏/底栏/抽屉；**Windows桌面版不切移动布局**，用 `.muse-dock--windows`（78px）与标题栏留白变量。
 4. 动效：只从 `references/motion.md` 的时长/曲线表里选；进场用 `(0,0,.2,1)`，状态切换用 `(.4,0,.2,1)`，面板/路由过渡用 `cubic-bezier(.15,1,.4,1)` 100–200ms；Windows桌面版全屏遮罩/quick-search scrim 用150ms。
 5. 文案与溢出：按钮、标题、提示、报错、确认弹窗和空状态按 `references/content-rules.md`；按钮只写动作，默认单行，中文目标2–6字（硬上限8）、英文目标1–3词（硬上限4），禁止 `<br>`、自然折行和主 CTA 省略号截断。
 6. 自动检查：运行 `python scripts/check_content_rules.py assets/ path/to/page.html`（Python 3.9+；退出码 0=通过、1=有 error、2=路径无效或无文件；`--json` 输出 schema 2.0），先清掉 error，再处理 warning；确需豁免时用同行 `<!-- muse-check-ignore: CODE | 理由 -->` / `/* muse-check-ignore: CODE | 理由 */`，不要往白名单加类名。
-7. 交付前过一遍自检清单；改过令牌后运行 `python scripts/sync_tokens.py --check`，改了脚本后运行 `python -m unittest discover -s tests -v`。
+7. 交付前过一遍自检清单；改过令牌后运行 `python scripts/sync_tokens.py --check`，改过组件 CSS 或令牌后运行 `python scripts/build_dist.py --check`，改了脚本后运行 `python -m unittest discover -s tests -v`。
 8. 可访问性与状态：按 `references/accessibility.md` 实现焦点陷阱、`aria-modal`、Esc 关闭与焦点归还、菜单 `aria-expanded`/方向键、聊天流 `role="log"` + `aria-busy` + 独立状态播报；按 `references/states.md` 补齐 loading/error/empty/长文案/RTL/减弱动效；不要在缺少令牌时自造数值。移动端上线前按 `references/mobile-device-checklist.md` 在 iOS Safari / Android Chrome 真机回填，未回填前不要把模拟结论写成真机实测。
 
 ## 自检清单
@@ -84,6 +84,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 移动端真机（iOS Safari / Android Chrome）按 `references/mobile-device-checklist.md` 验收并回填；未测项不得写成真机通过；iOS 可聚焦输入字号≥16px。
 - [ ] 已运行 `python scripts/check_content_rules.py assets/ <页面>` 且退出码为 0（无 error；路径写错会返回 2，不能当成通过）。
 - [ ] 改动过 `tokens/tokens.json` 时，已运行 `python scripts/sync_tokens.py` 且 `python scripts/sync_tokens.py --check` 退出码为 0。
+- [ ] 改动过令牌或 `assets/muse-kit.css` / `assets/muse-windows.css` 时，已运行 `python scripts/build_dist.py` 且 `python scripts/build_dist.py --check` 退出码为 0。
 - [ ] 气泡圆角 22px 且带角帽；用户气泡右对齐、助手气泡左对齐无头像。
 - [ ] 文本色只用 primary/secondary/tertiary 三级，没有自造灰。
 - [ ] 每个 transition 都是 150/200/300ms 之一，且带 `prefers-reduced-motion` 兜底。
@@ -100,7 +101,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 ## 明确的边界
 
-- 本库是样式规范，不包含业务逻辑、图标字形文件、字体文件；图标按线性风格自备。
+- 本库是样式规范，不包含业务逻辑、图标字形文件、字体文件；图标按线性风格自备。非 Meta 官方项目；不重新分发字体、图标源文件、Lottie 源文件、Logo 或品牌素材，详见 `NOTICE.md`、`assets/NOTICE.md`。
 - `references/content-rules.md` 是为 AI 生成补充的项目约束（默认走按钮单行路线，两行只走 `.muse-btn--wrap`），不是 muse.ai 原站文案的实测记录；原站按钮样本仍以抓取/实测文档为准。
 - 站内 `--spacing-density`（.875/1/1.125）与 `--radius-density`（.5/1/1.2）是「紧凑/默认/宽松」三档主题，默认 1；复刻时不需要实现，除非要做密度切换。
 - 数值来自令牌与类名矩阵（移动端另加390×844设备模拟下的元素量测），非真机、非逐像素截图；若与原站差 1–2px，以原站截图为准并回写本文件。

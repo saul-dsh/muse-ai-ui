@@ -3,7 +3,8 @@
 
 The JSON file is the single source of truth for:
   - assets/muse-tokens.css
-  - README.md core token table (between TOKENS:core markers)
+  - README.md core token table (between TOKENS:core markers, English labels)
+  - README.zh-CN.md core token table (between TOKENS:core markers, Chinese labels)
   - generated tables in references/tokens.md (TOKENS:* markers)
 
 Usage:
@@ -23,7 +24,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "1.1.0"
 SCHEMA_VERSION = 1
 VAR_RE = re.compile(r"var\(\s*(--[A-Za-z0-9-]+)\s*(?:,\s*([^()]*))?\)")
 MARKER_START = re.compile(r"<!--\s*TOKENS:([a-z0-9_]+):start[^>]*-->")
@@ -45,6 +46,9 @@ def load_tokens(path: Path) -> dict[str, Any]:
             token = row["token"] if isinstance(row, dict) else row
             if token not in root_vars:
                 raise TokenError(f"{table_name}: unknown token {token!r}")
+    for row in doc_tables.get("core_readme", []):
+        if not str(row.get("label_en", "")).strip():
+            raise TokenError(f"core_readme: missing English label for {row.get('token')!r}")
     for token in doc_tables.get("accent", []):
         if token not in root_vars:
             raise TokenError(f"accent: unknown token {token!r}")
@@ -180,13 +184,15 @@ def render_table(headers: list[str], rows: list[list[Any]]) -> str:
     return "\n".join(lines)
 
 
-def render_core_table(data: dict[str, Any]) -> str:
+def render_core_table(data: dict[str, Any], lang: str = "zh") -> str:
     light, dark = resolve_tokens(data)
     rows = []
     for row in data["doc_tables"]["core_readme"]:
         token = row["token"]
-        rows.append([f"{row['label']} · `{token}`", f"`{light[token]}`", f"`{dark[token]}`"])
-    return render_table(["令牌", "浅色", "深色"], rows)
+        label = row.get("label_en", row["label"]) if lang == "en" else row["label"]
+        rows.append([f"{label} · `{token}`", f"`{light[token]}`", f"`{dark[token]}`"])
+    headers = ["Token", "Light", "Dark"] if lang == "en" else ["令牌", "浅色", "深色"]
+    return render_table(headers, rows)
 
 
 def render_semantic_table(data: dict[str, Any]) -> str:
@@ -281,9 +287,13 @@ def build_outputs(root: Path) -> dict[str, str]:
     outputs: dict[str, str] = {}
     outputs["assets/muse-tokens.css"] = render_css(data)
 
-    readme_path = root / "README.md"
-    readme = readme_path.read_text(encoding="utf-8")
-    outputs["README.md"] = replace_marked(readme, "core", render_core_table(data))
+    readme_en_path = root / "README.md"
+    readme_en = readme_en_path.read_text(encoding="utf-8")
+    outputs["README.md"] = replace_marked(readme_en, "core", render_core_table(data, "en"))
+
+    readme_zh_path = root / "README.zh-CN.md"
+    readme_zh = readme_zh_path.read_text(encoding="utf-8")
+    outputs["README.zh-CN.md"] = replace_marked(readme_zh, "core", render_core_table(data, "zh"))
 
     doc_path = root / "references" / "tokens.md"
     doc = doc_path.read_text(encoding="utf-8")

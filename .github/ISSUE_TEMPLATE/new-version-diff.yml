@@ -1,0 +1,77 @@
+name: 新版本差异 / New Muse version diff
+description: 报告 Muse 新版本带来的令牌、布局、组件、动效或文案差异
+title: "[version] Muse <old> → <new> 差异"
+labels: ["version-diff", "needs-evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请阅读 `CONTRIBUTING.md` 与 `references/evidence.md`。不要在附件中放真实账号、头像、邮箱、Cookie、Token、原始 DOM 快照、字体、图标或 Lottie 源文件。
+  - type: input
+    id: package-version
+    attributes:
+      label: Muse 版本
+      description: Web 版本号/日期，或 Windows 安装包版本（如 6.33.100.0）
+      placeholder: "6.33.100.0 / web 2026-12-19"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Web 桌面端
+        - Windows 桌面版（MSIX 静态分析）
+        - 移动端 Web（Chromium 模拟）
+        - 移动端真机（iOS Safari）
+        - 移动端真机（Android Chrome）
+        - 落地页 / 未登录页
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence-grade
+    attributes:
+      label: 证据等级
+      description: A 登录态渲染实测 / B 源码规则 / C 安装包静态分析 / D 推断 / P 项目规范；不确定就选 D
+      options:
+        - A — 登录态渲染实测
+        - B — 原站源码 / 样式规则
+        - C — 安装包静态分析
+        - D — 推断 / 待复核
+        - P — 项目自定规范
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 采集环境与方法
+      description: 日期、系统、浏览器或模拟器、视口、主题切换方式（真实菜单还是强制 .dark）、选择器或包内文件路径
+      placeholder: "2026-12-19 / Windows 11 / Chrome 1440×900 / login DOM + computed style / .muse-btn"
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 差异清单
+      description: 每项写旧值 → 新值、影响文件/组件、选择器或证据位置；未复核的旧结论保持原等级并注明
+      placeholder: |
+        - token --example: old → new (selector / file)
+        - layout / component / motion / copy changes...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence-links
+    attributes:
+      label: 脱敏证据链接或数值表
+      description: 只贴脱敏数值、类名片段或私有链接；原始快照请勿上传到公开仓库
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 确认
+      options:
+        - label: 内容已脱敏，不含真实账号、头像、邮箱、Cookie、Token 或原始 DOM 快照
+          required: true
+        - label: 未附带字体、图标源文件、Lottie 源文件、Logo 或官方截图
+          required: true
+        - label: 我知道模拟/静态结论不等于真机或运行时实测，并已按实际等级标注
+          required: true

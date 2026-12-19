@@ -22,7 +22,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Check token artifacts are in sync
         run: python scripts/sync_tokens.py --check
-      - name: Check bundled demo assets
-        run: python scripts/check_content_rules.py assets/ --json
+      - name: Check dist bundles are in sync
+        run: python scripts/build_dist.py --check
+      - name: Check bundled demo assets and gallery page
+        run: python scripts/check_content_rules.py assets/ index.html --json
       - name: Run tests
         run: python -m unittest discover -s tests -v
