@@ -5,7 +5,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 
 # Muse UI 规范（muse.ai）
 
-数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。2026-12-16 另静态解析本机安装的 Muse for Windows 6.22.0.0 MSIX 包（`Embed\hatch\index.html`、`Assets\Fonts`、原生 `Muse.Root/Core/Auth` 程序集与清单）补齐 Windows 桌面壳规范。所有数值取自站点真实令牌与组件类或渲染计算值，不是目测。
+数据来源：2026-12-15 抓取 muse.ai 公开 CSS/JS 与登录态桌面渲染 DOM；2026-12-16 用本机 Chrome 登录态 + DevTools 设备模拟（390×844）抓取移动端主聊天/抽屉/更多/状态、/feed、/ideas、/goals、/library/artifacts 四个路由页与首批 5 个浮层；同日在真 Chrome 继续抓取设置 11 个二级子页、文件库全部视图（文档/图片/视频/播客/系统文件/空间详情）、空间下拉与选项菜单、目标头部/行选项、动态版块编辑与单元选项、点子更多菜单与详情共 50+ 份实时 DOM，并现场切 `.dark` 对关键二级界面复测；关键帧取自当日 CSS 分包。2026-12-16 另静态解析本机安装的 Muse for Windows 6.22.0.0 MSIX 包（`Embed\hatch\index.html`、`Assets\Fonts`、原生 `Muse.Root/Core/Auth` 程序集与清单）补齐 Windows 桌面壳规范；2026-12-19 复核更新后的 `Facebook.Muse_6.33.100.0` 安装包（同一路径结构）关键令牌、Dock、滚动条、分段控件与路由页，结论未变、Dock 6.33 细节已并入下表。所有数值取自站点真实令牌与组件类或渲染计算值，不是目测。
 
 **读哪个文件**
 
@@ -84,7 +84,7 @@ description: muse.ai（Meta 的个人 AI 助理 Muse）Web端与Windows桌面版
 - [ ] 深色下没有残留浅色写死值：页面/弹层/卡片底是 `#181819` 而不是 `#fcfcfc` 或纯黑；圆钮底走 `--fill-secondary-elevated`（`rgba(255,255,255,.12)`）；危险项走 `--text-destructive`（深色 `#fa4758`）；资源库卡片描边深色是白6%；遮罩深色 `rgba(255,255,255,.06)`；切换只在 `<html>` 加 `.dark`，组件尺寸不变。
 - [ ] Windows桌面版首帧前已加 `data-hatch-windows-app` 与 `data-hatch-windows-host`；窗口缩到768px以下仍保持桌面Dock+三栏，没有切出手机底栏/Sheet。
 - [ ] Windows桌面版Dock宽78px、头像槽高72px；Dock顶部留白读 `windowControlsTopInset`（原生值，兜底全应用28px/独立会话56px），没有写死成所有窗口通用值。
-- [ ] Windows桌面版字体为 `Optimistic AI VF` / `Optimistic Mono VF` 并带回退；设置主面板 `min-width:0`；全屏遮罩/quick-search scrim 150ms；首帧主题跟随系统 `prefers-color-scheme`，标题栏颜色随主题同步。
+- [ ] Windows桌面版字体为 `Optimistic AI VF` / `Optimistic Mono VF` 并带回退；设置主面板 `min-width:0`；全屏遮罩/quick-search scrim 150ms；首帧主题跟随系统 `prefers-color-scheme`，支持 system/light/dark 三态并监听系统变化；应用内切换与系统变化都通过原生桥接同步标题栏和 Mica/窗口背景，固定明暗偏好不被系统主题回调刷回；窗口首帧背景色与解析主题一致。
 
 ## 明确的边界
 

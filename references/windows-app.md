@@ -1,6 +1,8 @@
 # Windows 桌面版（Muse for Windows）UI 与壳层规范
 
-来源：2026-12-16 静态解析本机 `WindowsApps` 下安装的 MSIX 包 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt`（版本6.22.0.0，x64，发布者Meta）。数据来自包内 `Embed\hatch\index.html`、`Embed\hatch\metaconfig.json`、`Embed\hatch\i18n\`、`Assets\Fonts\`、`AppxManifest.xml` 以及 `Muse.Root.dll`、`Muse.Core.dll`、`Muse.Auth.dll` 的可读字符串，不是网页渲染截图。主页面仍由 WebView2 承载同一套 Hatch 前端与设计令牌，Windows 版差异集中在窗口壳、字体、响应式锁定、Dock 尺寸和原生能力桥接。
+来源：2026-12-16 静态解析本机 `WindowsApps` 下安装的 MSIX 包 `Facebook.Muse_6.22.0.0_x64__8xx8rvfyw5nnt`（版本6.22.0.0，x64，发布者Meta）。数据来自包内 `Embed\hatch\index.html`、`Embed\hatch\metaconfig.json`、`Embed\hatch\i18n\`、`Assets\Fonts\`、`AppxManifest.xml` 以及 `Muse.Root.dll`、`Muse.Core.dll`、`Muse.Auth.dll` 的可读字符串，不是网页渲染截图。
+
+> 2026-12-19 复核：本机已更新为 `Facebook.Muse_6.33.100.0_x64__8xx8rvfyw5nnt`，重读 `Embed\hatch\index.html` 与字体目录；窗口壳、字体、锁定桌面布局、Dock 78px、标题栏主题同步等结论与下表一致。6.33 新增的 Dock 语义线性 Lottie、滚动条、分段滑块、搜索胶囊与路由页 60px 吸顶页头细节见 `SKILL.md`、`motion.md`、`components.md`、`app-layout.md`；本文件路径中的 6.22 为首次解析时的包版本存档。主页面仍由 WebView2 承载同一套 Hatch 前端与设计令牌，Windows 版差异集中在窗口壳、字体、响应式锁定、Dock 尺寸和原生能力桥接。
 
 ## 1. 安装包与运行架构
 
@@ -114,6 +116,7 @@ var BS = zS()
 - `<html>` 源码初始为 `class="dark antialiased"`，但首帧前内联脚本会读取 `matchMedia('(prefers-color-scheme: dark)')`，同时切换 `.dark` 与 `.light`，避免暗亮闪烁；原生后端的 `setTheme()` 与 `SeedThemePreferenceAsync` 可在加载后接管主题。
 - 主题偏好支持 `system` / `light` / `dark`；强调色支持 `blue`、`green`、`red`、`purple`、`pink`、`orange`、`monochrome`（`data-accent-color`），通过 `hatch_theme` / `hatch_accent` URL参数或设置同步。
 - 原生标题栏和Mica背景随主题切换颜色，避免标题栏与页面浅深不一致。
+- **应用主题必须桥接到原生壳**（不是只改 Web CSS）：页面解析出最终主题（`system` 时按系统深浅解析）后立即调用原生桥接，例如 pywebview `js_api` 暴露 `set_theme('light'|'dark')`，宿主用 `DwmSetWindowAttribute` 写 `DWMWA_USE_IMMERSIVE_DARK_MODE`（20：深1/浅0）与 `DWMWA_SYSTEMBACKDROP_TYPE`（38：深2/浅1），窗口初始 `background_color` 也取 `#181819`/`#fcfcfc`，避免首帧白闪。若 WebView 宿主的系统主题回调会重刷标题栏，需将其重写为“重刷当前应用主题”，否则用户固定深/浅色时会被系统主题刷回去。
 
 ## 7. 组件与Windows设置项
 
@@ -171,7 +174,7 @@ var BS = zS()
 - [ ] 字体族为 `Optimistic AI VF` / `Optimistic Mono VF`，并提供 `system-ui`/`ui-monospace` 回退。
 - [ ] 设置主面板在Windows下 `min-width:0`，聊天列最小默认宽480px。
 - [ ] 全屏遮罩与quick-search scrim过渡150ms，没有沿用1000ms的Web类。
-- [ ] 初始主题跟随系统 `prefers-color-scheme`，原生可切换浅/深，标题栏颜色随主题同步。
+- [ ] 初始主题跟随系统 `prefers-color-scheme`，原生可切换浅/深；**应用内切换和系统主题变化都会通过原生桥接同步标题栏颜色，固定浅/深偏好不会被系统主题回调刷回；窗口首帧背景色与解析后的主题一致**。
 - [ ] Windows设置页使用“打开Windows设置”文案；macOS专属菜单栏/悬浮按钮行不出现。
 - [ ] 没有把包内字体文件或Meta商标图标直接打包进自己的项目。
 

@@ -66,7 +66,7 @@
 | `--text-destructive` | `#c01f37` | `#fa4758` | 危险 |
 | `--text-success` | `#008200` | `#07b123` | 成功（“已连接”） |
 | `--text-warning` | `#c65323` | `#f1916e` | 警告 |
-| `--fill-warning` / `--fill-success` / `--fill-destructive` | `#eab30826` / `#22c55e26` / `#fde8e8` | 同 / 同 / `#dc262626` | 状态底 |
+| `--fill-warning` / `--fill-success` / `--fill-destructive` | `#eab30826` / `#22c55e26` / `#fde8e8` | `#fbbf2426` / `#22c55e26` / `#dc262626` | 状态底（深色 warning 是黄 24 的 15% 透明，不是浅色值） |
 | `--scroll-thumb` | `#0000006e` | `#ffffff5c` | 滚动条滑块 |
 
 ### 强调色（`--hatch-accent-*`）
@@ -170,5 +170,6 @@
 
 - 颜色、字级、圆角、阴影令牌与Web端相同，不改数值；桌面版不引入第二套色板。
 - 首帧主题由内联脚本读取 `prefers-color-scheme` 切换 `.dark`/`.light`，原生 `setTheme()` 可再覆盖；支持 `blue/green/red/purple/pink/orange/monochrome` 强调色（`data-accent-color`）。
+- 复刻时的**主题三态**：偏好存 `system` / `light` / `dark`；`system` 时监听 `matchMedia('(prefers-color-scheme: dark)')` 变化实时切换；`light`/`dark` 为固定偏好，系统主题变化不得覆盖用户选择。应用内切换后要同时通过原生桥接同步标题栏与 Mica/背景（例如 pywebview 通过 js_api 调 DWM 20/38 属性），系统主题变化回调只重刷当前应用主题。
 - 桌面壳硬尺寸：Dock宽78px（Web 72px）、Dock头像槽高72px含`pt-4`、窗口顶部留白 `windowControlsTopInset`（兜底 full-app 28px / thread 56px / 其他0）、默认聊天列最小宽480px、设置主面板 `min-w-0`。
 - 字体覆盖与本地Optimistic字面见 §4、`windows-app.md` §3；CSS补充层见 `assets/muse-windows.css`。
